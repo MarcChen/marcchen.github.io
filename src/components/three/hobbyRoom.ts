@@ -20,7 +20,7 @@ type Obj = THREE_NS.Object3D;
 export type HobbyId =
   | "triban" | "scott" | "orbea" | "jersey" | "medals" | "ball" | "tent"
   | "camera" | "instax" | "fuji" | "monitors" | "music" | "speakers" | "mic"
-  | "scarlett" | "streamdeck" | "pi" | "prints" | "lamp" | "printer";
+  | "scarlett" | "streamdeck" | "pi" | "prints" | "nanoleaf" | "printer" | "badminton";
 
 /* Minimal shapes of the addons we use, so callers can pass them from any build. */
 interface OrbitLike {
@@ -84,22 +84,23 @@ const VIEWS: Record<HobbyId, { pos: V3; look: V3 }> = {
   triban: { pos: [-1.2, 1.35, 1.5], look: [-4.9, 1.05, BIKE_Z.triban] },
   scott: { pos: [-1.2, 2.75, 1.8], look: [-4.9, 2.45, BIKE_Z.scott] },
   orbea: { pos: [-1.2, 4.15, 1.5], look: [-4.9, 3.85, BIKE_Z.orbea] },
-  jersey: { pos: [-0.75, 3.25, 1.4], look: [-0.75, 3.25, -4.0] },
-  medals: { pos: [1.0, 3.9, 0.4], look: [1.0, 3.95, -4.0] },
-  ball: { pos: [1.4, 2.6, 4.6], look: [-1.6, 2.0, -2.0] },
+  jersey: { pos: [-0.65, 3.25, 1.4], look: [-0.65, 3.25, -4.0] },
+  medals: { pos: [0.85, 3.9, 0.4], look: [0.85, 3.95, -4.0] },
+  ball: { pos: [1.2, 2.8, 4.6], look: [-1.9, 2.2, -2.0] },
   tent: { pos: [0.3, 2.5, 4.6], look: [-3.05, 0.35, 0.75] },
   camera: { pos: [4.6, 2.1, 5.0], look: [2.9, 1.45, 2.6] },
   instax: { pos: [1.1, 2.0, 4.6], look: [-0.25, 0.75, 2.7] },
-  fuji: { pos: [-2.4, 3.45, 1.2], look: [-2.4, 3.45, -4.0] },
+  fuji: { pos: [-2.65, 3.45, 1.2], look: [-2.65, 3.45, -4.0] },
   monitors: { pos: [2.4, 3.1, 0.6], look: [2.4, 2.2, -3.5] },
   music: { pos: [3.6, 2.9, 0.0], look: [3.45, 2.2, -3.5] },
   speakers: { pos: [2.6, 3.3, 0.6], look: [2.6, 1.6, -3.5] },
-  mic: { pos: [2.2, 2.3, 0.1], look: [1.5, 2.05, -2.8] },
+  mic: { pos: [1.9, 2.5, 0.2], look: [0.95, 2.2, -2.9] },
   scarlett: { pos: [2.75, 2.3, -1.35], look: [2.66, 1.65, -3.32] },
-  streamdeck: { pos: [3.4, 2.25, -0.9], look: [3.2, 1.62, -2.6] },
+  streamdeck: { pos: [3.8, 2.25, -0.9], look: [3.68, 1.62, -2.6] },
   pi: { pos: [4.6, 2.2, -0.9], look: [4.3, 1.68, -2.85] },
-  prints: { pos: [2.7, 4.5, 0.4], look: [2.6, 4.35, -3.8] },
-  lamp: { pos: [1.9, 2.5, -0.4], look: [1.15, 2.0, -2.65] },
+  prints: { pos: [2.9, 4.6, 0.4], look: [2.8, 4.45, -3.8] },
+  nanoleaf: { pos: [2.75, 3.6, 0.2], look: [2.75, 3.45, -4.0] },
+  badminton: { pos: [1.95, 1.65, 3.3], look: [0.95, 0.2, 1.8] },
   printer: { pos: [0.7, 1.7, -0.6], look: [-0.45, 0.45, -3.5] },
 };
 const HOME = { pos: [11.0, 7.0, 12.4] as V3, look: [0.4, 2.0, -0.8] as V3 };
@@ -391,7 +392,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   // ─── back wall: Fuji frame, jersey shadow box, medals, hoop, shelf ─
   const glassMat = new T.MeshStandardMaterial({ color: "#FFFFFF", transparent: true, opacity: 0.08, roughness: 0.05, metalness: 0.2 });
   disposables.push(glassMat);
-  const fujiFrame = group(room, [-2.4, 3.45, -4.13], "fuji");
+  const fujiFrame = group(room, [-2.65, 3.45, -4.13], "fuji");
   rbox(1.8, 1.3, 0.08, 0.02, plastic("#15213B", 0.4), fujiFrame);
   box(1.58, 1.08, 0.02, "#FAF5EC", fujiFrame, [0, 0, 0.045]);
   const photoMat = new T.MeshStandardMaterial({ color: "#ffffff", roughness: 0.5 });
@@ -399,7 +400,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   mesh(new T.PlaneGeometry(1.42, 0.8), photoMat, fujiFrame, [0, 0.02, 0.058], false);
   mesh(new T.PlaneGeometry(1.7, 1.2), glassMat, fujiFrame, [0, 0, 0.07], false);
 
-  const jersey = group(room, [-0.75, 3.25, -4.13], "jersey");
+  const jersey = group(room, [-0.65, 3.25, -4.13], "jersey");
   rbox(1.9, 2.25, 0.18, 0.03, plastic("#15213B", 0.4), jersey, [0, 0, 0]);
   box(1.72, 2.07, 0.02, plastic("#F3EBDD", 0.9), jersey, [0, 0, 0.08]);
   const jShape = new T.Shape();
@@ -436,7 +437,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   box(0.5, 0.05, 0.03, metal("#C9CDD2"), jersey, [0, 0.98, 0.12]);
   mesh(new T.PlaneGeometry(1.8, 2.15), glassMat, jersey, [0, 0, 0.1], false);
 
-  const medals = group(room, [1.0, 4.55, -4.13], "medals");
+  const medals = group(room, [0.85, 4.55, -4.13], "medals");
   rbox(0.95, 0.06, 0.08, 0.02, metal("#30343E", 0.4), medals);
   const medalSwing: Obj[] = [];
   const medalFace = canvasTex(256, 256, (c) => {
@@ -467,7 +468,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   });
 
   // mini hoop with a real net
-  const hoop = group(room, [-3.55, 4.6, -4.13]);
+  const hoop = group(room, [-4.1, 4.75, -4.13]);
   rbox(1.25, 0.82, 0.05, 0.02, plastic("#FAFAFA", 0.3), hoop);
   const sq = plastic("#E4572E", 0.4);
   box(0.46, 0.03, 0.056, sq, hoop, [0, 0.02, 0]); box(0.46, 0.03, 0.056, sq, hoop, [0, -0.28, 0]);
@@ -482,7 +483,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     tube([Math.cos(a) * 0.24, -0.36, 0.3 + Math.sin(a) * 0.24], [Math.cos(b) * 0.15, -0.68, 0.3 + Math.sin(b) * 0.15], 0.004, netM, hoop);
     tube([Math.cos(a) * 0.24, -0.36, 0.3 + Math.sin(a) * 0.24], [Math.cos(a - 1.5 * Math.PI / 6) * 0.15, -0.68, 0.3 + Math.sin(a - 1.5 * Math.PI / 6) * 0.15], 0.004, netM, hoop);
   }
-  const rimWorld = new T.Vector3(-3.55, 4.6 - 0.36, -4.13 + 0.3);
+  const rimWorld = new T.Vector3(-4.1, 4.75 - 0.36, -4.13 + 0.3);
 
   // basketball with real seams
   const ballTex = canvasTex(1024, 512, (c) => {
@@ -504,7 +505,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   const ballHome = ballG.position.clone();
 
   // shelf with 3D prints
-  const prints = group(room, [2.6, 4.2, -4.0], "prints");
+  const prints = group(room, [2.8, 4.3, -4.0], "prints");
   rbox(2.7, 0.07, 0.5, 0.02, mat("#C9A57C", { map: plankTex.tex, roughness: 0.6 }), prints);
   for (const x of [-1.1, 1.1]) rbox(0.05, 0.28, 0.42, 0.01, metal("#30343E", 0.4), prints, [x, -0.16, -0.02]);
   const pla = (c: string) => mat(c, { roughness: 0.55 });
@@ -553,13 +554,13 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   // keyboard + mouse
   rbox(1.05, 0.045, 0.34, 0.02, plastic("#2A2E38", 0.4), desk, [0, 1.58, 0.38]);
   for (let rr = 0; rr < 5; rr++) for (let k = 0; k < 14; k++) rbox(0.06, 0.025, 0.055, 0.008, plastic(rr === 4 && k > 3 && k < 10 ? "#E3D6BF" : "#F1E8D8", 0.5), desk, [-0.46 + k * 0.071, 1.61, 0.26 + rr * 0.062]);
-  const mouse = sphere(1, plastic("#2A2E38", 0.35), desk, [0.85, 1.58, 0.42], 20);
+  const mouse = sphere(1, plastic("#2A2E38", 0.35), desk, [0.72, 1.58, 0.4], 20);
   mouse.scale.set(0.06, 0.035, 0.1);
   // monitors (BenQ PD2706U + second screen)
   const screenL = canvasTex(1024, 600, (c) => drawKdrama(c));
   const screenR = canvasTex(1024, 600, (c) => drawPlayer(c, 0));
-  const monitors = group(desk, [-0.85, 0, -0.32], "monitors");
-  const music = group(desk, [0.98, 0, -0.32], "music");
+  const monitors = group(desk, [-0.82, 0, -0.32], "monitors");
+  const music = group(desk, [0.9, 0, -0.32], "music");
   const screenMats: THREE_NS.MeshBasicMaterial[] = [];
   function monitor(parent: THREE_NS.Group, tex: THREE_NS.Texture, rotY: number, label: string) {
     parent.rotation.y = rotY;
@@ -578,7 +579,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   // PreSonus Eris 4.5
   const speakers = group(desk, [0, 0, -0.32], "speakers");
   const cones: Obj[] = [];
-  for (const sx of [-1.92, 1.92]) {
+  for (const sx of [-1.94, 1.94]) {
     const sp = group(speakers, [sx, 1.545, 0]);
     sp.rotation.y = sx < 0 ? 0.28 : -0.28;
     rbox(0.42, 0.64, 0.44, 0.03, plastic("#24272F", 0.55), sp, [0, 0.32, 0]);
@@ -609,7 +610,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   disc(0.012, 0.02, metal("#C9CDD2", 0.2), scarlett, [0.21, 0.04, 0.152], 12);
   decal(textTex("Focusrite", "#FFFFFF", "700 60px Arial", 512, 96), 0.16, 0.03, scarlett, [-0.1, 0.121, 0.03], [-Math.PI / 2, 0, 0]);
   // Stream Deck with icon keys
-  const deck = group(desk, [0.58, 1.545, 0.62], "streamdeck");
+  const deck = group(desk, [1.08, 1.545, 0.62], "streamdeck");
   rbox(0.2, 0.04, 0.14, 0.015, plastic("#1B1E25"), deck, [0, 0.02, -0.03]);
   const deckBody = group(deck, [0, 0.08, 0]);
   deckBody.rotation.x = -0.55;
@@ -629,10 +630,10 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     rbox(0.075, 0.02, 0.075, 0.01, km, deckBody, [-0.18 + k * 0.09, 0.033, -0.09 + rr * 0.09]).castShadow = false;
   }
   // Shure MV7X on a spring boom arm
-  const mic = group(desk, [-1.85, 1.545, -0.55], "mic");
+  const mic = group(desk, [-2.08, 1.545, -0.73], "mic");
   rbox(0.14, 0.18, 0.14, 0.02, metal("#1C1F26", 0.4), mic, [0, 0.09, 0]);
   const armM = metal("#17191E", 0.4);
-  const A1: V3 = [0, 0.18, 0], A2: V3 = [0.25, 1.0, 0.35], A3: V3 = [0.62, 0.82, 1.0];
+  const A1: V3 = [0, 0.18, 0], A2: V3 = [0.2, 1.05, 0.32], A3: V3 = [0.58, 0.9, 1.05];
   for (const off of [-0.025, 0.025]) {
     tube([A1[0] + off, A1[1], A1[2]], [A2[0] + off, A2[1], A2[2]], 0.012, armM, mic);
     tube([A2[0] + off, A2[1], A2[2]], [A3[0] + off, A3[1], A3[2]], 0.011, armM, mic);
@@ -653,7 +654,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   disposables.push(onAirMat);
   rbox(0.07, 0.012, 0.01, 0.004, onAirMat, micBody, [0, -0.06, 0.062]);
   // Raspberry Pi 5 in its cage
-  const pi = group(desk, [1.72, 1.545, 0.32], "pi");
+  const pi = group(desk, [1.78, 1.545, 0.36], "pi");
   rbox(0.46, 0.025, 0.32, 0.01, plastic("#2C7A47", 0.5), pi, [0, 0.07, 0]);
   rbox(0.1, 0.012, 0.1, 0.005, plastic("#111214", 0.4), pi, [0.02, 0.09, 0.02]);
   rbox(0.06, 0.01, 0.06, 0.004, plastic("#111214", 0.4), pi, [-0.1, 0.09, -0.05]);
@@ -673,25 +674,35 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   const ledMat = new T.MeshStandardMaterial({ color: "#20242C", emissive: "#3BD16F", emissiveIntensity: 1 });
   disposables.push(ledMat);
   sphere(0.01, ledMat, pi, [-0.2, 0.09, 0.14], 8);
-  // desk lamp
-  const lamp = group(desk, [-1.45, 1.545, 0.5], "lamp");
-  cyl(0.15, 0.17, 0.04, metal("#15213B", 0.4), lamp, [0, 0.02, 0], 32);
-  const L1: V3 = [0, 0.05, 0], L2: V3 = [0.1, 0.62, -0.18], L3: V3 = [0.46, 0.78, 0.04];
-  for (const off of [-0.018, 0.018]) { tube([L1[0], L1[1], L1[2] + off], [L2[0], L2[1], L2[2] + off], 0.01, metal("#15213B", 0.4), lamp); tube([L2[0], L2[1], L2[2] + off], [L3[0], L3[1], L3[2] + off], 0.01, metal("#15213B", 0.4), lamp); }
-  sphere(0.03, metal("#E4572E", 0.4), lamp, L2, 16);
-  sphere(0.025, metal("#E4572E", 0.4), lamp, L3, 16);
-  const shadeGeo = new T.CylinderGeometry(0.05, 0.17, 0.22, 32, 1, true);
-  const shade = mesh(shadeGeo, mat("#E4572E", { side: T.DoubleSide, roughness: 0.4 }), lamp, [0.52, 0.66, 0.08]);
-  shade.rotation.z = -0.55;
-  const bulbMat = new T.MeshStandardMaterial({ color: "#FFF4D6", emissive: "#FFD58A", emissiveIntensity: 0 });
-  disposables.push(bulbMat);
-  sphere(0.05, bulbMat, lamp, [0.55, 0.6, 0.09], 12).castShadow = false;
-  const lampLight = new T.SpotLight("#FFD08A", 0, 6, 0.9, 0.6, 1.6);
-  lampLight.position.set(0.55, 0.6, 0.1);
-  lampLight.target.position.set(0.9, -0.2, 0.2);
-  lampLight.castShadow = true;
-  lampLight.shadow.mapSize.set(512, 512);
-  lamp.add(lampLight, lampLight.target);
+  // Nanoleaf Shapes triangles above the desk (between the screens and the shelf)
+  const nanoleaf = group(room, [2.75, 3.04, -4.17], "nanoleaf");
+  const NS = 0.36, NH = (NS * Math.sqrt(3)) / 2;
+  const triShape = new T.Shape();
+  const ts = NS - 0.035, th = (ts * Math.sqrt(3)) / 2;
+  triShape.moveTo(-ts / 2, -th / 3); triShape.lineTo(ts / 2, -th / 3); triShape.lineTo(0, (2 * th) / 3); triShape.closePath();
+  const triGeo = new T.ExtrudeGeometry(triShape, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.012, bevelSegments: 2 });
+  disposables.push(triGeo);
+  const nanoPanels: { m: THREE_NS.MeshStandardMaterial; u: number; v: number }[] = [];
+  const cells: [number, number][] = [];
+  for (let i = 0; i <= 7; i++) cells.push([i, 0]);
+  for (let i = 1; i <= 6; i++) cells.push([i, 1]);
+  for (let i = 3; i <= 4; i++) cells.push([i, 2]);
+  for (const [i, row] of cells) {
+    const up = (i + row) % 2 === 0;
+    const m = new T.MeshStandardMaterial({ color: "#F4F1EA", roughness: 0.9, emissive: "#000000", emissiveIntensity: 1, envMapIntensity: 0.2 });
+    disposables.push(m);
+    const x = (i - 3.5) * (NS / 2), y = row * NH + (up ? NH / 3 : (2 * NH) / 3);
+    const o = new T.Mesh(triGeo, m);
+    o.position.set(x, y, 0);
+    if (!up) o.rotation.z = Math.PI;
+    nanoleaf.add(o);
+    nanoPanels.push({ m, u: (i - 3.5) / 7, v: row / 2 });
+  }
+  const nanoGlow = new T.PointLight("#FFB070", 0, 4.5, 2);
+  nanoGlow.position.set(0, 0.45, 0.35);
+  nanoleaf.add(nanoGlow);
+  let nanoMode = 0; // 0 flow · 1 sunset · 2 off
+  const tmpC = new T.Color();
   // ergonomic chair
   const chair = group(room, [2.5, 0, -1.55]);
   chair.rotation.y = 0.25;
@@ -707,7 +718,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     sphere(0.05, plastic("#16181D"), chair, [Math.cos(a) * 0.42, 0.05, Math.sin(a) * 0.42], 12);
   }
   // plant in the corner
-  const plant = group(room, [4.4, 0, -3.6]);
+  const plant = group(room, [4.6, 0, -1.55]);
   cyl(0.28, 0.22, 0.55, mat("#E3D6BF", { roughness: 0.8 }), plant, [0, 0.275, 0], 28);
   cyl(0.26, 0.26, 0.02, "#4A3A2A", plant, [0, 0.54, 0], 28);
   for (let k = 0; k < 9; k++) {
@@ -808,6 +819,83 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   const lanternLight = new T.PointLight("#FFC56A", 0, 3.5, 2);
   lanternLight.position.set(-0.5, 0.4, 0.35);
   tent.add(lanternLight);
+
+  // Badminton: Yonex Astrox 77 (red / black, 3U-G4) on the rug, a tube of RSL 3 shuttles
+  const badminton = group(room, [0.75, 0, 2.05], "badminton");
+  {
+    const U = 1.3;
+    const racket = group(badminton, [0, 0.012 * U, 0]);
+    racket.rotation.y = 0.95;
+    const red = mat("#C8102E", { roughness: 0.3, metalness: 0.25 }), blk = mat("#141519", { roughness: 0.35, metalness: 0.2 });
+    const hx = 0.555 * U, ax = 0.125 * U, az = 0.1 * U;
+    const ring: V3[] = [];
+    for (let k = 0; k < 48; k++) { const a = (k / 48) * Math.PI * 2; ring.push([hx + Math.cos(a) * ax, 0.008, Math.sin(a) * az]); }
+    curve(ring, 0.0065 * U, red, racket, true, 120);
+    const topArc: V3[] = [];
+    for (let k = -6; k <= 6; k++) { const a = (k / 48) * Math.PI * 2; topArc.push([hx + Math.cos(a) * ax, 0.0085, Math.sin(a) * az]); }
+    curve(topArc, 0.0068 * U, blk, racket, false, 30);
+    const strings = canvasTex(256, 256, (c) => {
+      c.clearRect(0, 0, 256, 256);
+      c.strokeStyle = "rgba(120,122,128,1)"; c.lineWidth = 3;
+      for (let k = 6; k < 256; k += 12) { c.beginPath(); c.moveTo(k, 0); c.lineTo(k, 256); c.stroke(); c.beginPath(); c.moveTo(0, k); c.lineTo(256, k); c.stroke(); }
+    });
+    const strMat = new T.MeshStandardMaterial({ map: strings.tex, transparent: true, alphaTest: 0.3, side: T.DoubleSide, roughness: 0.6 });
+    disposables.push(strMat);
+    const bedM = mesh(new T.CircleGeometry(1, 48), strMat, racket, [hx, 0.008, 0], false);
+    bedM.rotation.x = -Math.PI / 2;
+    bedM.scale.set(ax * 0.98, az * 0.98, 1);
+    tube([0.43 * U, 0.008, 0], [hx - ax + 0.004, 0.008, 0], 0.006 * U, red, racket);
+    tube([0.2 * U, 0.008, 0], [0.43 * U, 0.008, 0], 0.0045 * U, blk, racket);
+    const shaftLogo = textTex("YONEX ASTROX 77", "#C8102E", "800 52px Arial", 512, 64);
+    decal(shaftLogo, 0.17 * U, 0.012, racket, [0.31 * U, 0.0145, 0], [-Math.PI / 2, 0, 0]);
+    const gripTex = canvasTex(64, 256, (c) => { c.fillStyle = "#16171B"; c.fillRect(0, 0, 64, 256); c.strokeStyle = "#2C2E34"; c.lineWidth = 6; for (let y = -64; y < 320; y += 22) { c.beginPath(); c.moveTo(0, y); c.lineTo(64, y + 30); c.stroke(); } });
+    const gripMat = new T.MeshStandardMaterial({ map: gripTex.tex, roughness: 0.9 });
+    disposables.push(gripMat);
+    const grip = cyl(0.0135 * U, 0.0125 * U, 0.2 * U, gripMat, racket, [0.1 * U, 0.008, 0], 12);
+    grip.rotation.z = Math.PI / 2;
+    const cap = disc(0.0145 * U, 0.01, red, racket, [0.003, 0.008, 0], 16);
+    cap.rotation.set(0, Math.PI / 2, 0);
+    // RSL 3 tube lying on the rug
+    const tubeTex = canvasTex(512, 128, (c) => {
+      c.fillStyle = "#F4F4F1"; c.fillRect(0, 0, 512, 128);
+      c.fillStyle = "#1D3F8F"; c.fillRect(0, 0, 512, 22); c.fillRect(0, 106, 512, 22);
+      c.fillStyle = "#C8102E"; c.fillRect(150, 34, 212, 60);
+      c.fillStyle = "#FFFFFF"; c.font = "900 46px Arial"; c.textAlign = "center"; c.fillText("RSL  3", 256, 80);
+    });
+    const tubeMat = new T.MeshStandardMaterial({ map: tubeTex.tex, roughness: 0.45 });
+    disposables.push(tubeMat);
+    const tubeG = group(badminton, [-0.3, 0.058, 0.32]);
+    tubeG.rotation.y = 0.35;
+    const shell = cyl(0.058, 0.058, 0.52, tubeMat, tubeG, [0, 0, 0], 28);
+    shell.rotation.z = Math.PI / 2;
+    for (const x of [-0.265, 0.265]) { const cp = cyl(0.061, 0.061, 0.03, plastic("#1D3F8F", 0.4), tubeG, [x, 0, 0], 28); cp.rotation.z = Math.PI / 2; }
+  }
+  // feather shuttles: cork base + scalloped feather skirt
+  const featherTex = canvasTex(256, 128, (c) => {
+    c.clearRect(0, 0, 256, 128);
+    for (let k = 0; k < 16; k++) {
+      const x0 = k * 16;
+      c.fillStyle = "rgba(250,250,247,.97)";
+      c.beginPath(); c.moveTo(x0 + 2, 128); c.lineTo(x0 + 2, 26); c.quadraticCurveTo(x0 + 8, 2, x0 + 14, 26); c.lineTo(x0 + 14, 128); c.fill();
+      c.strokeStyle = "rgba(150,150,140,.7)"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x0 + 8, 128); c.lineTo(x0 + 8, 14); c.stroke();
+    }
+  });
+  const featherMat = new T.MeshStandardMaterial({ map: featherTex.tex, transparent: true, alphaTest: 0.4, side: T.DoubleSide, roughness: 0.8 });
+  disposables.push(featherMat);
+  function shuttle(parent: Obj, p: V3) {
+    const sh = group(parent, p);
+    const k = 1.3;
+    const cork = sphere(0.0135 * k, plastic("#F7F5EE", 0.6), sh, [0, 0.0135 * k, 0], 16);
+    cork.scale.y = 0.95;
+    mesh(new T.CylinderGeometry(0.033 * k, 0.0135 * k, 0.065 * k, 32, 1, true), featherMat, sh, [0, 0.0135 * k + 0.0325 * k + 0.008, 0]);
+    torus(0.019 * k, 0.0012, plastic("#1D3F8F", 0.6), sh, [0, 0.032 * k, 0], 24).rotation.x = Math.PI / 2;
+    torus(0.026 * k, 0.0012, plastic("#1D3F8F", 0.6), sh, [0, 0.05 * k, 0], 24).rotation.x = Math.PI / 2;
+    return sh;
+  }
+  shuttle(badminton, [-0.25, 0, -0.35]);
+  const flyer = shuttle(badminton, [0.05, 0, -0.18]);
+  let serve = -1;
+  const serveFrom = new T.Vector3(0.05, 0, -0.18), serveTo = new T.Vector3(1.0, 0, 0.6);
 
   // Creality SparkX i7 on the floor: open gantry, moving bed, toolhead, CFS Lite spool box
   const printer = group(room, [-0.2, 0, -3.55], "printer");
@@ -1095,7 +1183,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   let shot: { t: number; from: THREE_NS.Vector3; miss: boolean } | null = null;
   let flashT = -1, recT = -1, onAirT = -1, printT = -1;
   const keyFlash = new Map<number, number>();
-  let lampOn = false, lanternOn = false;
+  let lanternOn = false;
   let printJob = -1;
   function easter(id: HobbyId) {
     switch (id) {
@@ -1106,7 +1194,8 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
         bikeGroups[id].traverse((o) => { if (wheels.includes(o)) spinning.set(o, 14); });
         break;
       case "medals": medalSwing.forEach((m, i) => (m.userData.swing = 0.5 + i * 0.12)); break;
-      case "lamp": lampOn = !lampOn; break;
+      case "nanoleaf": nanoMode = (nanoMode + 1) % 3; break;
+      case "badminton": if (serve < 0) serve = 0; break;
       case "tent": lanternOn = !lanternOn; break;
       case "printer": printJob = 0; printed.visible = true; printed.scale.y = 0.001; break;
       case "camera": flashT = 0; recT = 0; break;
@@ -1145,7 +1234,6 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     windowLight.intensity = d ? 2.5 : 9;
     windowLight.color.set(d ? "#8FA8FF" : "#DDEBFF");
     (scene as unknown as { environmentIntensity: number }).environmentIntensity = d ? 0.2 : 0.8;
-    if (d) lampOn = true;
   }
   setDark(dark);
 
@@ -1218,8 +1306,28 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
         }
       }
     }
-    lampLight.intensity += ((lampOn ? 14 : 0) - lampLight.intensity) * Math.min(1, dt * 6);
-    bulbMat.emissiveIntensity = lampOn ? 2 : 0;
+    {
+      const on = nanoMode !== 2, base = dark ? 1.6 : 0.75;
+      let sr = 0, sg = 0, sb = 0;
+      for (const pnl of nanoPanels) {
+        if (!on) { pnl.m.emissive.setRGB(0, 0, 0); pnl.m.color.set("#F4F1EA"); continue; }
+        if (nanoMode === 0) tmpC.setHSL((pnl.u * 0.35 + pnl.v * 0.15 + time * (reduced ? 0 : 0.05)) % 1, 0.95, 0.45);
+        else tmpC.setHSL(0.02 + pnl.v * 0.05 + pnl.u * 0.03, 0.95, 0.45 + pnl.v * 0.06);
+        pnl.m.emissive.copy(tmpC).multiplyScalar(base);
+        pnl.m.color.copy(tmpC).multiplyScalar(0.22);
+        sr += tmpC.r; sg += tmpC.g; sb += tmpC.b;
+      }
+      const n = nanoPanels.length;
+      if (on) nanoGlow.color.setRGB(sr / n, sg / n, sb / n);
+      nanoGlow.intensity += ((on ? (dark ? 9 : 3) : 0) - nanoGlow.intensity) * Math.min(1, dt * 5);
+    }
+    if (serve >= 0) {
+      serve += dt / 1.6;
+      const t = Math.min(1, serve);
+      flyer.position.set(serveFrom.x + (serveTo.x - serveFrom.x) * t, serveFrom.y + Math.sin(t * Math.PI) * 2.2, serveFrom.z + (serveTo.z - serveFrom.z) * t);
+      flyer.rotation.set(t < 0.5 ? -t * 6 : Math.PI - 0.2, 0, t * 4);
+      if (t >= 1) { serve = -1; serveFrom.copy(flyer.position).setY(0); serveTo.set(-0.6 + Math.random() * 1.8, 0, -1.0 + Math.random() * 1.8); flyer.rotation.set(0, 0, 0); flyer.position.y = 0; }
+    }
     lanternLight.intensity += ((lanternOn ? 5 : 0) - lanternLight.intensity) * Math.min(1, dt * 6);
     lanternMat.emissiveIntensity = lanternOn ? 2 : 0;
     if (flashT >= 0) { flashT += dt; flash.intensity = flashT < 0.12 ? 30 : 0; if (flashT > 0.2) flashT = -1; }
@@ -1249,7 +1357,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     screenMats.forEach((m) => m.color.setScalar(dark ? 1 : 0.92));
 
     renderer.render(scene, camera);
-    const busy = !!tween || !!shot || flashT >= 0 || printT >= 0 || printJob >= 0;
+    const busy = !!tween || !!shot || flashT >= 0 || printT >= 0 || printJob >= 0 || serve >= 0;
     if (visible && (!reduced || busy)) raf = requestAnimationFrame(frame);
   }
   const start = () => { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame); };
