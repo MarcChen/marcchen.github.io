@@ -34,7 +34,7 @@ const en: Table = {
   pi: { kind: "Tech", name: "Raspberry Pi in its cage", text: "My homelab: self-hosted services running in Docker.", link: { href: "/blog/spotify-free/", label: "Read: self-hosted music" } },
   prints: { kind: "Tech", name: "3D prints", text: "A shelf of things printed at home." },
   nanoleaf: { kind: "Desk", name: "Nanoleaf Shapes", text: "Triangle light panels above the desk.", play: "Click again to change the scene." },
-  badminton: { kind: "Badminton", name: "Yonex Astrox 77 · RSL 3", text: "My racket in red and black (3U-G4) and a tube of RSL 3 feather shuttles.", play: "Click again to serve a shuttle." },
+  badminton: { kind: "Badminton", name: "Yonex Astrox 77 · RSL 3", text: "My Astrox 77 rackets in red and black (3U-G4), the racket bag and a tube of RSL Tourney No. 3 feather shuttles.", play: "Click again to serve a shuttle." },
   printer: { kind: "Tech", name: "Creality SparkX i7", text: "The 3D printer behind the shelf of prints.", play: "Click again to start a print." },
 };
 
@@ -58,7 +58,7 @@ const fr: Table = {
   pi: { kind: "Tech", name: "Raspberry Pi dans sa cage", text: "Mon homelab : des services auto-hébergés sous Docker.", link: { href: "/blog/spotify-free/", label: "Lire : musique auto-hébergée" } },
   prints: { kind: "Tech", name: "Impressions 3D", text: "Une étagère d’objets imprimés à la maison." },
   nanoleaf: { kind: "Bureau", name: "Nanoleaf Shapes", text: "Des panneaux lumineux triangulaires au-dessus du bureau.", play: "Clique encore pour changer d’ambiance." },
-  badminton: { kind: "Badminton", name: "Yonex Astrox 77 · RSL 3", text: "Ma raquette rouge et noire (3U-G4) et un tube de volants en plumes RSL 3.", play: "Clique encore pour servir un volant." },
+  badminton: { kind: "Badminton", name: "Yonex Astrox 77 · RSL 3", text: "Mes raquettes Astrox 77 rouge et noir (3U-G4), le sac et un tube de volants en plumes RSL Tourney No. 3.", play: "Clique encore pour servir un volant." },
   printer: { kind: "Tech", name: "Creality SparkX i7", text: "L’imprimante 3D derrière l’étagère d’impressions.", play: "Clique encore pour lancer une impression." },
 };
 
@@ -82,7 +82,7 @@ const zh: Table = {
   pi: { kind: "科技", name: "树莓派与保护笼", text: "我的家庭服务器：用 Docker 自托管服务。", link: { href: "/blog/spotify-free/", label: "阅读：自托管音乐" } },
   prints: { kind: "科技", name: "3D 打印", text: "一层在家打印的小物件。" },
   nanoleaf: { kind: "桌面", name: "Nanoleaf 三角灯板", text: "书桌上方的三角形灯板。", play: "再点一次切换灯效。" },
-  badminton: { kind: "羽毛球", name: "Yonex Astrox 77 · RSL 3", text: "我的红黑色球拍（3U-G4）和一筒 RSL 3 羽毛球。", play: "再点一次发球。" },
+  badminton: { kind: "羽毛球", name: "Yonex Astrox 77 · RSL 3", text: "我的红黑色 Astrox 77 球拍（3U-G4）、球拍包和一筒 RSL Tourney No. 3 羽毛球。", play: "再点一次发球。" },
   printer: { kind: "科技", name: "Creality SparkX i7", text: "架子上的 3D 打印件都出自它。", play: "再点一次开始打印。" },
 };
 

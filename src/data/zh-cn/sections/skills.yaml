@@ -1,4 +1,5 @@
-# 部分信息
+# Skills: a periodic table of tools. `summary` is one short line on how I use it;
+# `where` says where (job, school, homelab…).
 section:
   name: 技能
   id: skills
@@ -6,109 +7,185 @@ section:
   weight: 2
   showOnNavbar: true
   filter: true
-  # 可选隐藏部分标题
-  # hideTitle: true
-
-# 过滤按钮
 buttons:
 - name: 全部
-  filter: "all"
-- name: 基础
-  filter: "basic"
+  filter: all
 - name: 编程语言
-  filter: "programming_language"
-- name: 云服务
-  filter: "cloud_services"
-
-# 您的技能
-# 为每项技能提供总结
+  filter: lang
+- name: 数据与机器学习
+  filter: data
+- name: 云与基础设施
+  filter: cloud
+- name: AI 智能体
+  filter: ai
+- name: 工具
+  filter: tools
 skills:
-- name: Python 开发
-  symbol: "Py"
-  logo: "/images/sections/skills/Python_logo.svg"
-  summary: "作为主要的专业开发语言，能够编写可扩展、可测试、可维护的程序。"
-  categories: ["programming_language"]
-  url: "https://www.python.org/"
-
-- name: C++
-  symbol: "C++"
-  logo: "/images/sections/skills/CXX_logo.svg"
-  summary: "熟悉 C/C++ 编程，主要用于学术阶段。"
-  categories: ["programming_language"]
-  url: "https://en.cppreference.com/"
-
+- name: Python
+  symbol: Py
+  logo: /images/sections/skills/Python_logo.svg
+  summary: 预测工具、ETL 管道、API 连接器
+  categories:
+  - lang
+  where:
+  - Veolia
+  - 个人项目
+  url: https://www.python.org/
 - name: SQL
-  symbol: "Sq"
-  logo: "/images/sections/skills/Sql_logo.png"
-  summary: "熟练掌握，用于创建复杂的数据转换工作流。"
-  categories: ["programming_language"]
-
+  symbol: Sq
+  logo: /images/sections/skills/Sql_logo.png
+  summary: 复杂的数据转换流程
+  categories:
+  - lang
+  where:
+  - Veolia
+- name: C++
+  symbol: C+
+  logo: /images/sections/skills/CXX_logo.svg
+  summary: 课程与学校项目
+  categories:
+  - lang
+  where:
+  - 学校
+  url: https://en.cppreference.com/
 - name: MATLAB
-  symbol: "Ml"
-  logo: "/images/sections/skills/Matlab_Logo.png"
-  summary: "在学校期间用于多模式建模系统，计算复杂的物理方程，并可视化结果。"
-  categories: ["programming_language"]
-  url: "https://www.mathworks.com/products/matlab.html/"
-
-- name: LATEX
-  symbol: "Tx"
-  logo: "/images/sections/skills/LaTeX_logo.svg"
-  summary: "主要用于撰写报告和制作演示文稿。"
-  categories: ["basic"]
-  url: "https://fr.wikipedia.org/wiki/LaTeX/"
-
-- name: Terraform
-  symbol: "Tf"
-  logo: "/images/sections/skills/terraform.png"
-  summary: "熟练使用 Terraform 管理 Google Cloud 资源，专注于身份和访问管理（IAM）、云函数和其他数据服务。"
-  categories: ["programming_language"]
-  url: "https://www.terraform.io/"
-
-- name: Linux
-  symbol: "Lx"
-  logo: /images/sections/skills/Linux_logo.svg
-  summary: "作为主要的工作操作系统，能够编写 Bash/Shell 脚本。"
-  categories: ["basic"]
-  url: "https://www.linux.org/"
-
-- name: Git
-  symbol: "Gt"
-  logo: /images/sections/skills/Git_logo.svg
-  summary: "具备 Git 版本控制经验，主要使用 GitLab 进行敏捷开发和 CI/CD 部署，也熟悉 GitHub。"
-  categories: ["basic"]
-  url: "https://git-scm.com/"
-
+  symbol: Ml
+  logo: /images/sections/skills/Matlab_Logo.png
+  summary: 物理建模与可视化
+  categories:
+  - lang
+  where:
+  - 学校
+  url: https://www.mathworks.com/products/matlab.html
+- name: Apache Airflow
+  symbol: Af
+  logo: /images/sections/skills/airflow.svg
+  summary: 编排数据管道
+  categories:
+  - data
+  where:
+  - Veolia
+  url: https://airflow.apache.org/
+- name: dbt
+  symbol: Db
+  logo: /images/sections/skills/dbt.svg
+  summary: 带测试和文档的 SQL 模型
+  categories:
+  - data
+  url: https://www.getdbt.com/
+- name: PyTorch
+  symbol: Pt
+  logo: /images/sections/skills/pytorch.svg
+  summary: 深度学习实验
+  categories:
+  - data
+  url: https://pytorch.org/
+- name: LangGraph
+  symbol: Lg
+  logo: /images/sections/skills/langgraph.svg
+  summary: 有状态的智能体流程
+  categories:
+  - data
+  url: https://www.langchain.com/langgraph
 - name: BigQuery
-  symbol: "Bq"
+  symbol: Bq
   logo: /images/sections/skills/bigquery-icon.png
-  summary: "精通查询和存储成本优化。"
-  categories: ["cloud_services"]
-  url: "https://cloud.google.com/bigquery"
-
-- name: 云存储
-  symbol: "Cs"
+  summary: 优化查询与存储成本
+  categories:
+  - cloud
+  where:
+  - Veolia
+  url: https://cloud.google.com/bigquery
+- name: Cloud Storage
+  symbol: Cs
   logo: /images/sections/skills/Google_Storage-Logo.svg
-  summary: "具备管理非结构化数据可扩展对象存储的经验，优化存储成本并设置生命周期策略。"
-  categories: ["cloud_services"]
-  url: "https://cloud.google.com/storage"
-
-- name: 云函数
-  symbol: "Cf"
-  logo: /images/sections/skills/cloud-functions.png
-  summary: "精通开发事件驱动的无服务器函数，用于自动化任务和集成云服务。"
-  categories: ["cloud_services"]
-  url: "https://cloud.google.com/functions"
-
-- name: Appscript
-  symbol: "As"
-  logo: /images/sections/skills/Google_Apps_Script.png
-  summary: "熟练使用 Google Apps Script 自动化 Google Workspace 任务，开发自定义工作流，并集成第三方 API。"
-  categories: ["cloud_services"]
-  url: "https://developers.google.com/apps-script"
-
-- name: 云编排器（Apache Airflow）
-  symbol: "Af"
-  logo: /images/sections/skills/Cloud_Composer.svg
-  summary: "用于使用 Apache Airflow 编排复杂工作流，管理依赖关系，确保数据管道的无缝执行。"
-  categories: ["cloud_services"]
-  url: "https://cloud.google.com/composer"
+  summary: 原始数据的生命周期策略
+  categories:
+  - cloud
+  where:
+  - Veolia
+  url: https://cloud.google.com/storage
+- name: Cloud Run
+  symbol: Cr
+  logo: /images/sections/skills/cloud-run.svg
+  summary: 事件驱动的无服务器任务
+  categories:
+  - cloud
+  where:
+  - Veolia
+  url: https://cloud.google.com/run
+- name: Terraform
+  symbol: Tf
+  logo: /images/sections/skills/terraform.png
+  summary: 以代码管理 GCP IAM 与数据服务
+  categories:
+  - cloud
+  where:
+  - Veolia
+  url: https://www.terraform.io/
+- name: Docker
+  symbol: Dk
+  logo: /images/sections/skills/docker.svg
+  summary: 树莓派上的自托管服务
+  categories:
+  - cloud
+  where:
+  - 家庭服务器
+  url: https://www.docker.com/
+- name: Antigravity
+  symbol: Ag
+  logo: /images/sections/skills/antigravity.svg
+  summary: 以智能体为核心的 IDE
+  categories:
+  - ai
+  url: https://antigravity.google/
+- name: Claude Code
+  symbol: Cc
+  logo: /images/sections/skills/claude-code.svg
+  summary: 用它构建了这个作品集
+  categories:
+  - ai
+  where:
+  - 本网站
+  url: https://claude.com/product/claude-code
+- name: Codex
+  symbol: Cx
+  logo: /images/sections/skills/codex.svg
+  summary: 编程智能体
+  categories:
+  - ai
+  url: https://openai.com/codex/
+- name: Hermes Agent
+  symbol: Hm
+  logo: /images/sections/skills/hermes-agent.svg
+  summary: 开源智能体
+  categories:
+  - ai
+  url: https://hermes-agent.nousresearch.com/
+- name: Linux
+  symbol: Lx
+  logo: /images/sections/skills/Linux_logo.svg
+  summary: 日常系统，bash 脚本
+  categories:
+  - tools
+  where:
+  - 日常
+  url: https://www.linux.org/
+- name: Git
+  symbol: Gt
+  logo: /images/sections/skills/Git_logo.svg
+  summary: 敏捷团队中的 GitLab CI/CD
+  categories:
+  - tools
+  where:
+  - Veolia
+  url: https://git-scm.com/
+- name: LaTeX
+  symbol: Tx
+  logo: /images/sections/skills/LaTeX_logo.svg
+  summary: 报告与幻灯片
+  categories:
+  - tools
+  where:
+  - 学校
+  url: https://www.latex-project.org/

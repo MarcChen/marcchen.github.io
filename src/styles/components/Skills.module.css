@@ -1,4 +1,5 @@
-/* Skills — periodic table of tools. Fill 0 = cream, 1 = sand, 2 = oat with accent symbol. */
+/* Skills — periodic table of floating elements (Antigravity nod).
+   Fill 0 = cream, 1 = sand, 2 = oat + accent symbol, 3 = ink, 4 = cream + dashed edge. */
 
 .filters {
   display: flex;
@@ -100,10 +101,60 @@
   color: var(--taupe);
 }
 
+[data-fill="3"].tile,
+.key[data-fill="3"] {
+  background: var(--espresso);
+  color: var(--cream);
+  border-color: var(--espresso);
+}
+
+[data-fill="3"].tile .sym {
+  color: var(--cream);
+}
+
+[data-fill="4"].tile,
+.key[data-fill="4"] {
+  background: var(--cream);
+  color: var(--espresso);
+  border-style: dashed;
+}
+
+/* Antigravity: every element drifts on its own slow cycle; the one you point at
+   lifts off and its shadow shrinks on the "floor" below. */
+.slot {
+  position: relative;
+  animation: drift 7s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.53s);
+}
+
+.slot::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -9px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--espresso) 30%, transparent), transparent);
+  transition: transform 0.6s var(--ease-out), opacity 0.6s;
+  pointer-events: none;
+}
+
+.slot:has(.tile:hover)::after,
+.slot:has(.tile.on)::after {
+  transform: scaleX(0.6);
+  opacity: 0.45;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
 .tile:hover,
 .tile.on {
-  transform: translateY(-4px) rotate(-1.5deg);
-  box-shadow: var(--shadow-xl);
+  transform: translateY(-12px) rotate(-1.5deg);
+  box-shadow: 0 22px 30px -18px color-mix(in oklab, var(--espresso) 55%, transparent);
 }
 
 .tile:focus-visible {
@@ -181,6 +232,7 @@
 }
 
 .detailLogo {
+  animation: hover-in 0.7s var(--ease-out) both, bob 5s ease-in-out 0.7s infinite;
   width: 64px;
   height: 64px;
   border-radius: var(--radius-lg);
@@ -214,9 +266,38 @@
   padding: 2px 9px;
 }
 
+@keyframes hover-in {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
 .summary {
   margin: var(--space-3) 0 0;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.where {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.where li {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--oat);
+  color: var(--espresso);
 }
 
 .more {
@@ -259,5 +340,10 @@
 @media (prefers-reduced-motion: reduce) {
   .tile {
     transition: none;
+  }
+
+  .slot,
+  .detailLogo {
+    animation: none;
   }
 }

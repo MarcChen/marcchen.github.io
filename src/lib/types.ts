@@ -85,6 +85,8 @@ export interface Skill {
   logo: string;
   summary: string;
   categories: string[];
+  /** Where I used it (job, school, homelab…), shown as chips. */
+  where?: string[];
   url?: string;
 }
 

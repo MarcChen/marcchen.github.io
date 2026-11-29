@@ -822,11 +822,23 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
 
   // Badminton: Yonex Astrox 77 (red / black, 3U-G4) on the rug, a tube of RSL 3 shuttles
   const badminton = group(room, [0.75, 0, 2.05], "badminton");
-  {
-    const U = 1.3;
-    const racket = group(badminton, [0, 0.012 * U, 0]);
-    racket.rotation.y = 0.95;
-    const red = mat("#C8102E", { roughness: 0.3, metalness: 0.25 }), blk = mat("#141519", { roughness: 0.35, metalness: 0.2 });
+  // Yonex Astrox 77 builder (red / black, 3U-G4): lies along +x, flat in its own group
+  const RU = 1.3;
+  const racketRed = mat("#C8102E", { roughness: 0.3, metalness: 0.25 }), racketBlk = mat("#141519", { roughness: 0.35, metalness: 0.2 });
+  const strings = canvasTex(256, 256, (c) => {
+    c.clearRect(0, 0, 256, 256);
+    c.strokeStyle = "rgba(120,122,128,1)"; c.lineWidth = 3;
+    for (let k = 6; k < 256; k += 12) { c.beginPath(); c.moveTo(k, 0); c.lineTo(k, 256); c.stroke(); c.beginPath(); c.moveTo(0, k); c.lineTo(256, k); c.stroke(); }
+  });
+  const strMat = new T.MeshStandardMaterial({ map: strings.tex, transparent: true, alphaTest: 0.3, side: T.DoubleSide, roughness: 0.6 });
+  const gripTex = canvasTex(64, 256, (c) => { c.fillStyle = "#16171B"; c.fillRect(0, 0, 64, 256); c.strokeStyle = "#2C2E34"; c.lineWidth = 6; for (let y = -64; y < 320; y += 22) { c.beginPath(); c.moveTo(0, y); c.lineTo(64, y + 30); c.stroke(); } });
+  const gripMat = new T.MeshStandardMaterial({ map: gripTex.tex, roughness: 0.9 });
+  const shaftLogo = textTex("YONEX ASTROX 77", "#C8102E", "800 52px Arial", 512, 64);
+  disposables.push(strMat, gripMat);
+  function racketAt(parent: Obj, p: V3, rot: V3) {
+    const racket = group(parent, p);
+    racket.rotation.set(...rot);
+    const U = RU, red = racketRed, blk = racketBlk;
     const hx = 0.555 * U, ax = 0.125 * U, az = 0.1 * U;
     const ring: V3[] = [];
     for (let k = 0; k < 48; k++) { const a = (k / 48) * Math.PI * 2; ring.push([hx + Math.cos(a) * ax, 0.008, Math.sin(a) * az]); }
@@ -834,41 +846,39 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     const topArc: V3[] = [];
     for (let k = -6; k <= 6; k++) { const a = (k / 48) * Math.PI * 2; topArc.push([hx + Math.cos(a) * ax, 0.0085, Math.sin(a) * az]); }
     curve(topArc, 0.0068 * U, blk, racket, false, 30);
-    const strings = canvasTex(256, 256, (c) => {
-      c.clearRect(0, 0, 256, 256);
-      c.strokeStyle = "rgba(120,122,128,1)"; c.lineWidth = 3;
-      for (let k = 6; k < 256; k += 12) { c.beginPath(); c.moveTo(k, 0); c.lineTo(k, 256); c.stroke(); c.beginPath(); c.moveTo(0, k); c.lineTo(256, k); c.stroke(); }
-    });
-    const strMat = new T.MeshStandardMaterial({ map: strings.tex, transparent: true, alphaTest: 0.3, side: T.DoubleSide, roughness: 0.6 });
-    disposables.push(strMat);
     const bedM = mesh(new T.CircleGeometry(1, 48), strMat, racket, [hx, 0.008, 0], false);
     bedM.rotation.x = -Math.PI / 2;
     bedM.scale.set(ax * 0.98, az * 0.98, 1);
     tube([0.43 * U, 0.008, 0], [hx - ax + 0.004, 0.008, 0], 0.006 * U, red, racket);
     tube([0.2 * U, 0.008, 0], [0.43 * U, 0.008, 0], 0.0045 * U, blk, racket);
-    const shaftLogo = textTex("YONEX ASTROX 77", "#C8102E", "800 52px Arial", 512, 64);
     decal(shaftLogo, 0.17 * U, 0.012, racket, [0.31 * U, 0.0145, 0], [-Math.PI / 2, 0, 0]);
-    const gripTex = canvasTex(64, 256, (c) => { c.fillStyle = "#16171B"; c.fillRect(0, 0, 64, 256); c.strokeStyle = "#2C2E34"; c.lineWidth = 6; for (let y = -64; y < 320; y += 22) { c.beginPath(); c.moveTo(0, y); c.lineTo(64, y + 30); c.stroke(); } });
-    const gripMat = new T.MeshStandardMaterial({ map: gripTex.tex, roughness: 0.9 });
-    disposables.push(gripMat);
     const grip = cyl(0.0135 * U, 0.0125 * U, 0.2 * U, gripMat, racket, [0.1 * U, 0.008, 0], 12);
     grip.rotation.z = Math.PI / 2;
     const cap = disc(0.0145 * U, 0.01, red, racket, [0.003, 0.008, 0], 16);
     cap.rotation.set(0, Math.PI / 2, 0);
+    return racket;
+  }
+  {
+    racketAt(badminton, [0, 0.012 * RU, 0], [0, 0.95, 0]);
     // RSL 3 tube lying on the rug
-    const tubeTex = canvasTex(512, 128, (c) => {
-      c.fillStyle = "#F4F4F1"; c.fillRect(0, 0, 512, 128);
-      c.fillStyle = "#1D3F8F"; c.fillRect(0, 0, 512, 22); c.fillRect(0, 106, 512, 22);
-      c.fillStyle = "#C8102E"; c.fillRect(150, 34, 212, 60);
-      c.fillStyle = "#FFFFFF"; c.font = "900 46px Arial"; c.textAlign = "center"; c.fillText("RSL  3", 256, 80);
+    // RSL Tourney No.3: white tube, green end bands and a green label running along the tube
+    const tubeTex = canvasTex(256, 512, (c) => {
+      c.fillStyle = "#F4F4F1"; c.fillRect(0, 0, 256, 512);
+      c.fillStyle = "#1E8C45"; c.fillRect(0, 0, 256, 34); c.fillRect(0, 478, 256, 34);
+      c.fillRect(60, 120, 136, 272);
+      c.save(); c.translate(128, 256); c.rotate(Math.PI / 2);
+      c.fillStyle = "#FFFFFF"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.font = "900 36px Arial"; c.fillText("RSL TOURNEY", 0, -16);
+      c.font = "800 30px Arial"; c.fillText("No. 3", 0, 26);
+      c.restore();
     });
     const tubeMat = new T.MeshStandardMaterial({ map: tubeTex.tex, roughness: 0.45 });
     disposables.push(tubeMat);
     const tubeG = group(badminton, [-0.3, 0.058, 0.32]);
     tubeG.rotation.y = 0.35;
     const shell = cyl(0.058, 0.058, 0.52, tubeMat, tubeG, [0, 0, 0], 28);
-    shell.rotation.z = Math.PI / 2;
-    for (const x of [-0.265, 0.265]) { const cp = cyl(0.061, 0.061, 0.03, plastic("#1D3F8F", 0.4), tubeG, [x, 0, 0], 28); cp.rotation.z = Math.PI / 2; }
+    shell.rotation.set(2.36, 0, Math.PI / 2); // label faces up toward the viewer
+    for (const x of [-0.265, 0.265]) { const cp = cyl(0.061, 0.061, 0.03, plastic("#1E8C45", 0.4), tubeG, [x, 0, 0], 28); cp.rotation.z = Math.PI / 2; }
   }
   // feather shuttles: cork base + scalloped feather skirt
   const featherTex = canvasTex(256, 128, (c) => {
@@ -888,14 +898,121 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     const cork = sphere(0.0135 * k, plastic("#F7F5EE", 0.6), sh, [0, 0.0135 * k, 0], 16);
     cork.scale.y = 0.95;
     mesh(new T.CylinderGeometry(0.033 * k, 0.0135 * k, 0.065 * k, 32, 1, true), featherMat, sh, [0, 0.0135 * k + 0.0325 * k + 0.008, 0]);
-    torus(0.019 * k, 0.0012, plastic("#1D3F8F", 0.6), sh, [0, 0.032 * k, 0], 24).rotation.x = Math.PI / 2;
-    torus(0.026 * k, 0.0012, plastic("#1D3F8F", 0.6), sh, [0, 0.05 * k, 0], 24).rotation.x = Math.PI / 2;
+    torus(0.019 * k, 0.0012, plastic("#1E8C45", 0.6), sh, [0, 0.032 * k, 0], 24).rotation.x = Math.PI / 2;
+    torus(0.026 * k, 0.0012, plastic("#1E8C45", 0.6), sh, [0, 0.05 * k, 0], 24).rotation.x = Math.PI / 2;
     return sh;
   }
   shuttle(badminton, [-0.25, 0, -0.35]);
   const flyer = shuttle(badminton, [0.05, 0, -0.18]);
   let serve = -1;
   const serveFrom = new T.Vector3(0.05, 0, -0.18), serveTo = new T.Vector3(1.0, 0, 0.6);
+
+  // Racket bag on the floor, zip open at one end with two more Astrox 77 overflowing
+  const bag = group(room, [1.95, 0, 0.45], "badminton");
+  bag.rotation.y = 0.55;
+  {
+    const nylon = plastic("#17181C", 0.75), panel = plastic("#C8102E", 0.6), trimM = plastic("#2C2E34", 0.7);
+    rbox(1.02, 0.36, 0.42, 0.16, nylon, bag, [0, 0.18, 0]);
+    rbox(0.7, 0.24, 0.02, 0.06, panel, bag, [0.05, 0.19, 0.205]);
+    rbox(0.7, 0.24, 0.02, 0.06, panel, bag, [0.05, 0.19, -0.205]);
+    curve([[-0.46, 0.355, 0], [0, 0.365, 0], [0.4, 0.355, 0]], 0.008, metal("#B9BEC6", 0.3), bag, false, 20);
+    const yx = textTex("YONEX", "#FFFFFF", "italic 900 80px Arial", 256, 96);
+    decal(yx, 0.24, 0.07, bag, [0.05, 0.2, 0.217]);
+    for (const z of [-0.12, 0.12]) curve([[-0.3, 0.33, z], [-0.15, 0.48, z * 1.1], [0.15, 0.48, z * 1.1], [0.3, 0.33, z]], 0.014, trimM, bag, false, 24);
+    // open end: dark opening, rackets sliding out
+    const mouth = rbox(0.04, 0.26, 0.3, 0.08, plastic("#08090B", 0.9), bag, [-0.5, 0.2, 0]);
+    mouth.castShadow = false;
+    racketAt(bag, [0.25, 0.27, 0.06], [0.05, Math.PI + 0.06, 0.22]);
+    racketAt(bag, [0.18, 0.25, -0.07], [-0.06, Math.PI - 0.1, 0.12]);
+  }
+
+  // Low bookcase under the Fuji frame, full of books
+  const books = group(room, [-2.65, 0, -3.98]);
+  books.rotation.y = -Math.PI / 2;
+  {
+    const wood = mat("#D9BE98", { map: plankTex.tex, roughness: 0.6 });
+    const BW = 1.8, BH = 1.2, BD = 0.4;
+    rbox(BD, 0.04, BW, 0.01, wood, books, [0, BH, 0]);
+    rbox(BD, 0.06, BW, 0.01, wood, books, [0, 0.03, 0]);
+    for (const z of [-BW / 2, BW / 2]) rbox(BD, BH, 0.04, 0.01, wood, books, [0, BH / 2, z]);
+    rbox(0.02, BH, BW, 0.005, plastic("#E9DFCB", 0.9), books, [-BD / 2 + 0.01, BH / 2, 0]);
+    const shelves = [0.06, 0.45, 0.84];
+    for (const y of shelves.slice(1)) rbox(BD, 0.035, BW - 0.04, 0.008, wood, books, [0, y, 0]);
+    const spine = ["#15213B", "#E4572E", "#2BA7A0", "#D4A64A", "#7A4E2D", "#2E5E8C", "#C8102E", "#F1E8D8", "#4F6B4A", "#5A1F2B", "#1D2433", "#B8862B"];
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    shelves.forEach((y0, si) => {
+      let z = -BW / 2 + 0.06;
+      const end = BW / 2 - 0.06;
+      while (z < end - 0.05) {
+        if (rnd() < 0.08 && si !== 1) { // a small flat stack
+          for (let k = 0; k < 3; k++) rbox(0.26, 0.04, 0.2 - k * 0.02, 0.006, plastic(spine[(k + si * 3) % spine.length], 0.7), books, [0.02, y0 + 0.02 + k * 0.042, z + 0.11]);
+          z += 0.26;
+          continue;
+        }
+        const w = 0.035 + rnd() * 0.05, h = 0.24 + rnd() * 0.1, d = 0.24 + rnd() * 0.08;
+        const b = rbox(d, h, w, 0.006, plastic(spine[Math.floor(rnd() * spine.length)], 0.65), books, [0.03 + (0.32 - d) / 2, y0 + h / 2 + 0.005, z + w / 2]);
+        if (rnd() < 0.06) b.rotation.x = 0.18;
+        if (rnd() < 0.35) rbox(0.004, 0.012, w * 0.7, 0.002, plastic("#F4EBD8", 0.5), books, [0.03 + (0.32 - d) / 2 + d / 2 + 0.001, y0 + h * 0.72, z + w / 2]);
+        z += w + 0.004;
+      }
+    });
+    // on top: a small plant and a framed photo
+    cyl(0.07, 0.06, 0.12, mat("#E3D6BF", { roughness: 0.8 }), books, [0.02, BH + 0.08, -0.62], 20);
+    sphere(0.11, mat("#4E8A47", { roughness: 0.7 }), books, [0.02, BH + 0.22, -0.62], 14).scale.set(1, 0.8, 1);
+    const ph2 = rbox(0.03, 0.22, 0.17, 0.006, plastic("#15213B", 0.4), books, [-0.08, BH + 0.13, 0.55]);
+    ph2.rotation.z = 0.12;
+  }
+
+  // IKEA Skådis pegboard (back wall, under the hoop) with tools
+  const skadis = group(room, [-4.3, 2.35, -4.16]);
+  {
+    const SW = 0.74, SH = 1.0;
+    const peg = canvasTex(256, 352, (c) => {
+      c.fillStyle = "#F3F2EE"; c.fillRect(0, 0, 256, 352);
+      c.fillStyle = "#BDBAB1";
+      for (let r = 0; r < 22; r++) for (let k = 0; k < 9; k++) {
+        const x = 18 + k * 28 + (r % 2) * 14, y = 12 + r * 15.5;
+        if (x > 244) continue;
+        c.beginPath(); c.roundRect(x - 2.5, y - 6, 5, 12, 2.5); c.fill();
+      }
+    });
+    const pegMat = new T.MeshStandardMaterial({ map: peg.tex, roughness: 0.8 });
+    disposables.push(pegMat);
+    rbox(SW, SH, 0.02, 0.012, pegMat, skadis, [0, 0, 0.01]);
+    const steel = metal("#B9BEC6", 0.3);
+    // screwdrivers
+    [["#C8102E", -0.27], ["#D4A64A", -0.21], ["#2E5E8C", -0.15]].forEach(([c, x]) => {
+      cyl(0.016, 0.014, 0.1, plastic(c as string, 0.45), skadis, [x as number, 0.32, 0.06], 12);
+      cyl(0.004, 0.004, 0.14, steel, skadis, [x as number, 0.2, 0.06], 8);
+    });
+    rbox(0.2, 0.012, 0.05, 0.004, metal("#8A9099", 0.3), skadis, [-0.21, 0.37, 0.045]);
+    // pliers
+    const pl = group(skadis, [0.0, 0.28, 0.05]);
+    for (const s2 of [-1, 1]) { const h = rbox(0.022, 0.16, 0.012, 0.008, plastic("#E4572E", 0.5), pl, [s2 * 0.025, -0.06, 0]); h.rotation.z = s2 * 0.18; }
+    rbox(0.03, 0.07, 0.014, 0.006, steel, pl, [0, 0.05, 0]);
+    // scissors
+    const sc = group(skadis, [0.2, 0.3, 0.05]);
+    for (const s2 of [-1, 1]) { torus(0.022, 0.006, plastic("#2BA7A0", 0.5), sc, [s2 * 0.024, -0.05, 0], 16); const bl = rbox(0.012, 0.11, 0.004, 0.003, steel, sc, [s2 * 0.006, 0.04, 0]); bl.rotation.z = -s2 * 0.08; }
+    // hook + tape measure
+    rbox(0.07, 0.07, 0.035, 0.012, plastic("#F2C230", 0.45), skadis, [0.24, 0.02, 0.05]);
+    disc(0.018, 0.04, plastic("#1B1E25", 0.5), skadis, [0.24, 0.02, 0.07], 16);
+    // hex keys fan
+    for (let k = 0; k < 6; k++) { const hk = rbox(0.006, 0.12 - k * 0.012, 0.006, 0.002, metal("#2A2E36", 0.3), skadis, [-0.22 + k * 0.016, -0.04 + k * 0.006, 0.05]); hk.rotation.z = 0.05 * k; }
+    // small shelf with a filament spool and a cup of pens
+    rbox(0.36, 0.015, 0.12, 0.005, plastic("#F3F2EE", 0.6), skadis, [0.08, -0.22, 0.07]);
+    const sp = group(skadis, [0.0, -0.13, 0.08]);
+    disc(0.075, 0.05, pla("#2BA7A0"), sp, [0, 0, 0], 28);
+    disc(0.082, 0.006, plastic("#1B1E25", 0.5), sp, [0, 0, 0.028], 28);
+    disc(0.082, 0.006, plastic("#1B1E25", 0.5), sp, [0, 0, -0.028], 28);
+    cyl(0.03, 0.026, 0.08, plastic("#15213B", 0.5), skadis, [0.19, -0.17, 0.08], 16);
+    for (const [dx, c] of [[-0.01, "#E4572E"], [0.008, "#2BA7A0"], [0.0, "#D4A64A"]] as const) cyl(0.004, 0.004, 0.1, plastic(c, 0.5), skadis, [0.19 + dx, -0.12, 0.08 + dx], 6);
+    // side cutters + headphones hook (bottom)
+    const ct = group(skadis, [-0.18, -0.34, 0.05]);
+    for (const s2 of [-1, 1]) { const h = rbox(0.018, 0.12, 0.01, 0.007, plastic("#2E5E8C", 0.5), ct, [s2 * 0.02, -0.04, 0]); h.rotation.z = s2 * 0.2; }
+    rbox(0.024, 0.05, 0.012, 0.005, steel, ct, [0, 0.04, 0]);
+    rbox(0.012, 0.012, 0.06, 0.004, steel, skadis, [0.18, -0.3, 0.04]);
+  }
 
   // Creality SparkX i7 on the floor: open gantry, moving bed, toolhead, CFS Lite spool box
   const printer = group(room, [-0.2, 0, -3.55], "printer");

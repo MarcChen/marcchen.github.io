@@ -16,11 +16,11 @@ interface SkillsProps {
   alternate?: boolean;
 }
 
-/** Skills as a periodic table: one element per tool (symbol + real logo),
- *  fill = category. Hover, focus or tap shows the detail panel. */
+/** Skills as a periodic table of floating elements (a nod to Antigravity): one tile per tool
+ *  (symbol + real logo), fill = category. Hover, focus or tap lifts the tile and shows the detail panel. */
 export default function Skills({ data, alternate }: SkillsProps) {
   const categories = data.buttons.filter((b) => b.filter !== "all");
-  const fillOf = (cat: string) => Math.max(0, categories.findIndex((c) => c.filter === cat)) % 3;
+  const fillOf = (cat: string) => Math.max(0, categories.findIndex((c) => c.filter === cat)) % 5;
   const labelOf = (cat: string) => categories.find((c) => c.filter === cat)?.name ?? cat;
 
   const [active, setActive] = useState(0);
@@ -51,7 +51,7 @@ export default function Skills({ data, alternate }: SkillsProps) {
             const cat = s.categories[0];
             const dim = filter !== "all" && !s.categories.includes(filter);
             return (
-              <li key={s.name}>
+              <li key={s.name} className={styles.slot} style={{ "--i": i } as React.CSSProperties}>
                 <button
                   type="button"
                   className={`${styles.tile} ${i === active ? styles.on : ""} ${dim ? styles.dim : ""}`}
@@ -78,13 +78,20 @@ export default function Skills({ data, alternate }: SkillsProps) {
           <aside id="skill-detail" className={styles.detail} aria-live="polite">
             <div className={styles.detailTop}>
               <span className={styles.detailSym}>{skill.symbol ?? skill.name.slice(0, 2)}</span>
-              <span className={styles.detailLogo}>
+              <span className={styles.detailLogo} key={skill.name}>
                 <Image src={cloudinaryUrl(skill.logo)} alt="" width={56} height={56} />
               </span>
             </div>
             <h3 className={styles.detailName}>{skill.name}</h3>
             <span className={styles.cat}>{labelOf(skill.categories[0])}</span>
             <p className={styles.summary}>{skill.summary}</p>
+            {skill.where && skill.where.length > 0 && (
+              <ul className={styles.where}>
+                {skill.where.map((w) => (
+                  <li key={w}>{w}</li>
+                ))}
+              </ul>
+            )}
             {skill.url && (
               <a href={skill.url} target="_blank" rel="noopener noreferrer" className={styles.more}>
                 {new URL(skill.url).hostname.replace(/^www\./, "")}
