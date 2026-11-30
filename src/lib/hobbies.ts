@@ -36,7 +36,7 @@ const en: Table = {
   nanoleaf: { kind: "Desk", name: "Nanoleaf Shapes", text: "Triangle light panels above the desk.", play: "Click again to change the scene." },
   badminton: { kind: "Badminton", name: "Yonex Astrox 77 · Aerosensa 50", text: "My Astrox 77 in red and black (3U-G4), the Yonex racket bag and a tube of Aerosensa 50 feather shuttles.", play: "Click again to serve a shuttle." },
   printer: { kind: "Tech", name: "Creality SparkX i7", text: "The 3D printer behind the shelf of prints.", play: "Click again to start a print." },
-  style: { kind: "Style", name: "Arc'teryx & Stüssy caps · sneakers", text: "Caps on the bookcase and the sneakers I wear every day." },
+  style: { kind: "Style", name: "Arc'teryx & Stüssy caps", text: "My two everyday caps, on top of the bookcase." },
 };
 
 const fr: Table = {
@@ -61,7 +61,7 @@ const fr: Table = {
   nanoleaf: { kind: "Bureau", name: "Nanoleaf Shapes", text: "Des panneaux lumineux triangulaires au-dessus du bureau.", play: "Clique encore pour changer d’ambiance." },
   badminton: { kind: "Badminton", name: "Yonex Astrox 77 · Aerosensa 50", text: "Ma raquette Astrox 77 rouge et noir (3U-G4), le sac Yonex et un tube de volants en plumes Aerosensa 50.", play: "Clique encore pour servir un volant." },
   printer: { kind: "Tech", name: "Creality SparkX i7", text: "L’imprimante 3D derrière l’étagère d’impressions.", play: "Clique encore pour lancer une impression." },
-  style: { kind: "Style", name: "Casquettes Arc'teryx & Stüssy · sneakers", text: "Les casquettes sur la bibliothèque et les sneakers que je porte tous les jours." },
+  style: { kind: "Style", name: "Casquettes Arc'teryx & Stüssy", text: "Mes deux casquettes de tous les jours, sur la bibliothèque." },
 };
 
 const zh: Table = {
@@ -86,7 +86,7 @@ const zh: Table = {
   nanoleaf: { kind: "桌面", name: "Nanoleaf 三角灯板", text: "书桌上方的三角形灯板。", play: "再点一次切换灯效。" },
   badminton: { kind: "羽毛球", name: "Yonex Astrox 77 · Aerosensa 50", text: "我的红黑色 Astrox 77 球拍（3U-G4）、Yonex 球拍包和一筒 Aerosensa 50 羽毛球。", play: "再点一次发球。" },
   printer: { kind: "科技", name: "Creality SparkX i7", text: "架子上的 3D 打印件都出自它。", play: "再点一次开始打印。" },
-  style: { kind: "穿搭", name: "Arc'teryx 与 Stüssy 帽子 · 球鞋", text: "书架上的帽子和我每天穿的球鞋。" },
+  style: { kind: "穿搭", name: "Arc'teryx 与 Stüssy 帽子", text: "我每天戴的两顶帽子，放在书架上。" },
 };
 
 const TABLES: Record<Locale, Table> = { en, fr, "zh-cn": zh };

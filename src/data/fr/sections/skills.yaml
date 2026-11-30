@@ -116,7 +116,7 @@ skills:
   url: https://cloud.google.com/run
 - name: Terraform
   symbol: Tf
-  logo: /images/sections/skills/terraform.png
+  logo: /images/sections/skills/terraform-logo.png
   summary: IAM et services data GCP en code
   categories:
   - cloud

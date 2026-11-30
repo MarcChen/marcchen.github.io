@@ -50,6 +50,8 @@ export interface RoomAddons {
 
 export interface RoomOptions {
   addons: RoomAddons;
+  /** CSS font-family of a brush-script web font, used for the Stüssy signature on the cap. */
+  scriptFont?: string;
   /** URL of the Mount Fuji photo for the frame and the Instax print. */
   fujiUrl?: string;
   dark?: boolean;
@@ -102,7 +104,7 @@ const VIEWS: Record<HobbyId, { pos: V3; look: V3 }> = {
   nanoleaf: { pos: [2.75, 3.6, 0.2], look: [2.75, 3.45, -4.0] },
   badminton: { pos: [1.95, 1.65, 3.3], look: [0.95, 0.2, 1.8] },
   printer: { pos: [0.7, 1.7, -0.6], look: [-0.45, 0.45, -3.5] },
-  style: { pos: [-1.6, 2.0, -0.9], look: [-2.6, 0.75, -3.65] },
+  style: { pos: [-2.2, 2.1, -2.3], look: [-2.7, 1.3, -3.95] },
 };
 const HOME = { pos: [11.0, 7.0, 12.4] as V3, look: [0.4, 2.0, -0.8] as V3 };
 
@@ -959,7 +961,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     ph2.rotation.z = 0.12;
   }
 
-  // Caps on the bookcase (Arc'teryx, Stüssy) and two pairs of sneakers on the floor in front of it
+  // Caps on the bookcase: Arc'teryx and Stüssy
   const style = group(room, [0, 0, 0], "style");
   function cap(p: V3, rotY: number, crownC: string, brimC: string, logo: THREE_NS.Texture, logoW: number) {
     const g = group(style, p);
@@ -979,28 +981,22 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   {
     const top = 1.22; // bookcase top, between the plant and the framed photo
     cap([-2.45, top, -4.0], 0.35, "#1B1C1F", "#1B1C1F", textTex("ARC'TERYX", "#C9CDD2", "800 64px Arial", 512, 128), 0.085);
-    cap([-2.95, top, -4.0], -0.25, "#E6DDC8", "#1F3A2E", textTex("Stüssy", "#141519", "italic 900 92px 'Brush Script MT', 'Segoe Script', cursive", 512, 160), 0.09);
+    // Stüssy: hand-lettered signature in a brush script, redrawn once the web font is ready
+    const scriptFamily = opts.scriptFont ?? "'Brush Script MT', 'Segoe Script', cursive";
+    const drawSig = (c: CanvasRenderingContext2D) => {
+      c.clearRect(0, 0, 512, 192);
+      c.save();
+      c.translate(256, 104);
+      c.rotate(-0.12);
+      c.fillStyle = "#121316"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.font = `400 118px ${scriptFamily}`;
+      c.fillText("Stüssy", 0, 0);
+      c.restore();
+    };
+    const sig = canvasTex(512, 192, drawSig);
+    if (opts.scriptFont && document.fonts) document.fonts.load(`118px ${scriptFamily}`).then(() => sig.redraw(drawSig)).catch(() => {});
+    cap([-2.95, top, -4.0], -0.25, "#CDBF9F", "#CDBF9F", sig.tex, 0.1);
   }
-  function sneaker(p: V3, rotY: number, upperC: string, accentC: string, soleC: string) {
-    const g = group(style, p);
-    g.rotation.y = rotY;
-    g.scale.setScalar(1.35);
-    const upper = plastic(upperC, 0.6), accent = plastic(accentC, 0.5), sole = plastic(soleC, 0.7);
-    rbox(0.11, 0.035, 0.29, 0.015, sole, g, [0, 0.0175, 0]);
-    rbox(0.1, 0.075, 0.2, 0.035, upper, g, [0, 0.07, -0.035]);
-    const toe = sphere(1, upper, g, [0, 0.045, 0.075], 18);
-    toe.scale.set(0.05, 0.04, 0.075);
-    rbox(0.104, 0.02, 0.15, 0.008, accent, g, [0, 0.06, -0.01]);
-    rbox(0.1, 0.05, 0.06, 0.022, accent, g, [0, 0.115, -0.11]);
-    rbox(0.066, 0.006, 0.08, 0.003, plastic("#1A1C21", 0.9), g, [0, 0.109, -0.075]);
-    const lace = plastic("#F7F3E8", 0.6);
-    for (let k = 0; k < 4; k++) { const z = 0.04 - k * 0.028, y = 0.093 + k * 0.004; tube([-0.03, y, z], [0.03, y, z], 0.0035, lace, g); }
-  }
-  // pair 1: white leather with racing-green accents; pair 2: grey suede with brass accents
-  sneaker([-2.2, 0, -3.42], 0.25, "#F4F2EC", "#1F3A2E", "#E9E4D6");
-  sneaker([-2.0, 0, -3.36], 0.12, "#F4F2EC", "#1F3A2E", "#E9E4D6");
-  sneaker([-3.15, 0, -3.38], -0.4, "#4A4E55", "#B8862B", "#F1ECE0");
-  sneaker([-2.95, 0, -3.48], -0.55, "#4A4E55", "#B8862B", "#F1ECE0");
 
   // IKEA Skådis pegboard (back wall, under the hoop) with tools
   const skadis = group(room, [-4.3, 2.35, -4.16]);
