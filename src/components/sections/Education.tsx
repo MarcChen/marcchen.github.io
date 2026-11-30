@@ -1,5 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, FileText } from "lucide-react";
+import * as ToggleGroup from "@radix-ui/react-toggle-group";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, ChevronDown, FileText, X } from "lucide-react";
 import SectionWrapper from "@/components/ui/SectionWrapper";
 import AnimatedHeading from "@/components/ui/AnimatedHeading";
 import type { EducationSection } from "@/lib/types";
@@ -7,6 +12,7 @@ import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import { assetPath } from "@/lib/paths";
 import { cloudinaryUrl } from "@/lib/cloudinary";
+import { inlineMarkdown } from "@/lib/inline-md";
 import styles from "@/styles/components/Education.module.css";
 
 interface EducationProps {
@@ -18,8 +24,15 @@ interface EducationProps {
 const fileHref = (url: string) => (url.startsWith("http") ? url : assetPath(url));
 
 /** Every school as a transcript sheet: grade as the headline (when there is
- *  one), the school's website, the PDF, and courses/activities in a drawer. */
+ *  one), the school's website and the PDF. Each sheet's "Courses" toggle (Radix
+ *  ToggleGroup, one open at a time) opens a single full-width panel under the
+ *  sheets with the courses as a chip grid and the activities as cards. */
 export default function Education({ locale, data, alternate }: EducationProps) {
+  const [open, setOpen] = useState("");
+  const openIdx = open === "" ? -1 : Number(open);
+  const od = openIdx >= 0 ? data.degrees[openIdx] : undefined;
+  const odCourses = od?.takenCourses?.courses ?? [];
+  const odExtras = od?.extracurricularActivities ?? [];
   const hostOf = (url: string) => {
     try {
       return new URL(url).hostname.replace(/^www\./, "");
@@ -31,12 +44,19 @@ export default function Education({ locale, data, alternate }: EducationProps) {
   return (
     <SectionWrapper id={data.section.id} alternate={alternate}>
       <AnimatedHeading title={data.section.name} />
-      <div className={styles.sheets}>
-        {data.degrees.map((d) => {
+      <ToggleGroup.Root
+        type="single"
+        value={open}
+        onValueChange={setOpen}
+        className={styles.sheets}
+        aria-label={t(locale, "courses")}
+        style={{ "--open": openIdx } as React.CSSProperties}
+      >
+        {data.degrees.map((d, i) => {
           const courses = d.takenCourses?.courses ?? [];
           const extras = d.extracurricularActivities ?? [];
           return (
-            <article key={d.institution.name + d.name} className={styles.sheet}>
+            <article key={d.institution.name + d.name} className={styles.sheet} style={{ "--i": i } as React.CSSProperties}>
               <header className={styles.head}>
                 <span className={styles.year}>{d.timeframe}</span>
                 {d.institution.logo && (
@@ -89,17 +109,54 @@ export default function Education({ locale, data, alternate }: EducationProps) {
               )}
 
               {(courses.length > 0 || extras.length > 0) && (
-                <details className={styles.drawer}>
-                  <summary>
-                    {t(locale, "courses")} · {courses.length}
-                    {extras.length > 0 && ` + ${extras.length}`}
-                  </summary>
-                  {courses.length > 0 && (
-                    <ul className={styles.courses}>
-                      {courses.map((c) => (
+                <ToggleGroup.Item value={String(i)} className={styles.toggle} aria-controls="education-courses">
+                  <span>
+                    {t(locale, "courses")} <b>{courses.length}</b>
+                    {extras.length > 0 && (
+                      <>
+                        {" "}· {t(locale, "activities")} <b>{extras.length}</b>
+                      </>
+                    )}
+                  </span>
+                  <ChevronDown size={16} aria-hidden="true" className={styles.chev} />
+                </ToggleGroup.Item>
+              )}
+            </article>
+          );
+        })}
+
+        <AnimatePresence initial={false} mode="wait">
+          {od && (
+            <motion.section
+              key={open}
+              id="education-courses"
+              className={styles.panel}
+              aria-label={`${od.institution.name}: ${t(locale, "courses")}`}
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className={styles.panelInner}>
+                <header className={styles.panelHead}>
+                  <div>
+                    <h4>{od.institution.name}</h4>
+                    <p>{od.name}</p>
+                  </div>
+                  <button type="button" className={styles.close} onClick={() => setOpen("")} aria-label={t(locale, "close")}>
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                </header>
+                {odCourses.length > 0 && (
+                  <>
+                    <p className={styles.subhead}>
+                      {t(locale, "courses")} · {odCourses.length}
+                    </p>
+                    <ul className={styles.chips}>
+                      {odCourses.map((c) => (
                         <li key={c.name}>
                           <span>{c.name}</span>
-                          {d.takenCourses?.showGrades && c.achieved != null && (
+                          {od.takenCourses?.showGrades && c.achieved != null && (
                             <span className={styles.cg}>
                               {c.achieved}
                               {c.outOf ? ` / ${c.outOf}` : ""}
@@ -108,23 +165,25 @@ export default function Education({ locale, data, alternate }: EducationProps) {
                         </li>
                       ))}
                     </ul>
-                  )}
-                  {extras.length > 0 && (
-                    <>
-                      <p className={styles.subhead}>{t(locale, "extracurricular_activities")}</p>
-                      <ul className={styles.extras}>
-                        {extras.map((x) => (
-                          <li key={x}>{x}</li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </details>
-              )}
-            </article>
-          );
-        })}
-      </div>
+                  </>
+                )}
+                {odExtras.length > 0 && (
+                  <>
+                    <p className={styles.subhead}>
+                      {t(locale, "extracurricular_activities")} · {odExtras.length}
+                    </p>
+                    <ul className={styles.activities}>
+                      {odExtras.map((x) => (
+                        <li key={x} dangerouslySetInnerHTML={{ __html: inlineMarkdown(x) }} />
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            </motion.section>
+          )}
+        </AnimatePresence>
+      </ToggleGroup.Root>
 
     </SectionWrapper>
   );

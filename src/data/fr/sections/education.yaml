@@ -44,8 +44,8 @@ degrees:
     name: "Voir les notes de l'ENSTA"
     url: "/files/grades-ensta.pdf"
   extracurricularActivities:
-    - Membre de TECHNIMAGE, l'association audiovisuelle, où j'ai généré des revenus en produisant et en vendant des vidéos de communication à l'ENSTA. # exemples de travaux vidéo # Liens vers les publications - https://example-link-to-post-1.com
-    - Trésorier d'ENSTRAID, une association dédiée à la conversion de voitures pour des solutions énergétiques durables.
+    - Membre de [TECHNIMAGE](/fr/blog/ensta-technimage/), l'association audiovisuelle, où j'ai généré des revenus en produisant et en vendant des vidéos de communication à l'ENSTA. # exemples de travaux vidéo # Liens vers les publications - https://example-link-to-post-1.com
+    - Trésorier d'[ENSTRAID](/fr/blog/ensta-enstraid/), une association dédiée à la conversion de voitures pour des solutions énergétiques durables.
     - Participant aux compétitions de badminton universitaire sous la Fédération Française du Sport Universitaire (FFSU).
 
 - name: Prépa PTSI - PT*
