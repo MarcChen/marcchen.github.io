@@ -1,4 +1,4 @@
-import { t, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 import { getAuthor, getEnabledSections } from "@/lib/data";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -15,10 +15,7 @@ export default function LocaleShell({ locale, children }: LocaleShellProps) {
 
   return (
     <>
-      <a href="#main-content" className="skip-link visually-hidden">
-        {t(locale, "skip_to_content")}
-      </a>
-      <Navbar locale={locale} sections={sections} siteName={author.name} />
+      <Navbar locale={locale} sections={sections} siteName={author.name} author={author} />
       <SocialSidebar author={author} locale={locale} />
       <main id="main-content" tabIndex={-1}>
         {children}

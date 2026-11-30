@@ -50,8 +50,8 @@ degrees:
     url: "/files/grades-ensta.pdf"
 
   extracurricularActivities:
-    - Member of TECHNIMAGE, the audiovisual association, where I generated revenue by producing and selling communication videos to ENSTA. # showcasing examples of video work. #Links to the posts - https://example-link-to-post-1.com
-    - Treasurer of ENSTRAID, an association focused on retrofitting cars for sustainable energy solutions.
+    - Member of [TECHNIMAGE](/blog/ensta-technimage/), the audiovisual association, where I generated revenue by producing and selling communication videos to ENSTA. # showcasing examples of video work. #Links to the posts - https://example-link-to-post-1.com
+    - Treasurer of [ENSTRAID](/blog/ensta-enstraid/), an association focused on retrofitting cars for sustainable energy solutions.
     - Competitor in university-level badminton competitions under the French Federation of University Sports (FFSU).
 
   # custonSections: #(optional)
