@@ -20,7 +20,7 @@ type Obj = THREE_NS.Object3D;
 export type HobbyId =
   | "triban" | "scott" | "orbea" | "jersey" | "medals" | "ball" | "tent"
   | "camera" | "instax" | "fuji" | "monitors" | "music" | "speakers" | "mic"
-  | "scarlett" | "streamdeck" | "pi" | "prints" | "nanoleaf" | "printer" | "badminton" | "style";
+  | "scarlett" | "streamdeck" | "pi" | "prints" | "nanoleaf" | "printer" | "badminton";
 
 /* Minimal shapes of the addons we use, so callers can pass them from any build. */
 interface OrbitLike {
@@ -50,8 +50,6 @@ export interface RoomAddons {
 
 export interface RoomOptions {
   addons: RoomAddons;
-  /** CSS font-family of a brush-script web font, used for the Stüssy signature on the cap. */
-  scriptFont?: string;
   /** URL of the Mount Fuji photo for the frame and the Instax print. */
   fujiUrl?: string;
   dark?: boolean;
@@ -104,7 +102,6 @@ const VIEWS: Record<HobbyId, { pos: V3; look: V3 }> = {
   nanoleaf: { pos: [2.75, 3.6, 0.2], look: [2.75, 3.45, -4.0] },
   badminton: { pos: [1.95, 1.65, 3.3], look: [0.95, 0.2, 1.8] },
   printer: { pos: [0.7, 1.7, -0.6], look: [-0.45, 0.45, -3.5] },
-  style: { pos: [-2.2, 2.1, -2.3], look: [-2.7, 1.3, -3.95] },
 };
 const HOME = { pos: [11.0, 7.0, 12.4] as V3, look: [0.4, 2.0, -0.8] as V3 };
 
@@ -961,41 +958,51 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     ph2.rotation.z = 0.12;
   }
 
-  // Caps on the bookcase: Arc'teryx and Stüssy
-  const style = group(room, [0, 0, 0], "style");
-  function cap(p: V3, rotY: number, crownC: string, brimC: string, logo: THREE_NS.Texture, logoW: number) {
-    const g = group(style, p);
+  // Two NY caps on the bookcase (decor only, not clickable)
+  const capsG = group(room);
+  const nyTex = (color: string) =>
+    canvasTex(256, 256, (c) => {
+      c.clearRect(0, 0, 256, 256);
+      c.fillStyle = color; c.textAlign = "center"; c.textBaseline = "middle";
+      c.font = "900 150px Georgia, 'Times New Roman', serif";
+      c.fillText("N", 104, 118);
+      c.fillText("Y", 150, 150);
+    }).tex;
+  function cap(p: V3, rotY: number, color: string, logoColor: string) {
+    const g = group(capsG, p);
     g.rotation.y = rotY;
     g.scale.setScalar(1.5);
-    const crownM = plastic(crownC, 0.85);
-    const crown = mesh(new T.SphereGeometry(0.1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), crownM, g);
-    crown.scale.set(1, 0.72, 1.08);
-    sphere(0.011, crownM, g, [0, 0.072, 0], 10);
-    torus(0.1, 0.004, plastic(crownC, 0.9), g, [0, 0.003, 0], 40).rotation.x = Math.PI / 2;
-    const brim = mesh(new T.CylinderGeometry(0.085, 0.085, 0.008, 28, 1, false, -Math.PI / 2, Math.PI), plastic(brimC, 0.8), g, [0, 0.006, 0.082]);
-    brim.scale.set(1.12, 1, 0.95);
-    brim.rotation.x = 0.1;
-    decal(logo, logoW, logoW * 0.32, g, [0, 0.036, 0.1], [-0.45, 0, 0]);
+    const cloth = plastic(color, 0.9);
+    const RX = 0.1, RZ = 0.108;
+    // crown: six-panel dome with seams and a button
+    const crown = mesh(new T.SphereGeometry(0.1, 36, 16, 0, Math.PI * 2, 0, Math.PI / 2), cloth, g);
+    crown.scale.set(1, 0.78, 1.08);
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2 + Math.PI / 6;
+      const pts: V3[] = [];
+      for (let j = 0; j <= 10; j++) { const t = (j / 10) * (Math.PI / 2); pts.push([Math.sin(a) * Math.cos(t) * RX * 1.005, Math.sin(t) * 0.078 + 0.001, Math.cos(a) * Math.cos(t) * RZ * 1.005]); }
+      curve(pts, 0.0012, plastic(color, 0.7), g, false, 16);
+    }
+    sphere(0.009, cloth, g, [0, 0.079, 0], 12).scale.y = 0.6;
+    // curved bill following the crown's front edge
+    const shape = new T.Shape();
+    const A = 1.12, N = 24;
+    for (let i = 0; i <= N; i++) { const a = -A + (2 * A * i) / N; const r = Math.pow(Math.cos((a / A) * (Math.PI / 2)), 0.6); shape[i ? "lineTo" : "moveTo"](RX * Math.sin(a) * 1.04, RZ * Math.cos(a) + 0.085 * r); }
+    for (let i = N; i >= 0; i--) { const a = -A + (2 * A * i) / N; shape.lineTo(RX * Math.sin(a), RZ * Math.cos(a) - 0.004); }
+    const billGeo = new T.ExtrudeGeometry(shape, { depth: 0.006, bevelEnabled: true, bevelSize: 0.002, bevelThickness: 0.002, bevelSegments: 2, curveSegments: 4 });
+    billGeo.rotateX(Math.PI / 2);
+    const bp = billGeo.attributes.position;
+    for (let i = 0; i < bp.count; i++) { const x = bp.getX(i), z = bp.getZ(i); bp.setY(i, bp.getY(i) + 0.008 - 0.9 * x * x - 0.12 * Math.max(0, z - RZ)); }
+    billGeo.computeVertexNormals();
+    mesh(billGeo, cloth, g);
+    // embroidered NY on the front panel
+    decal(nyTex(logoColor), 0.075, 0.075, g, [0, 0.042, 0.094], [-0.5, 0, 0]);
     return g;
   }
   {
     const top = 1.22; // bookcase top, between the plant and the framed photo
-    cap([-2.45, top, -4.0], 0.35, "#1B1C1F", "#1B1C1F", textTex("ARC'TERYX", "#C9CDD2", "800 64px Arial", 512, 128), 0.085);
-    // Stüssy: hand-lettered signature in a brush script, redrawn once the web font is ready
-    const scriptFamily = opts.scriptFont ?? "'Brush Script MT', 'Segoe Script', cursive";
-    const drawSig = (c: CanvasRenderingContext2D) => {
-      c.clearRect(0, 0, 512, 192);
-      c.save();
-      c.translate(256, 104);
-      c.rotate(-0.12);
-      c.fillStyle = "#121316"; c.textAlign = "center"; c.textBaseline = "middle";
-      c.font = `400 118px ${scriptFamily}`;
-      c.fillText("Stüssy", 0, 0);
-      c.restore();
-    };
-    const sig = canvasTex(512, 192, drawSig);
-    if (opts.scriptFont && document.fonts) document.fonts.load(`118px ${scriptFamily}`).then(() => sig.redraw(drawSig)).catch(() => {});
-    cap([-2.95, top, -4.0], -0.25, "#CDBF9F", "#CDBF9F", sig.tex, 0.1);
+    cap([-2.45, top, -4.0], 0.35, "#1C2841", "#F4F2EC");
+    cap([-2.95, top, -4.0], -0.25, "#161719", "#F4F2EC");
   }
 
   // IKEA Skådis pegboard (back wall, under the hoop) with tools

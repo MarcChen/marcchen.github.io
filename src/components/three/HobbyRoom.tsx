@@ -9,10 +9,7 @@ import { assetPath } from "@/lib/paths";
 import { getHobbies } from "@/lib/hobbies";
 import type { HobbyId, RoomController } from "@/components/three/hobbyRoom";
 import styles from "@/styles/components/HobbyRoom.module.css";
-import { Kaushan_Script } from "next/font/google";
 
-// Brush script for the hand-lettered Stüssy signature on the cap (canvas texture).
-const brush = Kaushan_Script({ weight: "400", subsets: ["latin"], display: "swap", preload: false });
 
 function isDarkScheme() {
   const meta = document.querySelector('meta[name="color-scheme"]')?.getAttribute("content");
@@ -44,8 +41,6 @@ export default function HobbyRoom({ locale }: { locale: Locale }) {
         import("three/examples/jsm/controls/OrbitControls.js"),
         import("three/examples/jsm/geometries/RoundedBoxGeometry.js"),
         import("three/examples/jsm/environments/RoomEnvironment.js"),
-        // the cap's brush-script signature: give the web font a moment before drawing it
-        Promise.race([document.fonts?.load(`118px ${brush.style.fontFamily}`), new Promise((r) => setTimeout(r, 1500))]).catch(() => {}),
       ]);
       if (disposed) return;
       try {
@@ -53,7 +48,6 @@ export default function HobbyRoom({ locale }: { locale: Locale }) {
         const room = createHobbyRoom(THREE, host, {
           addons: { OrbitControls, RoundedBoxGeometry, RoomEnvironment },
           fujiUrl: assetPath("/videos/timelapse-mtfuji-poster.jpg"),
-          scriptFont: brush.style.fontFamily,
           dark: isDarkScheme(),
           reducedMotion: reduced,
           onHover: (id, x, y) => setHover(id ? { id, x, y } : null),
