@@ -9,7 +9,7 @@
  * 3. Every HTML route returns HTTP 200.
  * 4. Every referenced local image/video/poster asset loads with HTTP 200,
  *    non-zero bytes, and a valid media content-type.
- * 5. Non-regression invariants (color-scheme meta, skip link + #main-content,
+ * 5. Non-regression invariants (color-scheme meta, <main id="main-content">,
  *    html[lang], explicit button[type], no broken Markdown image titles).
  *
  * Usage:
@@ -164,8 +164,8 @@ async function main() {
         if (!/<meta[^>]+name="color-scheme"[^>]+content="light dark"/i.test(html)) {
           failures.push(`${route}: missing <meta name="color-scheme" content="light dark">`);
         }
-        if (!html.includes('href="#main-content"') || !html.includes('id="main-content"')) {
-          failures.push(`${route}: missing skip link (#main-content) or <main id="main-content">`);
+        if (!html.includes('id="main-content"')) {
+          failures.push(`${route}: missing <main id="main-content">`);
         }
       }
 

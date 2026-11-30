@@ -56,8 +56,8 @@
 
 .logo {
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-md);
   background: var(--cream);
   border: 1.5px solid var(--border-color-strong);
@@ -67,8 +67,8 @@
 }
 
 .logo img {
-  width: 24px;
-  height: 24px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
 }
 

@@ -1,31 +1,29 @@
 /* ================================================================
    Design Tokens — Marc Chen brand
-   Default palette "Brick & Sand" (chosen by Marc, Nov 2026):
-   navy ink on variations of cream, brick red only as a small accent.
-   Alternative palette "Espresso" (cream/oat/taupe/espresso) via
-   <html data-palette="espresso">, switchable from the Index menu.
-   Role names are shared by both palettes:
+   Palette "Racing Green & Brass" (chosen by Marc, Nov 2026):
+   racing-green ink on variations of cream, brass only as a small accent.
+   Role names (kept from earlier palettes):
      --cream  page ground        --oat    alternate surface
-     --sand   deeper surface     --taupe  accent (brick / taupe)
-     --espresso ink (navy / espresso)
+     --sand   deeper surface     --taupe  accent (brass)
+     --espresso ink (racing green)
    ================================================================ */
 
 :root {
-  /* ─── Raw palette (Brick & Sand) ─── */
-  --cream: #FAF5EC;
-  --oat: #F1E8D8;
-  --sand: #E7DBC5;
-  --taupe: #E4572E;
-  --espresso: #15213B;
-  --espresso-deep: #0C1426;
+  /* ─── Raw palette (Racing Green & Brass) ─── */
+  --cream: #F7F3E8;
+  --oat: #ECE5D3;
+  --sand: #DED3B8;
+  --taupe: #B8862B;
+  --espresso: #1F3A2E;
+  --espresso-deep: #12241C;
 
   /* ─── Brand accents (HSL triplets, used as hsl(var(--accent))) ─── */
-  --accent: 222 46% 16%;           /* Navy ink */
-  --accent-hover: 222 40% 24%;
-  --accent-glow: 222 46% 16% / 0;  /* glow retired */
-  --accent-secondary: 14 77% 54%;  /* Brick */
-  --accent-secondary-hover: 14 77% 48%;
-  --on-accent: #FAF5EC;
+  --accent: 153 30% 17%;           /* Racing green ink */
+  --accent-hover: 153 31% 25%;
+  --accent-glow: 153 30% 17% / 0;  /* glow retired */
+  --accent-secondary: 39 62% 45%;  /* Brass */
+  --accent-secondary-hover: 39 62% 38%;
+  --on-accent: #F7F3E8;
 
   /* ─── Gradients retired: solid fills keep old references working ─── */
   --gradient-primary: linear-gradient(hsl(var(--accent)), hsl(var(--accent)));
@@ -94,13 +92,13 @@
   --radius-full: 9999px;
 
   /* ─── Shadows ─── */
-  --shadow-sm: 0 1px 2px 0 rgb(74 51 36 / 0.08);
+  --shadow-sm: 0 1px 2px 0 rgb(31 58 46 / 0.08);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 22px 40px -24px rgb(74 51 36 / 0.5);
-  --shadow-2xl: 0 30px 60px -28px rgb(74 51 36 / 0.6);
+  --shadow-xl: 0 22px 40px -24px rgb(31 58 46 / 0.5);
+  --shadow-2xl: 0 30px 60px -28px rgb(31 58 46 / 0.6);
   --shadow-glow: none;
-  --shadow-glow-lg: 0 18px 36px -22px rgb(74 51 36 / 0.55);
+  --shadow-glow-lg: 0 18px 36px -22px rgb(31 58 46 / 0.55);
   --shadow-glow-secondary: none;
 
   /* ─── Transitions ─── */
@@ -179,182 +177,16 @@
   --dot-opacity: 0.12;
 }
 
-/* Dark scheme: ink becomes the ground; accent flips to sand. */
+/* Dark scheme: green becomes the ground; accent flips to light cream. */
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --accent: 37 41% 87%;
-    --accent-hover: 37 35% 80%;
-    --on-accent: #15213B;
-  }
-}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
-  --accent: 37 41% 87%;
-  --accent-hover: 37 35% 80%;
-  --on-accent: #15213B;
-}
-
-/* ================================================================
-   Alternative palette "Espresso": cream #FAF3E6 · oat #EDE3D1 ·
-   taupe #B09A7C · espresso #4A3324.
-   ================================================================ */
-:root[data-palette="espresso"] {
-  --cream: #FAF3E6;
-  --oat: #EDE3D1;
-  --sand: #E3D6BF;
-  --taupe: #B09A7C;
-  --espresso: #4A3324;
-  --espresso-deep: #2E2016;
-  --accent: 25 35% 22%;
-  --accent-hover: 25 35% 30%;
-  --accent-secondary: 35 25% 59%;
-  --accent-secondary-hover: 35 25% 52%;
-  --on-accent: #FAF3E6;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="espresso"]:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --accent: 39 71% 94%;
-    --accent-hover: 39 42% 87%;
-    --on-accent: #4A3324;
-  }
-}
-:root[data-palette="espresso"]:has(> head > meta[name="color-scheme"][content="dark"]) {
-  --accent: 39 71% 94%;
-  --accent-hover: 39 42% 87%;
-  --on-accent: #4A3324;
-}
-
-/* ================================================================
-   Palettes under review (header palette menu). Same roles as above:
-   cream ground · oat / sand surfaces · taupe = accent · espresso = ink.
-   ================================================================ */
-/* Racing Green & Brass */
-:root[data-palette="racing"] {
-  --cream: #F7F3E8;
-  --oat: #ECE5D3;
-  --sand: #DED3B8;
-  --taupe: #B8862B;
-  --espresso: #1F3A2E;
-  --espresso-deep: #12241C;
-  --accent: 153 30% 17%;
-  --accent-hover: 153 31% 25%;
-  --accent-secondary: 39 62% 45%;
-  --accent-secondary-hover: 39 62% 38%;
-  --on-accent: #F7F3E8;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="racing"]:not(:has(> head > meta[name="color-scheme"][content="light"])) {
     --accent: 43 40% 88%;
     --accent-hover: 43 37% 80%;
     --on-accent: #1F3A2E;
   }
 }
-:root[data-palette="racing"]:has(> head > meta[name="color-scheme"][content="dark"]) {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
   --accent: 43 40% 88%;
   --accent-hover: 43 37% 80%;
   --on-accent: #1F3A2E;
-}
-/* Cobalt & Tomato */
-:root[data-palette="cobalt"] {
-  --cream: #FBF7EF;
-  --oat: #EFE8DA;
-  --sand: #E2D8C3;
-  --taupe: #E5482D;
-  --espresso: #1C3A8C;
-  --espresso-deep: #0F2153;
-  --accent: 224 67% 33%;
-  --accent-hover: 224 67% 41%;
-  --accent-secondary: 9 78% 54%;
-  --accent-secondary-hover: 9 78% 48%;
-  --on-accent: #FBF7EF;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="cobalt"]:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --accent: 40 40% 90%;
-    --accent-hover: 41 35% 83%;
-    --on-accent: #1C3A8C;
-  }
-}
-:root[data-palette="cobalt"]:has(> head > meta[name="color-scheme"][content="dark"]) {
-  --accent: 40 40% 90%;
-  --accent-hover: 41 35% 83%;
-  --on-accent: #1C3A8C;
-}
-/* Sage & Terracotta */
-:root[data-palette="sage"] {
-  --cream: #F6F4EC;
-  --oat: #E7E9DB;
-  --sand: #D6DCC4;
-  --taupe: #C8613D;
-  --espresso: #2B3A33;
-  --espresso-deep: #19231E;
-  --accent: 152 15% 20%;
-  --accent-hover: 154 15% 28%;
-  --accent-secondary: 16 56% 51%;
-  --accent-secondary-hover: 15 56% 45%;
-  --on-accent: #F6F4EC;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="sage"]:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --accent: 69 24% 89%;
-    --accent-hover: 75 26% 82%;
-    --on-accent: #2B3A33;
-  }
-}
-:root[data-palette="sage"]:has(> head > meta[name="color-scheme"][content="dark"]) {
-  --accent: 69 24% 89%;
-  --accent-hover: 75 26% 82%;
-  --on-accent: #2B3A33;
-}
-/* Bordeaux & Steel */
-:root[data-palette="bordeaux"] {
-  --cream: #F8F2EA;
-  --oat: #EFE4D6;
-  --sand: #E3D3C0;
-  --taupe: #2E5E8C;
-  --espresso: #5A1F2B;
-  --espresso-deep: #35111A;
-  --accent: 348 49% 24%;
-  --accent-hover: 348 49% 32%;
-  --accent-secondary: 209 51% 36%;
-  --accent-secondary-hover: 209 51% 30%;
-  --on-accent: #F8F2EA;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="bordeaux"]:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --accent: 34 44% 89%;
-    --accent-hover: 33 38% 82%;
-    --on-accent: #5A1F2B;
-  }
-}
-:root[data-palette="bordeaux"]:has(> head > meta[name="color-scheme"][content="dark"]) {
-  --accent: 34 44% 89%;
-  --accent-hover: 33 38% 82%;
-  --on-accent: #5A1F2B;
-}
-/* Ink & Matcha */
-:root[data-palette="matcha"] {
-  --cream: #F5F3EA;
-  --oat: #E6E8D5;
-  --sand: #D3DBB4;
-  --taupe: #6F8F33;
-  --espresso: #1D2433;
-  --espresso-deep: #10141E;
-  --accent: 221 28% 16%;
-  --accent-hover: 222 27% 24%;
-  --accent-secondary: 81 47% 38%;
-  --accent-secondary-hover: 81 47% 32%;
-  --on-accent: #F5F3EA;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-palette="matcha"]:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --accent: 66 29% 87%;
-    --accent-hover: 72 35% 78%;
-    --on-accent: #1D2433;
-  }
-}
-:root[data-palette="matcha"]:has(> head > meta[name="color-scheme"][content="dark"]) {
-  --accent: 66 29% 87%;
-  --accent-hover: 72 35% 78%;
-  --on-accent: #1D2433;
 }

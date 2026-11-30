@@ -4,17 +4,17 @@ Marc Chen's portfolio. Tokens live in `src/styles/variables.css`; global primiti
 
 ## Palette
 
-Default: **Brick & Sand** (chosen by Marc, Nov 2026). Navy ink on variations of cream; brick only as a small accent.
+**Racing Green & Brass** (chosen by Marc, Nov 2026). Racing-green ink on variations of cream; brass only as a small accent. The palette switcher is gone: this is the only palette.
 
-| Token | Brick & Sand (default) | Espresso (alternative) | Role |
-|---|---|---|---|
-| `--cream` | `#FAF5EC` | `#FAF3E6` | Page ground |
-| `--oat` | `#F1E8D8` | `#EDE3D1` | Alternate sections, hover rows, cards |
-| `--sand` | `#E7DBC5` | `#E3D6BF` | Deeper surface (skill tiles, 3D terrain) |
-| `--taupe` | `#E4572E` brick | `#B09A7C` taupe | Accent only: seal rings, dashed rules, menu numbers, the 3D rider. Never body text. |
-| `--espresso` | `#15213B` navy | `#4A3324` espresso | Ink, headings, primary buttons; ground in dark mode |
+| Token | Value | Role |
+|---|---|---|
+| `--cream` | `#F7F3E8` | Page ground |
+| `--oat` | `#ECE5D3` | Alternate sections, hover rows, cards |
+| `--sand` | `#DED3B8` | Deeper surface (skill tiles, 3D room) |
+| `--taupe` | `#B8862B` brass | Accent only: seal rings, dashed rules, menu numbers. Never body text. |
+| `--espresso` | `#1F3A2E` racing green | Ink, headings, primary buttons; ground in dark mode (`--espresso-deep` `#12241C`) |
 
-Palettes under review are switchable from the palette menu in the header (temporary): Brick & Sand (default), Espresso, Racing Green & Brass, Cobalt & Tomato, Sage & Terracotta, Bordeaux & Steel, Ink & Matcha (`src/lib/palettes.ts`, tokens in `variables.css`, remembered in `localStorage`) (`<html data-palette="espresso">`, remembered in `localStorage`). Dark mode swaps the ground to a deep ink and flips the accent to sand/cream.
+Dark mode swaps the ground to deep green and flips the accent to light cream.
 
 ## Type
 

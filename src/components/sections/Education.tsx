@@ -41,7 +41,7 @@ export default function Education({ locale, data, alternate }: EducationProps) {
                 <span className={styles.year}>{d.timeframe}</span>
                 {d.institution.logo && (
                   <span className={styles.logo}>
-                    <Image src={cloudinaryUrl(d.institution.logo)} alt="" width={40} height={40} />
+                    <Image src={cloudinaryUrl(d.institution.logo)} alt="" width={54} height={54} />
                   </span>
                 )}
               </header>

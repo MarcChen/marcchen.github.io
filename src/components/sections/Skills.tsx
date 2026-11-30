@@ -64,7 +64,7 @@ export default function Skills({ data, alternate }: SkillsProps) {
                 >
                   <span className={styles.no}>{String(i + 1).padStart(2, "0")}</span>
                   <span className={styles.logo}>
-                    <Image src={cloudinaryUrl(s.logo)} alt="" width={22} height={22} />
+                    <Image src={cloudinaryUrl(s.logo)} alt="" width={26} height={26} loading="eager" />
                   </span>
                   <span className={styles.sym}>{s.symbol ?? s.name.slice(0, 2)}</span>
                   <span className={styles.nm}>{s.name}</span>
@@ -79,7 +79,7 @@ export default function Skills({ data, alternate }: SkillsProps) {
             <div className={styles.detailTop}>
               <span className={styles.detailSym}>{skill.symbol ?? skill.name.slice(0, 2)}</span>
               <span className={styles.detailLogo} key={skill.name}>
-                <Image src={cloudinaryUrl(skill.logo)} alt="" width={56} height={56} />
+                <Image src={cloudinaryUrl(skill.logo)} alt="" width={56} height={56} loading="eager" />
               </span>
             </div>
             <h3 className={styles.detailName}>{skill.name}</h3>

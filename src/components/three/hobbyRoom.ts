@@ -20,7 +20,7 @@ type Obj = THREE_NS.Object3D;
 export type HobbyId =
   | "triban" | "scott" | "orbea" | "jersey" | "medals" | "ball" | "tent"
   | "camera" | "instax" | "fuji" | "monitors" | "music" | "speakers" | "mic"
-  | "scarlett" | "streamdeck" | "pi" | "prints" | "nanoleaf" | "printer" | "badminton";
+  | "scarlett" | "streamdeck" | "pi" | "prints" | "nanoleaf" | "printer" | "badminton" | "style";
 
 /* Minimal shapes of the addons we use, so callers can pass them from any build. */
 interface OrbitLike {
@@ -102,6 +102,7 @@ const VIEWS: Record<HobbyId, { pos: V3; look: V3 }> = {
   nanoleaf: { pos: [2.75, 3.6, 0.2], look: [2.75, 3.45, -4.0] },
   badminton: { pos: [1.95, 1.65, 3.3], look: [0.95, 0.2, 1.8] },
   printer: { pos: [0.7, 1.7, -0.6], look: [-0.45, 0.45, -3.5] },
+  style: { pos: [-1.6, 2.0, -0.9], look: [-2.6, 0.75, -3.65] },
 };
 const HOME = { pos: [11.0, 7.0, 12.4] as V3, look: [0.4, 2.0, -0.8] as V3 };
 
@@ -254,18 +255,18 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   });
   plankTex.tex.wrapS = plankTex.tex.wrapT = T.RepeatWrapping;
   plankTex.tex.repeat.set(2.2, 2.2);
-  const wallMat = new T.MeshStandardMaterial({ color: "#F1E8D8", map: plaster.tex, roughness: 0.95 });
-  const wall2Mat = new T.MeshStandardMaterial({ color: "#EADFCB", map: plaster.tex, roughness: 0.95 });
+  const wallMat = new T.MeshStandardMaterial({ color: "#ECE5D3", map: plaster.tex, roughness: 0.95 });
+  const wall2Mat = new T.MeshStandardMaterial({ color: "#E2D9C2", map: plaster.tex, roughness: 0.95 });
   const floorMat = new T.MeshStandardMaterial({ color: "#FFFFFF", map: plankTex.tex, roughness: 0.55, metalness: 0 });
   disposables.push(wallMat, wall2Mat, floorMat);
   mesh(new T.BoxGeometry(10.4, 0.3, 8.4), floorMat, room, [0, -0.15, 0], false);
   mesh(new T.BoxGeometry(10.4, 6.4, 0.25), wallMat, room, [0, 3.2, -4.32], false);
   mesh(new T.BoxGeometry(0.25, 6.4, 8.4), wall2Mat, room, [-5.32, 3.2, 0], false);
-  rbox(10.4, 0.24, 0.06, 0.02, plastic("#FAF5EC"), room, [0, 0.12, -4.17]);
-  rbox(0.06, 0.24, 8.4, 0.02, plastic("#FAF5EC"), room, [-5.17, 0.12, 0]);
+  rbox(10.4, 0.24, 0.06, 0.02, plastic("#F7F3E8"), room, [0, 0.12, -4.17]);
+  rbox(0.06, 0.24, 8.4, 0.02, plastic("#F7F3E8"), room, [-5.17, 0.12, 0]);
   // window on the left wall, front part, with daylight
   const win = group(room, [-5.15, 3.0, 2.6]);
-  const frameM = plastic("#FAF5EC", 0.4);
+  const frameM = plastic("#F7F3E8", 0.4);
   rbox(0.12, 2.4, 0.12, 0.03, frameM, win, [0, 0, -1.0]);
   rbox(0.12, 2.4, 0.12, 0.03, frameM, win, [0, 0, 1.0]);
   rbox(0.12, 0.12, 2.12, 0.03, frameM, win, [0, 1.2, 0]);
@@ -277,7 +278,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   sky.rotation.y = Math.PI / 2;
   // rug
   const rugTex = canvasTex(512, 512, (c) => {
-    const rings: [number, string][] = [[256, "#15213B"], [244, "#C9B79A"], [236, "#EFE5D3"], [150, "#E4D6BE"], [142, "#EFE5D3"]];
+    const rings: [number, string][] = [[256, "#1F3A2E"], [244, "#C9A15A"], [236, "#ECE5D3"], [150, "#DED3B8"], [142, "#ECE5D3"]];
     for (const [r, col] of rings) { c.fillStyle = col; c.beginPath(); c.arc(256, 256, r, 0, Math.PI * 2); c.fill(); }
     noise(c, 512, 512, 0.08, 14000);
   });
@@ -393,15 +394,15 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   const glassMat = new T.MeshStandardMaterial({ color: "#FFFFFF", transparent: true, opacity: 0.08, roughness: 0.05, metalness: 0.2 });
   disposables.push(glassMat);
   const fujiFrame = group(room, [-2.65, 3.45, -4.13], "fuji");
-  rbox(1.8, 1.3, 0.08, 0.02, plastic("#15213B", 0.4), fujiFrame);
-  box(1.58, 1.08, 0.02, "#FAF5EC", fujiFrame, [0, 0, 0.045]);
+  rbox(1.8, 1.3, 0.08, 0.02, plastic("#1F3A2E", 0.4), fujiFrame);
+  box(1.58, 1.08, 0.02, "#F7F3E8", fujiFrame, [0, 0, 0.045]);
   const photoMat = new T.MeshStandardMaterial({ color: "#ffffff", roughness: 0.5 });
   disposables.push(photoMat);
   mesh(new T.PlaneGeometry(1.42, 0.8), photoMat, fujiFrame, [0, 0.02, 0.058], false);
   mesh(new T.PlaneGeometry(1.7, 1.2), glassMat, fujiFrame, [0, 0, 0.07], false);
 
   const jersey = group(room, [-0.65, 3.25, -4.13], "jersey");
-  rbox(1.9, 2.25, 0.18, 0.03, plastic("#15213B", 0.4), jersey, [0, 0, 0]);
+  rbox(1.9, 2.25, 0.18, 0.03, plastic("#1F3A2E", 0.4), jersey, [0, 0, 0]);
   box(1.72, 2.07, 0.02, plastic("#F3EBDD", 0.9), jersey, [0, 0, 0.08]);
   const jShape = new T.Shape();
   jShape.moveTo(-0.32, -0.46);
@@ -449,7 +450,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   });
   const medalFaceMat = new T.MeshStandardMaterial({ map: medalFace.tex, metalness: 0.7, roughness: 0.35 });
   disposables.push(medalFaceMat);
-  [["#E4572E", "#FFFFFF", -0.3, 0.5], ["#15213B", "#E4572E", 0.03, 0.44], ["#2BA7A0", "#15213B", 0.33, 0.52]].forEach(([c1, c2, x, len]) => {
+  [["#B8862B", "#FFFFFF", -0.3, 0.5], ["#1F3A2E", "#B8862B", 0.03, 0.44], ["#4E7D63", "#1F3A2E", 0.33, 0.52]].forEach(([c1, c2, x, len]) => {
     const m = group(medals, [x as number, 0, 0.06]);
     const ribTex = canvasTex(64, 256, (c) => { c.fillStyle = c1 as string; c.fillRect(0, 0, 64, 256); c.fillStyle = c2 as string; c.fillRect(26, 0, 12, 256); });
     const ribMat = new T.MeshStandardMaterial({ map: ribTex.tex, roughness: 0.8, side: T.DoubleSide });
@@ -470,13 +471,13 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   // mini hoop with a real net
   const hoop = group(room, [-4.1, 4.75, -4.13]);
   rbox(1.25, 0.82, 0.05, 0.02, plastic("#FAFAFA", 0.3), hoop);
-  const sq = plastic("#E4572E", 0.4);
+  const sq = plastic("#B8862B", 0.4);
   box(0.46, 0.03, 0.056, sq, hoop, [0, 0.02, 0]); box(0.46, 0.03, 0.056, sq, hoop, [0, -0.28, 0]);
   box(0.03, 0.33, 0.056, sq, hoop, [-0.215, -0.13, 0]); box(0.03, 0.33, 0.056, sq, hoop, [0.215, -0.13, 0]);
   box(1.25, 0.03, 0.056, sq, hoop, [0, 0.4, 0]); box(1.25, 0.03, 0.056, sq, hoop, [0, -0.4, 0]);
-  const rim = torus(0.24, 0.018, metal("#E4572E", 0.45), hoop, [0, -0.36, 0.3], 40);
+  const rim = torus(0.24, 0.018, metal("#B8862B", 0.45), hoop, [0, -0.36, 0.3], 40);
   rim.rotation.x = Math.PI / 2;
-  rbox(0.12, 0.08, 0.3, 0.02, metal("#E4572E", 0.45), hoop, [0, -0.38, 0.13]);
+  rbox(0.12, 0.08, 0.3, 0.02, metal("#B8862B", 0.45), hoop, [0, -0.38, 0.13]);
   const netM = plastic("#FFFFFF", 0.9);
   for (let k = 0; k < 12; k++) {
     const a = (k / 12) * Math.PI * 2, b = ((k + 1.5) / 12) * Math.PI * 2;
@@ -506,18 +507,18 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
 
   // shelf with 3D prints
   const prints = group(room, [2.8, 4.3, -4.0], "prints");
-  rbox(2.7, 0.07, 0.5, 0.02, mat("#C9A57C", { map: plankTex.tex, roughness: 0.6 }), prints);
+  rbox(2.7, 0.07, 0.5, 0.02, mat("#BFA57A", { map: plankTex.tex, roughness: 0.6 }), prints);
   for (const x of [-1.1, 1.1]) rbox(0.05, 0.28, 0.42, 0.01, metal("#30343E", 0.4), prints, [x, -0.16, -0.02]);
   const pla = (c: string) => mat(c, { roughness: 0.55 });
   // Benchy: hull + cabin + chimney
   const hull = new T.Shape();
   hull.moveTo(-0.24, 0); hull.lineTo(0.16, 0); hull.quadraticCurveTo(0.3, 0.02, 0.32, 0.14); hull.lineTo(-0.26, 0.14); hull.closePath();
   const benchy = group(prints, [-0.85, 0.04, 0]);
-  const hullMesh = mesh(new T.ExtrudeGeometry(hull, { depth: 0.2, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }), pla("#E4572E"), benchy, [0, 0, -0.1]);
+  const hullMesh = mesh(new T.ExtrudeGeometry(hull, { depth: 0.2, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }), pla("#B8862B"), benchy, [0, 0, -0.1]);
   hullMesh.castShadow = true;
-  rbox(0.2, 0.16, 0.16, 0.02, pla("#E4572E"), benchy, [-0.06, 0.24, 0]);
-  rbox(0.24, 0.03, 0.2, 0.01, pla("#E4572E"), benchy, [-0.06, 0.33, 0]);
-  cyl(0.03, 0.035, 0.12, pla("#E4572E"), benchy, [-0.12, 0.4, 0], 16);
+  rbox(0.2, 0.16, 0.16, 0.02, pla("#B8862B"), benchy, [-0.06, 0.24, 0]);
+  rbox(0.24, 0.03, 0.2, 0.01, pla("#B8862B"), benchy, [-0.06, 0.33, 0]);
+  cyl(0.03, 0.035, 0.12, pla("#B8862B"), benchy, [-0.12, 0.4, 0], 16);
   // twisted vase
   const vasePts: THREE_NS.Vector2[] = [];
   for (let i = 0; i <= 16; i++) vasePts.push(new T.Vector2(0.07 + Math.sin((i / 16) * Math.PI) * 0.09 + (i === 0 ? -0.02 : 0), i * 0.03));
@@ -528,17 +529,17 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     vp.setXYZ(i, x * Math.cos(a) - z * Math.sin(a), y, x * Math.sin(a) + z * Math.cos(a));
   }
   vaseGeo.computeVertexNormals();
-  mesh(vaseGeo, pla("#15213B"), prints, [-0.1, 0.035, 0]);
+  mesh(vaseGeo, pla("#1F3A2E"), prints, [-0.1, 0.035, 0]);
   // little planet with ring
-  sphere(0.15, pla("#2BA7A0"), prints, [0.55, 0.22, 0], 28);
-  const pr = torus(0.24, 0.012, pla("#D4A64A"), prints, [0.55, 0.22, 0], 48);
+  sphere(0.15, pla("#4E7D63"), prints, [0.55, 0.22, 0], 28);
+  const pr = torus(0.24, 0.012, pla("#C9A15A"), prints, [0.55, 0.22, 0], 48);
   pr.rotation.x = 1.25;
   // low-poly fox
   const fox = group(prints, [1.0, 0.04, 0]);
   mesh(new T.IcosahedronGeometry(0.1, 0), pla("#F26A1B"), fox, [0, 0.12, 0]).scale.set(1.3, 0.9, 0.8);
   mesh(new T.ConeGeometry(0.07, 0.14, 4), pla("#F26A1B"), fox, [0.15, 0.2, 0]).rotation.z = -1.2;
   for (const s of [-1, 1]) mesh(new T.ConeGeometry(0.025, 0.06, 4), pla("#F26A1B"), fox, [0.13, 0.28, s * 0.03]);
-  mesh(new T.ConeGeometry(0.05, 0.2, 5), pla("#FAF5EC"), fox, [-0.18, 0.12, 0]).rotation.z = 1.9;
+  mesh(new T.ConeGeometry(0.05, 0.2, 5), pla("#F7F3E8"), fox, [-0.18, 0.12, 0]).rotation.z = 1.9;
 
   // ─── desk setup (back wall, right) ─────────────────────────────
   const desk = group(room, [2.6, 0, -3.2]);
@@ -553,7 +554,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   rbox(2.6, 0.01, 0.75, 0.01, plastic("#2A3042", 0.95), desk, [0.1, 1.55, 0.4]);
   // keyboard + mouse
   rbox(1.05, 0.045, 0.34, 0.02, plastic("#2A2E38", 0.4), desk, [0, 1.58, 0.38]);
-  for (let rr = 0; rr < 5; rr++) for (let k = 0; k < 14; k++) rbox(0.06, 0.025, 0.055, 0.008, plastic(rr === 4 && k > 3 && k < 10 ? "#E3D6BF" : "#F1E8D8", 0.5), desk, [-0.46 + k * 0.071, 1.61, 0.26 + rr * 0.062]);
+  for (let rr = 0; rr < 5; rr++) for (let k = 0; k < 14; k++) rbox(0.06, 0.025, 0.055, 0.008, plastic(rr === 4 && k > 3 && k < 10 ? "#DED3B8" : "#ECE5D3", 0.5), desk, [-0.46 + k * 0.071, 1.61, 0.26 + rr * 0.062]);
   const mouse = sphere(1, plastic("#2A2E38", 0.35), desk, [0.72, 1.58, 0.4], 20);
   mouse.scale.set(0.06, 0.035, 0.1);
   // monitors (BenQ PD2706U + second screen)
@@ -616,7 +617,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   deckBody.rotation.x = -0.55;
   rbox(0.48, 0.05, 0.3, 0.02, plastic("#16181D", 0.4), deckBody);
   const keyMats: THREE_NS.MeshStandardMaterial[] = [];
-  const keyColors = ["#E4572E", "#2BA7A0", "#D4A64A", "#4B8CFF", "#C8232C", "#F26A1B", "#FAF5EC", "#3BD16F"];
+  const keyColors = ["#B8862B", "#4E7D63", "#C9A15A", "#4B8CFF", "#C8232C", "#F26A1B", "#F7F3E8", "#3BD16F"];
   const glyphs = ["▶", "●", "♪", "✂", "⏸", "★", "◐", "⌂", "✉", "⚙", "◼", "♥", "↺", "☀", "⏭"];
   for (let rr = 0; rr < 3; rr++) for (let k = 0; k < 5; k++) {
     const idx = rr * 5 + k;
@@ -650,7 +651,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   disposables.push(grilleMat);
   mesh(new T.PlaneGeometry(0.12, 0.16), grilleMat, micBody, [0, 0.05, 0.061], false);
   torus(0.11, 0.012, armM, micBody, [0, -0.04, 0], 24, Math.PI).rotation.y = Math.PI / 2;
-  const onAirMat = new T.MeshStandardMaterial({ color: "#20242C", emissive: "#E4572E", emissiveIntensity: 0.2 });
+  const onAirMat = new T.MeshStandardMaterial({ color: "#20242C", emissive: "#B8862B", emissiveIntensity: 0.2 });
   disposables.push(onAirMat);
   rbox(0.07, 0.012, 0.01, 0.004, onAirMat, micBody, [0, -0.06, 0.062]);
   // Raspberry Pi 5 in its cage
@@ -719,7 +720,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   }
   // plant in the corner
   const plant = group(room, [4.6, 0, -1.55]);
-  cyl(0.28, 0.22, 0.55, mat("#E3D6BF", { roughness: 0.8 }), plant, [0, 0.275, 0], 28);
+  cyl(0.28, 0.22, 0.55, mat("#DED3B8", { roughness: 0.8 }), plant, [0, 0.275, 0], 28);
   cyl(0.26, 0.26, 0.02, "#4A3A2A", plant, [0, 0.54, 0], 28);
   for (let k = 0; k < 9; k++) {
     const a = (k / 9) * Math.PI * 2, h = 0.9 + (k % 3) * 0.35;
@@ -779,7 +780,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
       let z = 0; for (let zz = D; zz > 0; zz -= 0.01) { if (tentH(x, zz) >= hh) { z = zz; break; } }
       edge.push([x, hh, z + 0.01]);
     }
-    curve(edge, 0.012, plastic("#E4572E", 0.5), tent, false, 60);
+    curve(edge, 0.012, plastic("#B8862B", 0.5), tent, false, 60);
     const roll = cyl(0.06, 0.06, 0.62 * W, plastic("#4C6842", 0.85), tent, [0, 0.86 * H, 0.33], 16);
     roll.rotation.z = Math.PI / 2;
     // inside: floor, sleeping pad, sleeping bag
@@ -788,7 +789,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     const bag = rbox(1.35, 0.14, 0.44, 0.07, plastic("#D9682E", 0.7), tent, [0.08, 0.15, -0.12]);
     bag.rotation.z = 0.03;
     // guy lines + pegs
-    const guy = plastic("#E4572E", 0.6);
+    const guy = plastic("#B8862B", 0.6);
     for (const [gx, gz, px, pz] of [[0, D * 0.55, 0, D + 0.75], [0, -D * 0.55, 0, -D - 0.75], [W * 0.6, 0, W + 0.7, 0], [-W * 0.6, 0, -W - 0.7, 0]] as const) {
       tube([gx, tentH(gx, gz) + 0.02, gz], [px, 0.03, pz], 0.005, guy, tent);
       cyl(0.012, 0.004, 0.14, metal("#9AA0A8"), tent, [px, 0.05, pz], 6);
@@ -820,7 +821,8 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   lanternLight.position.set(-0.5, 0.4, 0.35);
   tent.add(lanternLight);
 
-  // Badminton: Yonex Astrox 77 (red / black, 3U-G4) on the rug, a tube of RSL 3 shuttles
+  // Badminton: one Yonex Astrox 77 (red / black, 3U-G4) on the rug, one tube of Yonex Aerosensa 50
+  // shuttles and one racket bag
   const badminton = group(room, [0.75, 0, 2.05], "badminton");
   // Yonex Astrox 77 builder (red / black, 3U-G4): lies along +x, flat in its own group
   const RU = 1.3;
@@ -860,16 +862,15 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   }
   {
     racketAt(badminton, [0, 0.012 * RU, 0], [0, 0.95, 0]);
-    // RSL 3 tube lying on the rug
-    // RSL Tourney No.3: white tube, green end bands and a green label running along the tube
+    // Yonex Aerosensa 50: white tube, navy end bands and a navy label running along the tube
     const tubeTex = canvasTex(256, 512, (c) => {
       c.fillStyle = "#F4F4F1"; c.fillRect(0, 0, 256, 512);
-      c.fillStyle = "#1E8C45"; c.fillRect(0, 0, 256, 34); c.fillRect(0, 478, 256, 34);
-      c.fillRect(60, 120, 136, 272);
+      c.fillStyle = "#0E2A66"; c.fillRect(0, 0, 256, 34); c.fillRect(0, 478, 256, 34);
+      c.fillRect(60, 110, 136, 292);
       c.save(); c.translate(128, 256); c.rotate(Math.PI / 2);
       c.fillStyle = "#FFFFFF"; c.textAlign = "center"; c.textBaseline = "middle";
-      c.font = "900 36px Arial"; c.fillText("RSL TOURNEY", 0, -16);
-      c.font = "800 30px Arial"; c.fillText("No. 3", 0, 26);
+      c.font = "italic 900 44px Arial"; c.fillText("YONEX", 0, -18);
+      c.font = "800 24px Arial"; c.fillText("AEROSENSA 50", 0, 24);
       c.restore();
     });
     const tubeMat = new T.MeshStandardMaterial({ map: tubeTex.tex, roughness: 0.45 });
@@ -878,7 +879,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     tubeG.rotation.y = 0.35;
     const shell = cyl(0.058, 0.058, 0.52, tubeMat, tubeG, [0, 0, 0], 28);
     shell.rotation.set(2.36, 0, Math.PI / 2); // label faces up toward the viewer
-    for (const x of [-0.265, 0.265]) { const cp = cyl(0.061, 0.061, 0.03, plastic("#1E8C45", 0.4), tubeG, [x, 0, 0], 28); cp.rotation.z = Math.PI / 2; }
+    for (const x of [-0.265, 0.265]) { const cp = cyl(0.061, 0.061, 0.03, plastic("#0E2A66", 0.4), tubeG, [x, 0, 0], 28); cp.rotation.z = Math.PI / 2; }
   }
   // feather shuttles: cork base + scalloped feather skirt
   const featherTex = canvasTex(256, 128, (c) => {
@@ -898,16 +899,15 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     const cork = sphere(0.0135 * k, plastic("#F7F5EE", 0.6), sh, [0, 0.0135 * k, 0], 16);
     cork.scale.y = 0.95;
     mesh(new T.CylinderGeometry(0.033 * k, 0.0135 * k, 0.065 * k, 32, 1, true), featherMat, sh, [0, 0.0135 * k + 0.0325 * k + 0.008, 0]);
-    torus(0.019 * k, 0.0012, plastic("#1E8C45", 0.6), sh, [0, 0.032 * k, 0], 24).rotation.x = Math.PI / 2;
-    torus(0.026 * k, 0.0012, plastic("#1E8C45", 0.6), sh, [0, 0.05 * k, 0], 24).rotation.x = Math.PI / 2;
+    torus(0.019 * k, 0.0012, plastic("#0E2A66", 0.6), sh, [0, 0.032 * k, 0], 24).rotation.x = Math.PI / 2;
+    torus(0.026 * k, 0.0012, plastic("#0E2A66", 0.6), sh, [0, 0.05 * k, 0], 24).rotation.x = Math.PI / 2;
     return sh;
   }
-  shuttle(badminton, [-0.25, 0, -0.35]);
   const flyer = shuttle(badminton, [0.05, 0, -0.18]);
   let serve = -1;
   const serveFrom = new T.Vector3(0.05, 0, -0.18), serveTo = new T.Vector3(1.0, 0, 0.6);
 
-  // Racket bag on the floor, zip open at one end with two more Astrox 77 overflowing
+  // Yonex racket bag on the floor, zipped shut
   const bag = group(room, [1.95, 0, 0.45], "badminton");
   bag.rotation.y = 0.55;
   {
@@ -919,11 +919,6 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     const yx = textTex("YONEX", "#FFFFFF", "italic 900 80px Arial", 256, 96);
     decal(yx, 0.24, 0.07, bag, [0.05, 0.2, 0.217]);
     for (const z of [-0.12, 0.12]) curve([[-0.3, 0.33, z], [-0.15, 0.48, z * 1.1], [0.15, 0.48, z * 1.1], [0.3, 0.33, z]], 0.014, trimM, bag, false, 24);
-    // open end: dark opening, rackets sliding out
-    const mouth = rbox(0.04, 0.26, 0.3, 0.08, plastic("#08090B", 0.9), bag, [-0.5, 0.2, 0]);
-    mouth.castShadow = false;
-    racketAt(bag, [0.25, 0.27, 0.06], [0.05, Math.PI + 0.06, 0.22]);
-    racketAt(bag, [0.18, 0.25, -0.07], [-0.06, Math.PI - 0.1, 0.12]);
   }
 
   // Low bookcase under the Fuji frame, full of books
@@ -938,7 +933,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     rbox(0.02, BH, BW, 0.005, plastic("#E9DFCB", 0.9), books, [-BD / 2 + 0.01, BH / 2, 0]);
     const shelves = [0.06, 0.45, 0.84];
     for (const y of shelves.slice(1)) rbox(BD, 0.035, BW - 0.04, 0.008, wood, books, [0, y, 0]);
-    const spine = ["#15213B", "#E4572E", "#2BA7A0", "#D4A64A", "#7A4E2D", "#2E5E8C", "#C8102E", "#F1E8D8", "#4F6B4A", "#5A1F2B", "#1D2433", "#B8862B"];
+    const spine = ["#1F3A2E", "#B8862B", "#4E7D63", "#C9A15A", "#7A4E2D", "#33473D", "#8C3B2E", "#ECE5D3", "#4F6B4A", "#5A1F2B", "#1D2433", "#B8862B"];
     let seed = 7;
     const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
     shelves.forEach((y0, si) => {
@@ -958,11 +953,54 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
       }
     });
     // on top: a small plant and a framed photo
-    cyl(0.07, 0.06, 0.12, mat("#E3D6BF", { roughness: 0.8 }), books, [0.02, BH + 0.08, -0.62], 20);
+    cyl(0.07, 0.06, 0.12, mat("#DED3B8", { roughness: 0.8 }), books, [0.02, BH + 0.08, -0.62], 20);
     sphere(0.11, mat("#4E8A47", { roughness: 0.7 }), books, [0.02, BH + 0.22, -0.62], 14).scale.set(1, 0.8, 1);
-    const ph2 = rbox(0.03, 0.22, 0.17, 0.006, plastic("#15213B", 0.4), books, [-0.08, BH + 0.13, 0.55]);
+    const ph2 = rbox(0.03, 0.22, 0.17, 0.006, plastic("#1F3A2E", 0.4), books, [-0.08, BH + 0.13, 0.55]);
     ph2.rotation.z = 0.12;
   }
+
+  // Caps on the bookcase (Arc'teryx, Stüssy) and two pairs of sneakers on the floor in front of it
+  const style = group(room, [0, 0, 0], "style");
+  function cap(p: V3, rotY: number, crownC: string, brimC: string, logo: THREE_NS.Texture, logoW: number) {
+    const g = group(style, p);
+    g.rotation.y = rotY;
+    g.scale.setScalar(1.5);
+    const crownM = plastic(crownC, 0.85);
+    const crown = mesh(new T.SphereGeometry(0.1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), crownM, g);
+    crown.scale.set(1, 0.72, 1.08);
+    sphere(0.011, crownM, g, [0, 0.072, 0], 10);
+    torus(0.1, 0.004, plastic(crownC, 0.9), g, [0, 0.003, 0], 40).rotation.x = Math.PI / 2;
+    const brim = mesh(new T.CylinderGeometry(0.085, 0.085, 0.008, 28, 1, false, -Math.PI / 2, Math.PI), plastic(brimC, 0.8), g, [0, 0.006, 0.082]);
+    brim.scale.set(1.12, 1, 0.95);
+    brim.rotation.x = 0.1;
+    decal(logo, logoW, logoW * 0.32, g, [0, 0.036, 0.1], [-0.45, 0, 0]);
+    return g;
+  }
+  {
+    const top = 1.22; // bookcase top, between the plant and the framed photo
+    cap([-2.45, top, -4.0], 0.35, "#1B1C1F", "#1B1C1F", textTex("ARC'TERYX", "#C9CDD2", "800 64px Arial", 512, 128), 0.085);
+    cap([-2.95, top, -4.0], -0.25, "#E6DDC8", "#1F3A2E", textTex("Stüssy", "#141519", "italic 900 92px 'Brush Script MT', 'Segoe Script', cursive", 512, 160), 0.09);
+  }
+  function sneaker(p: V3, rotY: number, upperC: string, accentC: string, soleC: string) {
+    const g = group(style, p);
+    g.rotation.y = rotY;
+    g.scale.setScalar(1.35);
+    const upper = plastic(upperC, 0.6), accent = plastic(accentC, 0.5), sole = plastic(soleC, 0.7);
+    rbox(0.11, 0.035, 0.29, 0.015, sole, g, [0, 0.0175, 0]);
+    rbox(0.1, 0.075, 0.2, 0.035, upper, g, [0, 0.07, -0.035]);
+    const toe = sphere(1, upper, g, [0, 0.045, 0.075], 18);
+    toe.scale.set(0.05, 0.04, 0.075);
+    rbox(0.104, 0.02, 0.15, 0.008, accent, g, [0, 0.06, -0.01]);
+    rbox(0.1, 0.05, 0.06, 0.022, accent, g, [0, 0.115, -0.11]);
+    rbox(0.066, 0.006, 0.08, 0.003, plastic("#1A1C21", 0.9), g, [0, 0.109, -0.075]);
+    const lace = plastic("#F7F3E8", 0.6);
+    for (let k = 0; k < 4; k++) { const z = 0.04 - k * 0.028, y = 0.093 + k * 0.004; tube([-0.03, y, z], [0.03, y, z], 0.0035, lace, g); }
+  }
+  // pair 1: white leather with racing-green accents; pair 2: grey suede with brass accents
+  sneaker([-2.2, 0, -3.42], 0.25, "#F4F2EC", "#1F3A2E", "#E9E4D6");
+  sneaker([-2.0, 0, -3.36], 0.12, "#F4F2EC", "#1F3A2E", "#E9E4D6");
+  sneaker([-3.15, 0, -3.38], -0.4, "#4A4E55", "#B8862B", "#F1ECE0");
+  sneaker([-2.95, 0, -3.48], -0.55, "#4A4E55", "#B8862B", "#F1ECE0");
 
   // IKEA Skådis pegboard (back wall, under the hoop) with tools
   const skadis = group(room, [-4.3, 2.35, -4.16]);
@@ -982,18 +1020,18 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     rbox(SW, SH, 0.02, 0.012, pegMat, skadis, [0, 0, 0.01]);
     const steel = metal("#B9BEC6", 0.3);
     // screwdrivers
-    [["#C8102E", -0.27], ["#D4A64A", -0.21], ["#2E5E8C", -0.15]].forEach(([c, x]) => {
+    [["#C8102E", -0.27], ["#C9A15A", -0.21], ["#2E5E8C", -0.15]].forEach(([c, x]) => {
       cyl(0.016, 0.014, 0.1, plastic(c as string, 0.45), skadis, [x as number, 0.32, 0.06], 12);
       cyl(0.004, 0.004, 0.14, steel, skadis, [x as number, 0.2, 0.06], 8);
     });
     rbox(0.2, 0.012, 0.05, 0.004, metal("#8A9099", 0.3), skadis, [-0.21, 0.37, 0.045]);
     // pliers
     const pl = group(skadis, [0.0, 0.28, 0.05]);
-    for (const s2 of [-1, 1]) { const h = rbox(0.022, 0.16, 0.012, 0.008, plastic("#E4572E", 0.5), pl, [s2 * 0.025, -0.06, 0]); h.rotation.z = s2 * 0.18; }
+    for (const s2 of [-1, 1]) { const h = rbox(0.022, 0.16, 0.012, 0.008, plastic("#B8862B", 0.5), pl, [s2 * 0.025, -0.06, 0]); h.rotation.z = s2 * 0.18; }
     rbox(0.03, 0.07, 0.014, 0.006, steel, pl, [0, 0.05, 0]);
     // scissors
     const sc = group(skadis, [0.2, 0.3, 0.05]);
-    for (const s2 of [-1, 1]) { torus(0.022, 0.006, plastic("#2BA7A0", 0.5), sc, [s2 * 0.024, -0.05, 0], 16); const bl = rbox(0.012, 0.11, 0.004, 0.003, steel, sc, [s2 * 0.006, 0.04, 0]); bl.rotation.z = -s2 * 0.08; }
+    for (const s2 of [-1, 1]) { torus(0.022, 0.006, plastic("#4E7D63", 0.5), sc, [s2 * 0.024, -0.05, 0], 16); const bl = rbox(0.012, 0.11, 0.004, 0.003, steel, sc, [s2 * 0.006, 0.04, 0]); bl.rotation.z = -s2 * 0.08; }
     // hook + tape measure
     rbox(0.07, 0.07, 0.035, 0.012, plastic("#F2C230", 0.45), skadis, [0.24, 0.02, 0.05]);
     disc(0.018, 0.04, plastic("#1B1E25", 0.5), skadis, [0.24, 0.02, 0.07], 16);
@@ -1002,11 +1040,11 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     // small shelf with a filament spool and a cup of pens
     rbox(0.36, 0.015, 0.12, 0.005, plastic("#F3F2EE", 0.6), skadis, [0.08, -0.22, 0.07]);
     const sp = group(skadis, [0.0, -0.13, 0.08]);
-    disc(0.075, 0.05, pla("#2BA7A0"), sp, [0, 0, 0], 28);
+    disc(0.075, 0.05, pla("#4E7D63"), sp, [0, 0, 0], 28);
     disc(0.082, 0.006, plastic("#1B1E25", 0.5), sp, [0, 0, 0.028], 28);
     disc(0.082, 0.006, plastic("#1B1E25", 0.5), sp, [0, 0, -0.028], 28);
-    cyl(0.03, 0.026, 0.08, plastic("#15213B", 0.5), skadis, [0.19, -0.17, 0.08], 16);
-    for (const [dx, c] of [[-0.01, "#E4572E"], [0.008, "#2BA7A0"], [0.0, "#D4A64A"]] as const) cyl(0.004, 0.004, 0.1, plastic(c, 0.5), skadis, [0.19 + dx, -0.12, 0.08 + dx], 6);
+    cyl(0.03, 0.026, 0.08, plastic("#1F3A2E", 0.5), skadis, [0.19, -0.17, 0.08], 16);
+    for (const [dx, c] of [[-0.01, "#B8862B"], [0.008, "#4E7D63"], [0.0, "#C9A15A"]] as const) cyl(0.004, 0.004, 0.1, plastic(c, 0.5), skadis, [0.19 + dx, -0.12, 0.08 + dx], 6);
     // side cutters + headphones hook (bottom)
     const ct = group(skadis, [-0.18, -0.34, 0.05]);
     for (const s2 of [-1, 1]) { const h = rbox(0.018, 0.12, 0.01, 0.007, plastic("#2E5E8C", 0.5), ct, [s2 * 0.02, -0.04, 0]); h.rotation.z = s2 * 0.2; }
@@ -1034,7 +1072,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   peiTop.rotation.x = -Math.PI / 2;
   const vasePts2: THREE_NS.Vector2[] = [];
   for (let i = 0; i <= 12; i++) vasePts2.push(new T.Vector2(0.05 + Math.sin((i / 12) * Math.PI) * 0.05, i * 0.018));
-  const printed = mesh(new T.LatheGeometry(vasePts2, 24), pla("#2BA7A0"), bed, [0.04, 0.014, 0.02]);
+  const printed = mesh(new T.LatheGeometry(vasePts2, 24), pla("#4E7D63"), bed, [0.04, 0.014, 0.02]);
   printed.scale.y = 0.001;
   printed.visible = false;
   for (const x of [-0.32, 0.32]) rbox(0.05, 0.72, 0.07, 0.01, pGrey, printer, [x, 0.52, -0.12]);
@@ -1044,7 +1082,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   const head = group(xBeam, [0, 0, 0.05]);
   rbox(0.11, 0.14, 0.09, 0.025, pWhite, head, [0, 0.0, 0]);
   disc(0.03, 0.01, pDark, head, [0, 0.01, 0.048], 20);
-  cyl(0.008, 0.002, 0.03, metal("#D4A64A", 0.3), head, [0, -0.085, 0.0], 10);
+  cyl(0.008, 0.002, 0.03, metal("#C9A15A", 0.3), head, [0, -0.085, 0.0], 10);
   const rgbMat = new T.MeshStandardMaterial({ color: "#20242C", emissive: "#4B8CFF", emissiveIntensity: 0.6 });
   disposables.push(rgbMat);
   rbox(0.1, 0.008, 0.01, 0.003, rgbMat, head, [0, -0.06, 0.047]);
@@ -1056,7 +1094,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   const lid = new T.MeshStandardMaterial({ color: "#C9D6E2", transparent: true, opacity: 0.35, roughness: 0.1 });
   disposables.push(lid);
   rbox(0.5, 0.06, 0.4, 0.03, lid, cfs, [0, 0.29, 0]).castShadow = false;
-  ["#E4572E", "#2BA7A0", "#FAF5EC", "#15213B"].forEach((c, i) => {
+  ["#B8862B", "#4E7D63", "#F7F3E8", "#1F3A2E"].forEach((c, i) => {
     const sp = group(cfs, [-0.18 + i * 0.12, 0.19, 0]);
     sp.rotation.y = Math.PI / 2;
     disc(0.09, 0.07, pla(c), sp, [0, 0, 0], 28);
@@ -1075,7 +1113,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     tube(top, mid2, 0.028, legBlack, camG);
     tube(mid2, mid1, 0.022, legBlack, camG);
     tube(mid1, foot, 0.017, legBlack, camG);
-    for (const m of [mid2, mid1]) cyl(0.034, 0.034, 0.05, metal("#E4572E", 0.4), camG, m, 16);
+    for (const m of [mid2, mid1]) cyl(0.034, 0.034, 0.05, metal("#B8862B", 0.4), camG, m, 16);
     sphere(0.025, plastic("#111"), camG, foot, 10);
   }
   cyl(0.11, 0.09, 0.08, metal("#2A2E36", 0.35), camG, [0, 1.18, 0], 28);
@@ -1123,7 +1161,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   rbox(0.06, 0.05, 0.02, 0.01, plastic("#1B1E25", 0.2), instax, [-0.12, 0.36, 0.125]);
   decal(textTex("instax", "#FFFFFF", "italic 700 80px Arial", 256, 96), 0.11, 0.035, instax, [-0.1, 0.05, 0.121]);
   const print = group(instax, [0, 0.44, -0.02]);
-  rbox(0.22, 0.005, 0.3, 0.003, plastic("#FAF5EC", 0.6), print, [0, 0, 0]);
+  rbox(0.22, 0.005, 0.3, 0.003, plastic("#F7F3E8", 0.6), print, [0, 0, 0]);
   const instaxPhotoMat = new T.MeshStandardMaterial({ color: "#ffffff", roughness: 0.6 });
   disposables.push(instaxPhotoMat);
   const ph = mesh(new T.PlaneGeometry(0.18, 0.2), instaxPhotoMat, print, [0, 0.004, -0.03], false);
@@ -1140,7 +1178,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   }
 
   // ─── lights ────────────────────────────────────────────────────
-  const hemi = new T.HemisphereLight("#FFF6E6", "#C9A57C", 1.9);
+  const hemi = new T.HemisphereLight("#FFF6E6", "#BFA57A", 1.9);
   scene.add(hemi);
   // soft ceiling fill so the room reads as a lit bedroom, not a box in daylight
   const ceiling = [[-1.6, 5.9, 0.6], [2.6, 5.9, -1.2]].map(([x, y, z]) => {
@@ -1166,26 +1204,26 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   function drawKdrama(c: CanvasRenderingContext2D) {
     const W = 1024, H = 600;
     const g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#22325A"); g.addColorStop(1, "#0C1426");
+    g.addColorStop(0, "#2C4A3C"); g.addColorStop(1, "#12241C");
     c.fillStyle = g; c.fillRect(0, 0, W, H);
-    c.fillStyle = "#E4572E"; c.beginPath(); c.arc(760, 220, 110, 0, Math.PI * 2); c.fill();
-    c.fillStyle = "#0C1426";
+    c.fillStyle = "#B8862B"; c.beginPath(); c.arc(760, 220, 110, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#12241C";
     for (let i = 0; i < 14; i++) c.fillRect(30 + i * 72, 260 - (i % 4) * 40, 56, 140 + (i % 4) * 40);
     c.fillRect(0, 380, W, 220);
-    c.fillStyle = "#FAF5EC"; c.font = "800 52px Archivo, Arial"; c.fillText("K-DRAMA NIGHT", 48, 470);
+    c.fillStyle = "#F7F3E8"; c.font = "800 52px Archivo, Arial"; c.fillText("K-DRAMA NIGHT", 48, 470);
     c.font = "500 30px Arial"; c.fillStyle = "#C9CDD2"; c.fillText("Episode 7 · 46:12 / 68:00", 48, 520);
-    c.fillStyle = "#30343E"; c.fillRect(48, 556, 928, 10); c.fillStyle = "#E4572E"; c.fillRect(48, 556, 630, 10);
+    c.fillStyle = "#30343E"; c.fillRect(48, 556, 928, 10); c.fillStyle = "#B8862B"; c.fillRect(48, 556, 630, 10);
   }
   function drawPlayer(c: CanvasRenderingContext2D, i: number) {
     const s = SONGS[i % SONGS.length];
-    c.fillStyle = "#FAF5EC"; c.fillRect(0, 0, 1024, 600);
-    c.fillStyle = "#15213B"; c.fillRect(48, 48, 300, 300);
-    c.fillStyle = "#E4572E"; c.beginPath(); c.arc(198, 198, 92, 0, Math.PI * 2); c.fill();
-    c.fillStyle = "#15213B"; c.beginPath(); c.arc(198, 198, 20, 0, Math.PI * 2); c.fill();
-    c.fillStyle = "#15213B"; c.font = "800 64px 'PingFang SC','Noto Sans SC',Arial"; c.fillText(s.title, 392, 160);
+    c.fillStyle = "#F7F3E8"; c.fillRect(0, 0, 1024, 600);
+    c.fillStyle = "#1F3A2E"; c.fillRect(48, 48, 300, 300);
+    c.fillStyle = "#B8862B"; c.beginPath(); c.arc(198, 198, 92, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#1F3A2E"; c.beginPath(); c.arc(198, 198, 20, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#1F3A2E"; c.font = "800 64px 'PingFang SC','Noto Sans SC',Arial"; c.fillText(s.title, 392, 160);
     c.font = "600 36px 'PingFang SC','Noto Sans SC',Arial"; c.fillStyle = "#4A5266"; c.fillText(s.artist, 392, 224);
-    c.font = "700 28px Arial"; c.fillStyle = "#E4572E"; c.fillText("NOW PLAYING · C-POP", 392, 300);
-    for (let b = 0; b < 26; b++) { const h = 20 + ((b * 37 + i * 13) % 100); c.fillStyle = b % 2 ? "#15213B" : "#E4572E"; c.fillRect(48 + b * 36, 540 - h, 20, h); }
+    c.font = "700 28px Arial"; c.fillStyle = "#B8862B"; c.fillText("NOW PLAYING · C-POP", 392, 300);
+    for (let b = 0; b < 26; b++) { const h = 20 + ((b * 37 + i * 13) % 100); c.fillStyle = b % 2 ? "#1F3A2E" : "#B8862B"; c.fillRect(48 + b * 36, 540 - h, 20, h); }
   }
 
   // ─── picking (with invisible hit boxes for thin objects) ───────
@@ -1338,18 +1376,18 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   // ─── theme ─────────────────────────────────────────────────────
   function setDark(d: boolean) {
     dark = d;
-    wallMat.color.set(d ? "#27324F" : "#F1E8D8");
-    wall2Mat.color.set(d ? "#222C47" : "#EADFCB");
+    wallMat.color.set(d ? "#1F3A2E" : "#ECE5D3");
+    wall2Mat.color.set(d ? "#1A3027" : "#E2D9C2");
     floorMat.color.set(d ? "#6E5A48" : "#FFFFFF");
-    skyMat.color.set(d ? "#1B2A4A" : "#CFE3F2");
-    rugMat.color.set(d ? "#7C8399" : "#FFFFFF");
+    skyMat.color.set(d ? "#183226" : "#CFE3F2");
+    rugMat.color.set(d ? "#7E8F84" : "#FFFFFF");
     hemi.intensity = d ? 0.5 : 1.9;
     ceiling.forEach((l) => { l.intensity = d ? 5 : 22; l.color.set(d ? "#FFC98A" : "#FFF3E0"); });
-    hemi.color.set(d ? "#8A9CD8" : "#FFF6E6");
+    hemi.color.set(d ? "#9FB8A8" : "#FFF6E6");
     sun.intensity = d ? 0.25 : 3.2;
-    sun.color.set(d ? "#9FB4FF" : "#FFF1DA");
+    sun.color.set(d ? "#B5CBBE" : "#FFF1DA");
     windowLight.intensity = d ? 2.5 : 9;
-    windowLight.color.set(d ? "#8FA8FF" : "#DDEBFF");
+    windowLight.color.set(d ? "#A8C2B2" : "#DDEBFF");
     (scene as unknown as { environmentIntensity: number }).environmentIntensity = d ? 0.2 : 0.8;
   }
   setDark(dark);

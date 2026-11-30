@@ -50,8 +50,8 @@
 }
 
 .logo {
-  width: 52px;
-  height: 52px;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
   border: 2px dashed var(--taupe);
   display: grid;
@@ -62,8 +62,8 @@
 }
 
 .logo img {
-  width: 34px;
-  height: 34px;
+  width: 54px;
+  height: 54px;
   object-fit: contain;
 }
 

@@ -1,4 +1,4 @@
-import { isValidLocale, locales, type Locale } from "@/lib/i18n";
+import { isValidLocale, locales, t, type Locale } from "@/lib/i18n";
 import {
   getAuthor,
   getAbout,
@@ -13,6 +13,7 @@ import Skills from "@/components/sections/Skills";
 import Experiences from "@/components/sections/Experiences";
 import Education from "@/components/sections/Education";
 import Projects from "@/components/sections/Projects";
+import SectionDots from "@/components/layout/SectionDots";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -39,8 +40,16 @@ export default async function HomePage({ params }: PageProps) {
   const education = getEducation(locale);
   const projects = getProjects(locale);
 
+  const dots = [
+    { id: "intro", label: t(locale, "nav_intro") },
+    ...[about, skills, experiences, education, projects]
+      .filter((d) => d.section.enable)
+      .map((d) => ({ id: d.section.id, label: d.section.name })),
+  ];
+
   return (
     <>
+      <SectionDots items={dots} label={t(locale, "section_nav")} />
       <Hero locale={locale} author={author} />
       {about.section.enable && <Certifications data={about} />}
       {skills.section.enable && <Skills locale={locale} data={skills} alternate />}

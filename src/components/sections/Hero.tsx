@@ -28,7 +28,7 @@ export default function Hero({ locale, author }: HeroProps) {
   );
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-name">
+    <section id="intro" className={styles.hero} aria-labelledby="hero-name">
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy}>
           <h1 id="hero-name" className={styles.name}>

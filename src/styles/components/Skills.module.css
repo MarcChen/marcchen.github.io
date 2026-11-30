@@ -174,10 +174,10 @@
 
 .logo {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 26px;
-  height: 26px;
+  top: 7px;
+  right: 7px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -185,8 +185,8 @@
 }
 
 .logo img {
-  width: 18px;
-  height: 18px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
 }
 
@@ -243,8 +243,8 @@
 }
 
 .detailLogo img {
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
 }
 

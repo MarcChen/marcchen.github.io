@@ -88,7 +88,7 @@ export default function Experiences({ locale, data, alternate }: ExperiencesProp
                 <span className={styles.company}>
                   {company.logo && (
                     <span className={styles.logo}>
-                      <Image src={cloudinaryUrl(company.logo)} alt="" width={28} height={28} />
+                      <Image src={cloudinaryUrl(company.logo)} alt="" width={40} height={40} />
                     </span>
                   )}
                   {company.name}

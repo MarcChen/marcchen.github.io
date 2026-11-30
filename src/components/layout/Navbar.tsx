@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sun, Moon, Globe, Palette as PaletteIcon } from "lucide-react";
+import { Sun, Moon, Globe } from "lucide-react";
 import type { EnabledSection } from "@/lib/data";
 import type { Author } from "@/lib/types";
 import { locales, localeNames, localePath, type Locale, t } from "@/lib/i18n";
-import { PALETTES, type PaletteId } from "@/lib/palettes";
 import styles from "@/styles/components/Navbar.module.css";
 
 interface NavbarProps {
@@ -18,20 +17,6 @@ interface NavbarProps {
 }
 
 const COLOR_SCHEME_STORAGE_KEY = "color-scheme";
-const PALETTE_STORAGE_KEY = "palette";
-// Brick & Sand is the default; the others are palettes under review (temporary).
-function subscribePalette(cb: () => void) {
-  const mo = new MutationObserver(cb);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-palette"] });
-  return () => mo.disconnect();
-}
-const paletteSnapshot = (): PaletteId => {
-  const v = document.documentElement.dataset.palette;
-  return (PALETTES.find((p) => p.id === v)?.id ?? "brick") as PaletteId;
-};
-const paletteServer = (): PaletteId => "brick";
-const swatchBg = (sw: readonly string[]) => `linear-gradient(90deg, ${sw[0]} 0 33%, ${sw[1]} 33% 66%, ${sw[2]} 66%)`;
-
 function getSystemScheme(): "light" | "dark" {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
@@ -54,15 +39,12 @@ function setMetaColorScheme(value: "light dark" | "light" | "dark") {
 
 /**
  * Three-part header: name (left) · Portfolio / Blog / Photos (centre) ·
- * small language, theme and palette buttons (right).
+ * small language and theme buttons (right).
  */
 export default function Navbar({ locale, siteName }: NavbarProps) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [langOpen, setLangOpen] = useState(false);
-  const [palOpen, setPalOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
-  const palRef = useRef<HTMLDivElement>(null);
-  const palette = useSyncExternalStore(subscribePalette, paletteSnapshot, paletteServer);
   const pathname = usePathname() || "/";
 
   const homeHref = localePath(locale, "/");
@@ -99,17 +81,14 @@ export default function Navbar({ locale, siteName }: NavbarProps) {
     };
   }, []);
 
-  // Close the language / palette menus on outside click / Escape.
+  // Close the language menu on outside click / Escape.
   useEffect(() => {
-    if (!langOpen && !palOpen) return;
+    if (!langOpen) return;
     const onDown = (e: PointerEvent) => {
       if (!langRef.current?.contains(e.target as Node)) setLangOpen(false);
-      if (!palRef.current?.contains(e.target as Node)) setPalOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setLangOpen(false);
-      setPalOpen(false);
+      if (e.key === "Escape") setLangOpen(false);
     };
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
@@ -117,7 +96,7 @@ export default function Navbar({ locale, siteName }: NavbarProps) {
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [langOpen, palOpen]);
+  }, [langOpen]);
 
   const toggleTheme = useCallback(() => {
     const target = getRenderedScheme() === "dark" ? "light" : "dark";
@@ -134,19 +113,6 @@ export default function Navbar({ locale, siteName }: NavbarProps) {
     setMetaColorScheme(target === getSystemScheme() ? "light dark" : target);
     setTheme(target);
   }, []);
-
-  const choosePalette = useCallback((next: PaletteId) => {
-    if (next !== "brick") document.documentElement.dataset.palette = next;
-    else delete document.documentElement.dataset.palette;
-    try {
-      if (next !== "brick") localStorage.setItem(PALETTE_STORAGE_KEY, next);
-      else localStorage.removeItem(PALETTE_STORAGE_KEY);
-    } catch {
-      // storage unavailable
-    }
-    setPalOpen(false);
-  }, []);
-  const currentPalette = PALETTES.find((p) => p.id === palette) ?? PALETTES[0];
 
   const links = [
     { key: "home", href: homeHref, label: t(locale, "nav_portfolio") },
@@ -207,36 +173,6 @@ export default function Navbar({ locale, siteName }: NavbarProps) {
           <button type="button" className={styles.tool} onClick={toggleTheme} aria-label={t(locale, "toggle_theme")}>
             {theme === "light" ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
           </button>
-          <div className={styles.lang} ref={palRef}>
-            <button
-              type="button"
-              className={styles.tool}
-              onClick={() => setPalOpen((o) => !o)}
-              aria-label={`${t(locale, "palette")}: ${currentPalette.name}`}
-              aria-expanded={palOpen}
-              aria-haspopup="menu"
-              title={`${t(locale, "palette")}: ${currentPalette.name}`}
-            >
-              <PaletteIcon size={16} aria-hidden="true" />
-              <i className={styles.swatch} style={{ background: swatchBg(currentPalette.swatch) }} aria-hidden="true" />
-            </button>
-            {palOpen && (
-              <div className={`${styles.menu} ${styles.palMenu}`} role="menu">
-                {PALETTES.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    role="menuitemradio"
-                    aria-checked={p.id === palette}
-                    onClick={() => choosePalette(p.id)}
-                  >
-                    <i className={styles.swatch} style={{ background: swatchBg(p.swatch) }} aria-hidden="true" />
-                    {p.name}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </header>
