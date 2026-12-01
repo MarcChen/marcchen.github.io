@@ -12,15 +12,17 @@ interface SectionDotsProps {
 const REACH = 90;
 
 /**
- * Vertical dot navigation for the home page. The current section's dot is filled.
- * Hovering the column reveals every section name; the dots and names closest to
- * the pointer swell (dock-style magnification), names growing from small to normal.
+ * Vertical dot navigation for long pages (home, blog posts, photos).
+ * The current section's dot is filled. Hovering the column reveals every
+ * section name; the dots and names closest to the pointer swell (dock-style
+ * magnification), names growing from small to normal.
  */
 export default function SectionDots({ items, label }: SectionDotsProps) {
   const [active, setActive] = useState(items[0]?.id ?? "");
   const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
+    if (items.length < 2) return;
     const els = items.map((i) => document.getElementById(i.id)).filter((e): e is HTMLElement => !!e);
     if (!els.length) return;
     // Current = the last section whose top has passed 40% of the viewport;
@@ -40,6 +42,8 @@ export default function SectionDots({ items, label }: SectionDotsProps) {
       window.removeEventListener("resize", update);
     };
   }, [items]);
+
+  if (items.length < 2) return null;
 
   // Proximity: each row gets --p in [0, 1] (1 = right under the pointer).
   const onMove = (e: React.PointerEvent) => {

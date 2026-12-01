@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isValidLocale, localePath, locales, t, type Locale } from "@/lib/i18n";
 import { getPost, getAllPostSlugs } from "@/lib/mdx";
 import CommentsWrapper from "@/components/blog/CommentsWrapper";
+import SectionDots from "@/components/layout/SectionDots";
 import { cloudinaryUrl } from "@/lib/cloudinary";
 import styles from "@/styles/components/BlogPost.module.css";
 
@@ -30,19 +31,26 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const { frontmatter, content } = post;
 
-  // Simple markdown to HTML conversion for the content
-  // For a full MDX pipeline, this could be replaced with next-mdx-remote
-  const htmlContent = simpleMarkdownToHtml(content, slug);
+  const { html: htmlContent, headings } = simpleMarkdownToHtml(content, slug);
+
+  const h2Headings = headings.filter((h) => h.level === 2);
+  const tocHeadings = h2Headings.length >= 2 ? h2Headings : headings.filter((h) => h.level === 2 || h.level === 3);
+  const dots = [
+    { id: "post-top", label: t(locale, "nav_intro") },
+    ...tocHeadings.map(({ id, label }) => ({ id, label })),
+    { id: "comments", label: t(locale, "comments") },
+  ];
 
   return (
     <div className={styles.postPage}>
       <div className={styles.readingProgress} aria-hidden="true" />
+      <SectionDots items={dots} label={t(locale, "table_of_contents")} />
       <div className={styles.postContainer}>
         <Link href={localePath(locale, "/blog/")} className={styles.backLink}>
           {t(locale, "back_to_blog")}
         </Link>
 
-        <header className={styles.postHeader}>
+        <header id="post-top" className={styles.postHeader}>
           <h1 className={styles.postTitle}>{frontmatter.title}</h1>
           <div className={styles.postMeta}>
             <span className={styles.postDate}>
@@ -72,7 +80,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           dangerouslySetInnerHTML={{ __html: htmlContent }}
         />
 
-        <div className={styles.comments}>
+        <div id="comments" className={styles.comments}>
           <h3 className={styles.commentsTitle}>{t(locale, "comments")}</h3>
           <CommentsWrapper locale={locale} />
         </div>
@@ -81,19 +89,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   );
 }
 
+interface MarkdownHeading {
+  level: number;
+  id: string;
+  label: string;
+}
+
 /**
  * Simple Markdown → HTML converter.
- * Handles headings, paragraphs, links, bold, italic, code blocks,
- * inline code, images, lists, blockquotes, and horizontal rules.
+ * Handles headings (with unique slug IDs for SectionDots), paragraphs, links,
+ * bold, italic, code blocks, inline code, images, lists, blockquotes, and rules.
  */
-function simpleMarkdownToHtml(md: string, slug: string): string {
+function simpleMarkdownToHtml(md: string, slug: string): { html: string; headings: MarkdownHeading[] } {
+  const codeBlocks: string[] = [];
   let html = md;
 
-  // Code blocks (fenced)
+  // Code blocks (fenced) — stash so inner `#` lines are not parsed as headings
   html = html.replace(
     /```(\w*)\n([\s\S]*?)```/g,
-    (_, lang, code) =>
-      `<pre><code class="language-${lang || "text"}">${escapeHtml(code.trim())}</code></pre>`
+    (_, lang, code) => {
+      const idx = codeBlocks.length;
+      codeBlocks.push(`<pre><code class="language-${lang || "text"}">${escapeHtml(code.trim())}</code></pre>`);
+      return `@@CODE_BLOCK_${idx}@@`;
+    }
   );
 
   // Inline code
@@ -168,11 +186,22 @@ function simpleMarkdownToHtml(md: string, slug: string): string {
   // Italic
   html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
 
-  // Headings
-  html = html.replace(/^#### (.+)$/gm, "<h4>$1</h4>");
-  html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
-  html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
-  html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+  // Headings (extract IDs + clean labels for right-side SectionDots)
+  const headings: MarkdownHeading[] = [];
+  const usedIds = new Set<string>(["post-top", "comments"]);
+  html = html.replace(/^(#{1,4}) (.+)$/gm, (_, hashes: string, rawText: string) => {
+    const level = hashes.length;
+    const plain = rawText.replace(/<[^>]+>/g, "").trim();
+    const base = slugifyHeading(plain) || `section-${headings.length + 1}`;
+    let id = base;
+    let n = 2;
+    while (usedIds.has(id)) {
+      id = `${base}-${n++}`;
+    }
+    usedIds.add(id);
+    headings.push({ level, id, label: plain });
+    return `<h${level} id="${id}">${rawText}</h${level}>`;
+  });
 
   // Horizontal rules
   html = html.replace(/^---$/gm, "<hr />");
@@ -202,6 +231,7 @@ function simpleMarkdownToHtml(md: string, slug: string): string {
     const line = lines[i].trim();
     if (
       line === "" ||
+      line.startsWith("@@CODE_BLOCK_") ||
       line.startsWith("<h") ||
       line.startsWith("<pre") ||
       line.startsWith("<ul") ||
@@ -219,7 +249,20 @@ function simpleMarkdownToHtml(md: string, slug: string): string {
     }
   }
 
-  return result.join("\n");
+  const finalHtml = result
+    .join("\n")
+    .replace(/@@CODE_BLOCK_(\d+)@@/g, (_, idx) => codeBlocks[Number(idx)] ?? "");
+
+  return { html: finalHtml, headings };
+}
+
+function slugifyHeading(text: string): string {
+  return text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 function escapeHtml(str: string): string {
