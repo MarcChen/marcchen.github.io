@@ -1,8 +1,9 @@
-import { isValidLocale, locales, type Locale } from "@/lib/i18n";
+import { isValidLocale, locales, t, type Locale } from "@/lib/i18n";
 import { getGalleryItems } from "@/lib/gallery";
 import { getAchievements } from "@/lib/data";
 import PhotoSwipeGallery from "@/components/photos/PhotoSwipeGallery";
 import Achievements from "@/components/sections/Achievements";
+import SectionDots from "@/components/layout/SectionDots";
 import styles from "@/styles/components/Gallery.module.css";
 
 export function generateStaticParams() {
@@ -19,16 +20,26 @@ export default async function PhotosPage({ params }: PhotosPageProps) {
 
   const items = getGalleryItems();
   const achievements = getAchievements(locale);
+  const hasAchievements =
+    achievements.section.enable && achievements.achievements.length > 0;
+
+  const dots = [
+    { id: "gallery", label: t(locale, "gallery_title") },
+    ...(hasAchievements
+      ? [{ id: achievements.section.id, label: achievements.section.name }]
+      : []),
+  ];
 
   return (
     <div className={styles.galleryPage}>
-      <div className="container">
+      <SectionDots items={dots} label={t(locale, "section_nav")} />
+      <div id="gallery" className="container">
         <h1 className={`section-title ${styles.galleryTitle}`}>
-          {locale === "fr" ? "Photos" : locale === "zh-cn" ? "照片" : "Photos"}
+          {t(locale, "photos_nav")}
         </h1>
         <PhotoSwipeGallery items={items} />
       </div>
-      {achievements.section.enable && achievements.achievements.length > 0 && (
+      {hasAchievements && (
         <Achievements locale={locale} data={achievements} />
       )}
     </div>

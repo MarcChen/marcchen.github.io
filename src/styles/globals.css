@@ -48,7 +48,14 @@ body {
 }
 
 main {
+  position: relative;
+  z-index: 1;
   overflow-x: clip;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
 }
 
 /* ─── Paper grain (subtle, warm) ─── */
@@ -658,7 +665,10 @@ button {
    default; browsers without view timelines simply show it static.
    ================================================================ */
 .section-alt {
-  background: var(--bg-secondary);
+  background: light-dark(
+    rgba(236, 229, 211, 0.56),
+    rgba(31, 58, 46, 0.46)
+  );
 }
 
 .title-mask {

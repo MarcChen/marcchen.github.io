@@ -15,18 +15,11 @@
 }
 
 .ctaCard {
-  /* Always an oat card with espresso ink, in both schemes. */
-  --text-heading: var(--espresso);
-  --text-body: var(--espresso);
-  --text-muted: color-mix(in oklab, var(--espresso) 78%, var(--oat));
-  --accent: 25 35% 22%;
-  --accent-hover: 25 35% 30%;
-  --on-accent: var(--cream);
   width: 100%;
   max-width: 900px;
-  background: var(--oat);
-  color: var(--espresso);
-  border: 2px solid var(--espresso);
+  background: var(--bg-elevated);
+  color: var(--text-body);
+  border: 2px solid var(--border-color-strong);
   border-radius: var(--radius-3xl);
   padding: var(--space-12) var(--space-8);
   display: flex;
@@ -35,6 +28,9 @@
   box-shadow: var(--shadow-2xl);
   position: relative;
   overflow: hidden;
+  transition: background-color var(--duration-slow) var(--ease-default),
+              color var(--duration-slow) var(--ease-default),
+              border-color var(--duration-slow) var(--ease-default);
 }
 
 .ctaContent {
