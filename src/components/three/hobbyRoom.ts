@@ -112,7 +112,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
 
   // ─── renderer, scene, camera ───────────────────────────────────
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -1427,15 +1427,14 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   ro.observe(host);
 
   // ─── loop ──────────────────────────────────────────────────────
-  let raf = 0, visible = true, scrolling = false, interacting = false;
-  let scrollTimer: ReturnType<typeof setTimeout> | null = null;
+  let raf = 0, visible = true, interacting = false;
   let last = performance.now(), lastDraw = 0, time = 0;
   let drawnFrames = 0, slowIdleFrames = 0, idleSleep = false;
   const tmp = new T.Vector3();
   const ease = (x: number) => 1 - Math.pow(1 - x, 3);
   function frame(now: number) {
     raf = 0;
-    if (!visible || document.hidden || scrolling) return;
+    if (!visible || document.hidden) return;
     const activeAnim =
       interacting || !!tween || !!shot || flashT >= 0 || printT >= 0 || printJob >= 0 || serve >= 0 || !!hovered;
     // Cap idle animation (fan/LEDs) at ~24fps; run full framerate during interaction/easter eggs.
@@ -1561,7 +1560,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     renderer.render(scene, camera);
     drawnFrames += 1;
     const busy = interacting || !!tween || shadowMoving || flashT >= 0 || !!hovered;
-    if (visible && !document.hidden && !scrolling && ((!reduced && !idleSleep) || busy)) {
+    if (visible && !document.hidden && ((!reduced && !idleSleep) || busy)) {
       raf = requestAnimationFrame(frame);
     }
   }
@@ -1569,7 +1568,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     window.dispatchEvent(new CustomEvent("hobbyroom:visibility", { detail: { visible: v } }));
   };
   const start = () => {
-    if (document.hidden || scrolling) return;
+    if (document.hidden) return;
     cancelAnimationFrame(raf);
     last = performance.now();
     lastDraw = 0;
@@ -1578,15 +1577,6 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   const kick = () => start();
   const onControlsStart = () => { interacting = true; kick(); };
   const onControlsEnd = () => { interacting = false; kick(); };
-  const onScroll = () => {
-    scrolling = true;
-    if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    if (scrollTimer) clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => {
-      scrolling = false;
-      if (visible && (!reduced && !idleSleep)) start();
-    }, 150);
-  };
   const onVisibilityChange = () => {
     if (document.hidden) {
       cancelAnimationFrame(raf);
@@ -1599,7 +1589,6 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   controls.addEventListener("end", onControlsEnd);
   controls.addEventListener("change", () => { if (reduced || idleSleep) kick(); });
   renderer.domElement.addEventListener("pointerup", kick);
-  window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", onVisibilityChange);
   emitVisibility(true);
   start();
@@ -1618,9 +1607,7 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     dispose: () => {
       cancelAnimationFrame(raf);
       if (hoverRaf) cancelAnimationFrame(hoverRaf);
-      if (scrollTimer) clearTimeout(scrollTimer);
       emitVisibility(false);
-      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       io.disconnect();
       ro.disconnect();

@@ -411,8 +411,6 @@ export const Plasma = ({
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
-    let scrolling = false;
-    let scrollTimer: ReturnType<typeof setTimeout> | null = null;
     let lastDraw = 0;
     let slowFrames = 0;
     let autoStatic = false;
@@ -420,7 +418,7 @@ export const Plasma = ({
 
     const frame = (now: number) => {
       raf = 0;
-      if (!visible || document.hidden || scrolling) return;
+      if (!visible || document.hidden) return;
       const s = settingsRef.current;
       const moving = !s.paused && !reduce && !autoStatic;
       const minFrameMs = 1000 / s.maxFps;
@@ -474,7 +472,7 @@ export const Plasma = ({
     };
 
     const wake = () => {
-      if (!raf && visible && !document.hidden && !scrolling) {
+      if (!raf && visible && !document.hidden) {
         const s = settingsRef.current;
         if (!s.paused && !reduce && !autoStatic) {
           raf = requestAnimationFrame(frame);
@@ -518,22 +516,6 @@ export const Plasma = ({
       wake();
     };
 
-    // Pause GPU work while actively scrolling; last rendered frame stays visible.
-    const onScroll = () => {
-      scrolling = true;
-      if (raf) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-      }
-      if (scrollTimer) clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        scrolling = false;
-        last = 0;
-        lastDraw = 0;
-        wake();
-      }, 150);
-    };
-
     let pointerBound = false;
     const syncPointerListeners = (enable: boolean) => {
       if (enable && !pointerBound) {
@@ -560,7 +542,6 @@ export const Plasma = ({
     });
     intersection.observe(container);
     syncPointerListeners(settingsRef.current.mouseInteractive);
-    window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
     resize();
 
@@ -589,12 +570,10 @@ export const Plasma = ({
 
     return () => {
       cancelAnimationFrame(raf);
-      if (scrollTimer) clearTimeout(scrollTimer);
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
       syncPointerListeners(false);
-      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('visibilitychange', onVisibility);
       gl.deleteTexture(texture);
       gl.deleteFramebuffer(framebuffer);
