@@ -412,7 +412,7 @@ export async function explainWithDeepSeek({
       body: JSON.stringify({
         model: hintModel,
         reasoning_effort: 'low',
-        max_tokens: 600,
+        max_tokens: 2000,
         response_format: { type: 'json_object' },
         messages: [
           {
