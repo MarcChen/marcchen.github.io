@@ -53,6 +53,16 @@ If you have any questions or would like to collaborate, feel free to reach out!
 
 ---
 
+## PR Risk Gate
+
+Every pull request targeting `main` runs `.github/workflows/pr-risk-gate.yaml` (`scripts/pr-risk-gate.mjs`). It checks whether the PR title, description, and linked issues address **Alignment**, **Impact**, **Verification**, **Rollback**, and **Error detection** using OpenCode Go decision models (`jev-1.14` default, `gemini-decision-1` fallback) plus advisory hints from `deepseek-v4.1-flash`, and posts a sticky **Map & Risk Card** comment.
+
+- **Secret**: `OPENCODE_GO_API_KEY` (OpenCode Go API key). Fork and Dependabot PRs without secrets are skipped neutrally.
+- **Variables (optional)**: `RISK_GATE_MODEL` (default `jev-1.14`), `RISK_GATE_HINT_MODEL` (default `deepseek-v4.1-flash`), `RISK_GATE_BLOCK_CONFIDENCE` (default `0.6`).
+- **Override**: apply the `risk-gate:override` label to bypass a `RED` block.
+
+---
+
 This portfolio will be regularly updated with new projects and experiences. Stay tuned!
 
 ---

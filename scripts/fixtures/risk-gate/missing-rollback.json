@@ -1,0 +1,45 @@
+{
+  "pr": {
+    "number": 102,
+    "title": "Update Cloudinary upload script and bump dependencies",
+    "body": "Closes #43\n\n## Alignment — what & why\nUpdates Cloudinary upload script retries and bumps sharp.\n\n## Impact\nAffects media pipeline and npm dependencies.\n\n## Verification\nRan `npm run build`.\n\n## Rollback\n\n## Error detection\n",
+    "labels": [],
+    "user": { "login": "MarcChen" },
+    "head": { "repo": { "full_name": "MarcChen/marcchen.github.io" } },
+    "base": { "repo": { "full_name": "MarcChen/marcchen.github.io" } }
+  },
+  "issues": [
+    {
+      "number": 43,
+      "title": "Cloudinary upload flakes on large photos",
+      "body": "Add retry logic to upload-to-cloudinary.mjs."
+    }
+  ],
+  "commits": [
+    "fix: retry cloudinary uploads",
+    "chore: bump sharp"
+  ],
+  "files": [
+    {
+      "filename": "scripts/upload-to-cloudinary.mjs",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 4,
+      "patch": "@@ -10,4 +10,18 @@\n+async function uploadWithRetry() { /* retry */ }"
+    },
+    {
+      "filename": "package.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -12,1 +12,1 @@\n-  \"sharp\": \"^0.33.0\"\n+  \"sharp\": \"^0.33.5\""
+    },
+    {
+      "filename": "package-lock.json",
+      "status": "modified",
+      "additions": 120,
+      "deletions": 110,
+      "patch": "@@ -1,5 +1,5 @@\n lockfileNoise"
+    }
+  ]
+}
