@@ -39,8 +39,8 @@
   margin: 0 auto;
   padding: var(--space-10) var(--space-10) var(--space-12);
   background: light-dark(
-    rgba(247, 243, 232, 0.78),
-    rgba(18, 36, 28, 0.74)
+    rgba(247, 243, 232, 0.94),
+    rgba(18, 36, 28, 0.92)
   );
   border: 1px solid var(--border-color);
   border-radius: var(--radius-2xl);

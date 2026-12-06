@@ -25,6 +25,7 @@ export interface PlasmaProps extends HTMLAttributes<HTMLDivElement> {
   lightMode?: boolean;
   paused?: boolean;
   dpr?: number;
+  maxFps?: number;
 }
 
 type Settings = {
@@ -46,6 +47,7 @@ type Settings = {
   lightMode: boolean;
   paused: boolean;
   dpr?: number;
+  maxFps: number;
 };
 
 type Program = { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> };
@@ -89,14 +91,14 @@ void main() {
   float z = 0.0;
   float density = 0.0;
   float band = 0.0;
-  for (int i = 0; i < 60; i++) {
+  for (int i = 0; i < 30; i++) {
     vec3 p = ro + rd * z;
     vec3 s = p;
     float d = p.y - uTime;
     p.x += uWave * (1.0 + p.y) * sin(d + p.x * 0.1) * cos(0.34 * d + p.x * 0.05);
     vec2 q = p.xz *= mat2(cos(p.y * uTwist + vec4(0.0, 11.0, 33.0, 0.0) - uTime));
     float shell = abs(sqrt(length(q * q)) - 0.25 * (5.0 + s.y)) / 3.0;
-    float stepLength = shell + 0.0008;
+    float stepLength = shell * 1.45 + 0.0012;
     z += stepLength;
     float phase = s.y + p.z * 0.5 + s.z - length(s - p);
     float weight = (1.0 + sin(phase + 8.0)) * exp(-shell * uSharpness) * stepLength;
@@ -226,6 +228,7 @@ export const Plasma = ({
   lightMode = false,
   paused = false,
   dpr,
+  maxFps = 24,
   className = '',
   ...rest
 }: PlasmaProps) => {
@@ -250,7 +253,8 @@ export const Plasma = ({
     opacity: clamp(opacity, 0, 1),
     lightMode,
     paused,
-    dpr
+    dpr,
+    maxFps: Math.max(1, maxFps)
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -264,7 +268,7 @@ export const Plasma = ({
       antialias: false,
       depth: false,
       stencil: false,
-      powerPreference: 'high-performance'
+      powerPreference: 'low-power'
     });
     if (!container || !canvas || !gl) return undefined;
 
@@ -305,21 +309,27 @@ export const Plasma = ({
 
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const colorCache = new Map<string, number[]>();
-    const toLinear = (value: string): number[] => {
+    type PaletteVecs = { base: number[]; highlight: number[]; ink: number[] };
+    const colorCache = new Map<string, PaletteVecs>();
+    const toPalette = (value: string): PaletteVecs => {
       const cached = colorCache.get(value);
       if (cached) return cached;
-      let rgb = [1, 1, 1];
+      let base = [1, 1, 1];
       if (probe) {
         probe.clearRect(0, 0, 1, 1);
         probe.fillStyle = '#ffffff';
         probe.fillStyle = value;
         probe.fillRect(0, 0, 1, 1);
         const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
-        rgb = [r, g, b].map(v => Math.pow(v / 255, 2.2));
+        base = [r, g, b].map(v => Math.pow(v / 255, 2.2));
       }
-      colorCache.set(value, rgb);
-      return rgb;
+      const highlight = base.map(v => v + (1 - v) * 0.85);
+      const tone = 0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2];
+      const depth = Math.min(1, 0.16 / Math.max(tone, 0.001));
+      const ink = base.map(v => Math.pow(Math.min(1, v * depth), 1 / 2.2));
+      const entry = { base, highlight, ink };
+      colorCache.set(value, entry);
+      return entry;
     };
 
     const view = { width: 1, height: 1, volumeWidth: 1, volumeHeight: 1 };
@@ -373,11 +383,7 @@ export const Plasma = ({
 
       const composite = programs.composite;
       const c = composite.uniforms;
-      const base = toLinear(s.color);
-      const highlight = base.map(v => v + (1 - v) * 0.85);
-      const tone = 0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2];
-      const depth = Math.min(1, 0.16 / Math.max(tone, 0.001));
-      const ink = base.map(v => Math.pow(Math.min(1, v * depth), 1 / 2.2));
+      const { base, highlight, ink } = toPalette(s.color);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.useProgram(composite.program);
@@ -405,13 +411,41 @@ export const Plasma = ({
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    let scrolling = false;
+    let scrollTimer: ReturnType<typeof setTimeout> | null = null;
+    let lastDraw = 0;
+    let slowFrames = 0;
+    let autoStatic = false;
+    let drawnFrames = 0;
+
     const frame = (now: number) => {
       raf = 0;
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || scrolling) return;
       const s = settingsRef.current;
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+      const moving = !s.paused && !reduce && !autoStatic;
+      const minFrameMs = 1000 / s.maxFps;
+
+      if (lastDraw && now - lastDraw < minFrameMs) {
+        if (moving) raf = requestAnimationFrame(frame);
+        return;
+      }
+
+      const elapsed = lastDraw ? now - lastDraw : 0;
+      // Auto-fallback to a static composed frame on slow/software GPUs
+      if (drawnFrames >= 2 && elapsed > Math.max(120, minFrameMs * 2.5)) {
+        slowFrames += 1;
+        if (slowFrames >= 3) {
+          autoStatic = true;
+          last = 0;
+          return;
+        }
+      } else {
+        slowFrames = 0;
+      }
+
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / s.maxFps;
       last = now;
-      const moving = !s.paused && !reduce;
+      lastDraw = now;
       if (moving) state.clock += dt * s.speed;
       if (!s.intro || reduce) state.intro = 1;
       else if (state.intro < 1) state.intro = Math.min(1, state.intro + dt / INTRO_SECONDS);
@@ -426,19 +460,26 @@ export const Plasma = ({
       state.heatX += (pointer.x - state.heatX) * (1 - Math.exp(-dt * 8));
       state.heatY += (pointer.y - state.heatY) * (1 - Math.exp(-dt * 8));
       render();
+      drawnFrames += 1;
       const settling =
-        state.intro < 1 ||
-        Math.abs(goalYaw - state.yaw) > 0.0005 ||
-        Math.abs(state.yawVelocity) > 0.0005 ||
-        Math.abs(goalPitch - state.pitch) > 0.0005 ||
-        Math.abs(state.pitchVelocity) > 0.0005 ||
-        Math.abs((engaged ? 1 : 0) - state.heat) > 0.002;
+        !autoStatic &&
+        (state.intro < 1 ||
+          Math.abs(goalYaw - state.yaw) > 0.0005 ||
+          Math.abs(state.yawVelocity) > 0.0005 ||
+          Math.abs(goalPitch - state.pitch) > 0.0005 ||
+          Math.abs(state.pitchVelocity) > 0.0005 ||
+          Math.abs((engaged ? 1 : 0) - state.heat) > 0.002);
       if (moving || settling) raf = requestAnimationFrame(frame);
       else last = 0;
     };
 
     const wake = () => {
-      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
+      if (!raf && visible && !document.hidden && !scrolling) {
+        const s = settingsRef.current;
+        if (!s.paused && !reduce && !autoStatic) {
+          raf = requestAnimationFrame(frame);
+        }
+      }
     };
 
     const resize = () => {
@@ -473,7 +514,38 @@ export const Plasma = ({
 
     const onVisibility = () => {
       last = 0;
+      lastDraw = 0;
       wake();
+    };
+
+    // Pause GPU work while actively scrolling; last rendered frame stays visible.
+    const onScroll = () => {
+      scrolling = true;
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        scrolling = false;
+        last = 0;
+        lastDraw = 0;
+        wake();
+      }, 150);
+    };
+
+    let pointerBound = false;
+    const syncPointerListeners = (enable: boolean) => {
+      if (enable && !pointerBound) {
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        document.documentElement.addEventListener('pointerleave', onPointerLeave);
+        pointerBound = true;
+      } else if (!enable && pointerBound) {
+        window.removeEventListener('pointermove', onPointerMove);
+        document.documentElement.removeEventListener('pointerleave', onPointerLeave);
+        pointer.inside = false;
+        pointerBound = false;
+      }
     };
 
     const resizeObserver = new ResizeObserver(resize);
@@ -482,12 +554,13 @@ export const Plasma = ({
       visible = entries.some(entry => entry.isIntersecting);
       if (visible) {
         last = 0;
+        lastDraw = 0;
         wake();
       }
     });
     intersection.observe(container);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    document.documentElement.addEventListener('pointerleave', onPointerLeave);
+    syncPointerListeners(settingsRef.current.mouseInteractive);
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
     resize();
 
@@ -495,23 +568,33 @@ export const Plasma = ({
     let lastDpr = settingsRef.current.dpr;
     wakeRef.current = () => {
       const s = settingsRef.current;
+      syncPointerListeners(s.mouseInteractive);
       if (s.quality !== lastQuality || s.dpr !== lastDpr) {
         lastQuality = s.quality;
         lastDpr = s.dpr;
         resize();
         return;
       }
-      if (!raf) render();
-      wake();
+      render();
+      if (s.paused && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        last = 0;
+      } else {
+        last = 0;
+        lastDraw = 0;
+        wake();
+      }
     };
 
     return () => {
       cancelAnimationFrame(raf);
+      if (scrollTimer) clearTimeout(scrollTimer);
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
+      syncPointerListeners(false);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('visibilitychange', onVisibility);
       gl.deleteTexture(texture);
       gl.deleteFramebuffer(framebuffer);
@@ -525,7 +608,27 @@ export const Plasma = ({
 
   useEffect(() => {
     wakeRef.current?.();
-  });
+  }, [
+    color,
+    speed,
+    direction,
+    scale,
+    twist,
+    wave,
+    softness,
+    shine,
+    brightness,
+    grain,
+    quality,
+    mouseInteractive,
+    intro,
+    fade,
+    opacity,
+    lightMode,
+    paused,
+    dpr,
+    maxFps
+  ]);
 
   return (
     <div ref={containerRef} className={`plasma-container${className ? ` ${className}` : ''}`} {...rest}>

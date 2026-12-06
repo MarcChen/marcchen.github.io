@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 
 const Plasma = dynamic(() => import("./Plasma"), { ssr: false });
@@ -46,11 +46,13 @@ function subscribeToColorScheme(onStoreChange: () => void): () => void {
 
 /**
  * Site-wide fixed WebGL2 Plasma background (ReactBits) tuned to Marc Chen's
- * Racing Green & Brass tokens.
- * - Light mode: warm brass wash (#B8862B) drifting softly over cream (#F7F3E8).
- * - Dark mode: forest racing-green wash (#2F6950) over deep green (#12241C).
- * - Automatically tracks `meta[name="color-scheme"]` + OS preference changes,
- *   respects `prefers-reduced-motion: reduce`, and pauses when the tab is hidden.
+ * Racing Green & Brass tokens and aggressively throttled for smooth scrolling:
+ * - Light mode: warm brass wash (#B8862B, opacity 0.34) over cream (#F7F3E8).
+ * - Dark mode: forest racing-green wash (#2F6950, opacity 0.45) over #12241C.
+ * - Runs at quality=0.35, dpr=1, 20fps cap, no pointermove listeners, pauses
+ *   while scrolling, yields while the 3D HobbyRoom WebGL canvas is in view,
+ *   and auto-freezes to a static composed frame on slow/software GPUs or
+ *   `prefers-reduced-motion: reduce`.
  */
 export default function SiteBackground() {
   const isDark = useSyncExternalStore(
@@ -58,6 +60,18 @@ export default function SiteBackground() {
     getDarkSchemeSnapshot,
     getServerSnapshot
   );
+  const [hobbyVisible, setHobbyVisible] = useState(false);
+
+  useEffect(() => {
+    const onHobbyVisibility = (event: Event) => {
+      const detail = (event as CustomEvent<{ visible?: boolean }>).detail;
+      setHobbyVisible(Boolean(detail?.visible));
+    };
+    window.addEventListener("hobbyroom:visibility", onHobbyVisibility);
+    return () => {
+      window.removeEventListener("hobbyroom:visibility", onHobbyVisibility);
+    };
+  }, []);
 
   if (isDark === null) return null;
 
@@ -72,6 +86,11 @@ export default function SiteBackground() {
         brightness={isDark ? 0.92 : 0.95}
         grain={0.14}
         opacity={isDark ? 0.45 : 0.34}
+        quality={0.35}
+        dpr={1}
+        maxFps={20}
+        mouseInteractive={false}
+        paused={hobbyVisible}
         intro={false}
       />
     </div>
