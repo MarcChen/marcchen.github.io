@@ -1,0 +1,45 @@
+{
+  "pr": {
+    "number": 101,
+    "title": "Add dark mode toggle and update README",
+    "body": "Closes #42\n\n## Alignment — what & why\nAdds a dark mode toggle button in the header so visitors can switch themes at night (#42).\n\n## Impact\nUI header and global CSS variables only; no build or deploy changes.\n\n## Verification\nRan `npm run build` and `npm run lint` locally; verified in PR preview.\n\n## Rollback\n`git revert` on the merge commit cleanly restores the previous theme.\n\n## Error detection\nCI build check (`npm run build`) and visual check on the deployed site.",
+    "labels": [],
+    "user": { "login": "MarcChen" },
+    "head": { "repo": { "full_name": "MarcChen/marcchen.github.io" } },
+    "base": { "repo": { "full_name": "MarcChen/marcchen.github.io" } }
+  },
+  "issues": [
+    {
+      "number": 42,
+      "title": "Dark mode please",
+      "body": "The site is too bright at night. Please add a dark theme toggle."
+    }
+  ],
+  "commits": [
+    "feat: add ThemeToggle component",
+    "docs: mention dark mode in README"
+  ],
+  "files": [
+    {
+      "filename": "src/components/ThemeToggle.tsx",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0,
+      "patch": "@@ -0,0 +1,10 @@\n+export function ThemeToggle() {\n+  return <button>Toggle</button>;\n+}"
+    },
+    {
+      "filename": "src/app/globals.css",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 2,
+      "patch": "@@ -1,3 +1,5 @@\n+:root.dark { --bg: #111; }\n body { background: var(--bg); }"
+    },
+    {
+      "filename": "README.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "patch": "@@ -50,0 +50,3 @@\n+Supports dark mode."
+    }
+  ]
+}
