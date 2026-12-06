@@ -1,0 +1,41 @@
+name: PR Risk Gate
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, ready_for_review, labeled, unlabeled]
+
+concurrency:
+  group: risk-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: read
+
+jobs:
+  pr-risk-gate:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Score PR risk card
+        run: node scripts/pr-risk-gate.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          OPENCODE_GO_API_KEY: ${{ secrets.OPENCODE_GO_API_KEY }}
+          RISK_GATE_MODEL: ${{ vars.RISK_GATE_MODEL || 'jev-1.14' }}
+          RISK_GATE_FALLBACK_MODEL: gemini-decision-1
+          RISK_GATE_HINT_MODEL: ${{ vars.RISK_GATE_HINT_MODEL || 'deepseek-v4.1-flash' }}
+          RISK_GATE_BLOCK_CONFIDENCE: ${{ vars.RISK_GATE_BLOCK_CONFIDENCE || '0.6' }}
