@@ -1,20 +1,22 @@
 1:"$Sreact.fragment"
-2:I[3265,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-3:I[38000,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-4:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],""]
-d:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-e:I[58234,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
-10:"$Sreact.suspense"
-:HL["/_next/static/chunks/18i8bvl_nro9s.css","style"]
-5:T16d8,
-<h3>Is Spotify Premium Robbing You Blind?</h3>
+2:I[67674,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+3:I[3265,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+4:I[38000,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+5:I[58762,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+6:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],""]
+f:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+10:I[58234,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+11:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+12:"$Sreact.suspense"
+:HL["/_next/static/chunks/2ei418oy7wuzz.css","style"]
+7:T17bd,
+<h3 id="is-spotify-premium-robbing-you-blind">Is Spotify Premium Robbing You Blind?</h3>
 
 <p>Let's be honest, subscription fees are out of control. And that monthly charge for Spotify Premium? It adds up. For what? The "privilege" of downloading songs you don't even own and listening without ads. I got tired of paying, so I decided to take matters into my own hands.</p>
 
 <p>What if I told you that you could have your entire Spotify library, automatically updated, available to stream anywhere, and even download for offline listening... all for <strong>FREE</strong>? It sounds too good to be true, but I did it, and I'm about to show you how.</p>
 
-<h3>The Secret Recipe: Your Personal Music Cloud</h3>
+<h3 id="the-secret-recipe-your-personal-music-cloud">The Secret Recipe: Your Personal Music Cloud</h3>
 
 <p>The magic lies in combining a few incredible open-source tools on a simple home server (a Raspberry Pi is perfect for this).</p>
 
@@ -26,7 +28,7 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 
 <p><!-- Architecture diagram pending: spotify-free.png --></p>
 
-<h3>Step 1: The Downloader - <code>spotDL</code></h3>
+<h3 id="step-1-the-downloader-spotdl">Step 1: The Downloader - <code>spotDL</code></h3>
 
 <p>The core of this operation is a brilliant tool called <a href="https://github.com/spotDL/spotify-downloader" target="_blank" rel="noopener noreferrer">spotDL</a>. This command-line utility takes a Spotify playlist URL, finds the songs on YouTube Music (or other sources), and downloads them as high-quality MP3 files, complete with all the metadata like album art, artist, and album name.</p>
 
@@ -37,7 +39,7 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 <pre><code class="language-bash">spotdl download &#039;YOUR_SPOTIFY_PLAYLIST_URL&#039;</code></pre>
 <p>The script will do the rest, downloading the tracks into a nicely organized folder.</p>
 
-<h3>Step 2: The Automation - <code>cron</code></h3>
+<h3 id="step-2-the-automation-cron">Step 2: The Automation - <code>cron</code></h3>
 
 <p>Downloading your playlist once is great, but what about all the new songs you add? You don't want to run the command manually every time. This is where <code>cron</code>, the built-in Linux task scheduler, comes in.</p>
 
@@ -47,10 +49,10 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 <pre><code class="language-bash">crontab -e</code></pre>
 
 <p>And add this line to run the sync every day at 3 AM:</p>
-<pre><code class="language-bash">0 3 <em> </em> * /usr/bin/spotdl download &#039;YOUR_SPOTIFY_PLAYLIST_URL&#039; --output /path/to/your/music</code></pre>
+<pre><code class="language-bash">0 3 * * * /usr/bin/spotdl download &#039;YOUR_SPOTIFY_PLAYLIST_URL&#039; --output /path/to/your/music</code></pre>
 <p>Now your music library updates itself while you sleep!</p>
 
-<h3>Step 3: The Streaming Server - <code>Navidrome</code></h3>
+<h3 id="step-3-the-streaming-server-navidrome">Step 3: The Streaming Server - <code>Navidrome</code></h3>
 
 <p>Now that you have a folder full of music, you need a way to listen to it. Enter <a href="https://www.navidrome.org/" target="_blank" rel="noopener noreferrer">Navidrome</a>, a lightweight, modern, and open-source music server. It's incredibly easy to set up, especially with Docker.</p>
 
@@ -58,25 +60,25 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 
 <p>You can run it with a simple <code>docker-compose.yml</code> file:</p>
 <pre><code class="language-yaml">version: &quot;3&quot;
-<p>services:</p>
-<p>navidrome:</p>
-<p>image: deluan/navidrome:latest</p>
-<p>user: 1000:1000 # replace with your user and group ID</p>
-<p>ports:</p>
-<p>- &quot;4533:4533&quot;</p>
-<p>restart: unless-stopped</p>
-<p>environment:</p>
-<p># All options are optional, see https://www.navidrome.org/docs/usage/configuration-options/</p>
-<p>ND_SCANSCHEDULE: 1h</p>
-<p>ND_LOGLEVEL: info</p>
-<p>ND_SESSIONTIMEOUT: 24h</p>
-<p>ND_BASEURL: &quot;&quot;</p>
-<p>volumes:</p>
-<p>- &quot;/path/to/navidrome/data:/data&quot;</p>
-<p>- &quot;/path/to/your/music:/music:ro&quot;</code></pre></p>
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    user: 1000:1000 # replace with your user and group ID
+    ports:
+      - &quot;4533:4533&quot;
+    restart: unless-stopped
+    environment:
+      # All options are optional, see https://www.navidrome.org/docs/usage/configuration-options/
+      ND_SCANSCHEDULE: 1h
+      ND_LOGLEVEL: info
+      ND_SESSIONTIMEOUT: 24h
+      ND_BASEURL: &quot;&quot;
+    volumes:
+      - &quot;/path/to/navidrome/data:/data&quot;
+      - &quot;/path/to/your/music:/music:ro&quot;</code></pre>
 <p>Once it's running, you have your own personal Spotify, hosted at home.</p>
 
-<h3>Step 4: The Mobile App - Freedom on the Go!</h3>
+<h3 id="step-4-the-mobile-app-freedom-on-the-go">Step 4: The Mobile App - Freedom on the Go!</h3>
 
 <p>This is the final piece of the puzzle. Navidrome is compatible with the popular <strong>Subsonic API</strong>. This means dozens of mobile apps can connect to your server.</p>
 
@@ -84,19 +86,19 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 
 <p>Just point the app to your server's address, log in, and voilà! Your entire music library is in your pocket. The best part? All these apps allow you to <strong>cache or download songs</strong> directly to your phone for offline listening.</p>
 
-<h3>A Note on Remote Access</h3>
+<h3 id="a-note-on-remote-access">A Note on Remote Access</h3>
 
 <p>By default, this setup is available on your <strong>local network</strong>. But what about when you leave the house? You have two simple and secure options:</p>
 
 <p>1.  <strong>Download Your Music</strong>: Before you head out, use your mobile app to download your favorite playlists or albums. The music will be saved directly on your device, ready for offline playback anywhere.</p>
 <p>2.  <strong>Use a VPN</strong>: For live streaming from anywhere, you can use a VPN (like WireGuard or Tailscale) to securely connect back to your home network. This makes your phone act as if it's on your local Wi-Fi, giving you full access to your Navidrome server.</p>
 
-<p>You just recreated the best feature of Spotify Premium for free. So go ahead, cancel that subscription and take back control of your music!</p>0:{"rsc":["$","$1","c",{"children":[[["$","$L2",null,{"locale":"en","sections":[{"id":"certifications","name":"Certifications","weight":1,"showOnNavbar":true},{"id":"skills","name":"Skills","weight":2,"showOnNavbar":true},{"id":"experiences","name":"Experiences","weight":3,"showOnNavbar":true},{"id":"education","name":"Education","weight":4,"showOnNavbar":true},{"id":"projects","name":"Side projects","weight":5,"showOnNavbar":true},{"id":"achievements","name":"Achievements","weight":8,"showOnNavbar":false}],"siteName":"Marc Chen","author":{"name":"Marc Chen","nickname":"Marc!","greeting":"Hi, I'm","image":"images/author/marc.png","contactInfo":{"email":"marc.chen@ensta-paris.fr","github":"MarcChen","linkedin":"chen-marc"},"summary":["Nice to meet you!","I am a data Engineer X data Scientist.","Welcome to my page.","Feel free to contact me!"]}}],["$","$L3",null,{"author":"$0:rsc:props:children:0:0:props:author","locale":"en"}],["$","main",null,{"id":"main-content","tabIndex":-1,"children":["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L4",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"I Fired Spotify! Here's How I Set Up a FREE Alternative"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"September 14, 2025"}]}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postTags","children":[["$","span","self-hosting",{"className":"tag","children":"self-hosting"}],["$","span","automation",{"className":"tag","children":"automation"}],["$","span","homeserver",{"className":"tag","children":"homeserver"}],["$","span","music",{"className":"tag","children":"music"}],["$","span","tutorial",{"className":"tag","children":"tutorial"}]]}]]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$5"}}],"$L6"]}]]}]}],"$L7"],["$L8","$L9","$La","$Lb"],"$Lc"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"HNfY9cKL4zEZNmeCdhrt3"}
-6:["$","div",null,{"className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$Ld",null,{"locale":"en"}]]}]
-7:["$","$Le",null,{"locale":"en","author":"$0:rsc:props:children:0:0:props:author","sections":"$0:rsc:props:children:0:0:props:sections"}]
-8:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18i8bvl_nro9s.css","precedence":"next"}]
-9:["$","script","script-0",{"src":"/_next/static/chunks/1gtt0rkhd-a_o.js","async":true}]
-a:["$","script","script-1",{"src":"/_next/static/chunks/3btccrezlkavl.js","async":true}]
-b:["$","script","script-2",{"src":"/_next/static/chunks/3rn71tr3fg4d_.js","async":true}]
-c:["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]
-11:null
+<p>You just recreated the best feature of Spotify Premium for free. So go ahead, cancel that subscription and take back control of your music!</p>0:{"rsc":["$","$1","c",{"children":[[["$","$L2",null,{}],["$","$L3",null,{"locale":"en","sections":[{"id":"certifications","name":"Certifications","weight":1,"showOnNavbar":true},{"id":"skills","name":"Skills","weight":2,"showOnNavbar":true},{"id":"experiences","name":"Experiences","weight":3,"showOnNavbar":true},{"id":"education","name":"Education","weight":4,"showOnNavbar":true},{"id":"projects","name":"Side projects","weight":5,"showOnNavbar":true},{"id":"achievements","name":"Achievements","weight":8,"showOnNavbar":false}],"siteName":"Marc Chen","author":{"name":"Marc Chen","nickname":"Marc!","greeting":"Hi, I'm","image":"images/author/marc.png","contactInfo":{"email":"marc.chen@ensta-paris.fr","github":"MarcChen","linkedin":"chen-marc"},"summary":["Nice to meet you!","I am a data Engineer X data Scientist.","Welcome to my page.","Feel free to contact me!"]}}],["$","$L4",null,{"author":"$0:rsc:props:children:0:1:props:author","locale":"en"}],["$","main",null,{"id":"main-content","tabIndex":-1,"children":["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","$L5",null,{"items":[{"id":"post-top","label":"Intro"},{"id":"is-spotify-premium-robbing-you-blind","label":"Is Spotify Premium Robbing You Blind?"},{"id":"the-secret-recipe-your-personal-music-cloud","label":"The Secret Recipe: Your Personal Music Cloud"},{"id":"step-1-the-downloader-spotdl","label":"Step 1: The Downloader - spotDL"},{"id":"step-2-the-automation-cron","label":"Step 2: The Automation - cron"},{"id":"step-3-the-streaming-server-navidrome","label":"Step 3: The Streaming Server - Navidrome"},{"id":"step-4-the-mobile-app-freedom-on-the-go","label":"Step 4: The Mobile App - Freedom on the Go!"},{"id":"a-note-on-remote-access","label":"A Note on Remote Access"},{"id":"comments","label":"Comments"}],"label":"Table of Contents"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L6",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"id":"post-top","className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"I Fired Spotify! Here's How I Set Up a FREE Alternative"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"September 14, 2025"}]}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postTags","children":[["$","span","self-hosting",{"className":"tag","children":"self-hosting"}],["$","span","automation",{"className":"tag","children":"automation"}],["$","span","homeserver",{"className":"tag","children":"homeserver"}],["$","span","music",{"className":"tag","children":"music"}],["$","span","tutorial",{"className":"tag","children":"tutorial"}]]}]]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$7"}}],"$L8"]}]]}]}],"$L9"],["$La","$Lb","$Lc","$Ld"],"$Le"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"mEKC3dEUztpKtMVf83-lJ"}
+8:["$","div",null,{"id":"comments","className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$Lf",null,{"locale":"en"}]]}]
+9:["$","$L10",null,{"locale":"en","author":"$0:rsc:props:children:0:1:props:author","sections":"$0:rsc:props:children:0:1:props:sections"}]
+a:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2ei418oy7wuzz.css","precedence":"next"}]
+b:["$","script","script-0",{"src":"/_next/static/chunks/2egnjg-6qk2wx.js","async":true}]
+c:["$","script","script-1",{"src":"/_next/static/chunks/3btccrezlkavl.js","async":true}]
+d:["$","script","script-2",{"src":"/_next/static/chunks/2k7eveto48eyg.js","async":true}]
+e:["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]
+13:null

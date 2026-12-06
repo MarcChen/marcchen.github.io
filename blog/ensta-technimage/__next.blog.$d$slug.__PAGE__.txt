@@ -1,14 +1,16 @@
 1:"$Sreact.fragment"
-2:I[3265,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-3:I[38000,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-4:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],""]
-d:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-e:I[58234,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
-10:"$Sreact.suspense"
-:HL["/_next/static/chunks/18i8bvl_nro9s.css","style"]
-5:T8da,
-<h1>Technimage - ENSTA Paris Audiovisual Association</h1>
+2:I[67674,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+3:I[3265,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+4:I[38000,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+5:I[58762,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+6:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],""]
+f:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+10:I[58234,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+11:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+12:"$Sreact.suspense"
+:HL["/_next/static/chunks/2ei418oy7wuzz.css","style"]
+7:T923,
+<h1 id="technimage-ensta-paris-audiovisual-association">Technimage - ENSTA Paris Audiovisual Association</h1>
 
 <p><strong>Technimage</strong> is the audiovisual association of ENSTA Paris. Our mission is to capture and broadcast key moments of the school's student and associative life through various video formats:</p>
 
@@ -18,7 +20,7 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 <li><strong>Video production</strong>: Creating clips for the Channel, associations, or the school's communications department.</li>
 <li><strong>Short film contests</strong>: Participating in competitions such as "Le Rush," where we won the award for best screenplay at the 5th edition, a 36-hour short film competition.</li>
 </ul>
-<h3>My Contribution</h3>
+<h3 id="my-contribution">My Contribution</h3>
 
 <p>As an active member of <strong>Technimage</strong>, I had the opportunity to edit and produce several video clips, including:</p>
 
@@ -33,12 +35,12 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 <p>{{< vs >}}</p>
 
 <p>My involvement with <strong>Technimage</strong> allowed me to develop skills in directing, editing, and video production, while actively contributing to promoting the associative and academic life of ENSTA Paris.</p>
-0:{"rsc":["$","$1","c",{"children":[[["$","$L2",null,{"locale":"en","sections":[{"id":"certifications","name":"Certifications","weight":1,"showOnNavbar":true},{"id":"skills","name":"Skills","weight":2,"showOnNavbar":true},{"id":"experiences","name":"Experiences","weight":3,"showOnNavbar":true},{"id":"education","name":"Education","weight":4,"showOnNavbar":true},{"id":"projects","name":"Side projects","weight":5,"showOnNavbar":true},{"id":"achievements","name":"Achievements","weight":8,"showOnNavbar":false}],"siteName":"Marc Chen","author":{"name":"Marc Chen","nickname":"Marc!","greeting":"Hi, I'm","image":"images/author/marc.png","contactInfo":{"email":"marc.chen@ensta-paris.fr","github":"MarcChen","linkedin":"chen-marc"},"summary":["Nice to meet you!","I am a data Engineer X data Scientist.","Welcome to my page.","Feel free to contact me!"]}}],["$","$L3",null,{"author":"$0:rsc:props:children:0:0:props:author","locale":"en"}],["$","main",null,{"id":"main-content","tabIndex":-1,"children":["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L4",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"Technimage"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"October 10, 2024"}]}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postTags","children":[["$","span","Audiovisual",{"className":"tag","children":"Audiovisual"}],["$","span","Video Production",{"className":"tag","children":"Video Production"}],["$","span","Student Association",{"className":"tag","children":"Student Association"}],["$","span","Events",{"className":"tag","children":"Events"}],["$","span","ENSTA Paris",{"className":"tag","children":"ENSTA Paris"}],["$","span","Filmmaking",{"className":"tag","children":"Filmmaking"}]]}]]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$5"}}],"$L6"]}]]}]}],"$L7"],["$L8","$L9","$La","$Lb"],"$Lc"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"HNfY9cKL4zEZNmeCdhrt3"}
-6:["$","div",null,{"className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$Ld",null,{"locale":"en"}]]}]
-7:["$","$Le",null,{"locale":"en","author":"$0:rsc:props:children:0:0:props:author","sections":"$0:rsc:props:children:0:0:props:sections"}]
-8:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18i8bvl_nro9s.css","precedence":"next"}]
-9:["$","script","script-0",{"src":"/_next/static/chunks/1gtt0rkhd-a_o.js","async":true}]
-a:["$","script","script-1",{"src":"/_next/static/chunks/3btccrezlkavl.js","async":true}]
-b:["$","script","script-2",{"src":"/_next/static/chunks/3rn71tr3fg4d_.js","async":true}]
-c:["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]
-11:null
+0:{"rsc":["$","$1","c",{"children":[[["$","$L2",null,{}],["$","$L3",null,{"locale":"en","sections":[{"id":"certifications","name":"Certifications","weight":1,"showOnNavbar":true},{"id":"skills","name":"Skills","weight":2,"showOnNavbar":true},{"id":"experiences","name":"Experiences","weight":3,"showOnNavbar":true},{"id":"education","name":"Education","weight":4,"showOnNavbar":true},{"id":"projects","name":"Side projects","weight":5,"showOnNavbar":true},{"id":"achievements","name":"Achievements","weight":8,"showOnNavbar":false}],"siteName":"Marc Chen","author":{"name":"Marc Chen","nickname":"Marc!","greeting":"Hi, I'm","image":"images/author/marc.png","contactInfo":{"email":"marc.chen@ensta-paris.fr","github":"MarcChen","linkedin":"chen-marc"},"summary":["Nice to meet you!","I am a data Engineer X data Scientist.","Welcome to my page.","Feel free to contact me!"]}}],["$","$L4",null,{"author":"$0:rsc:props:children:0:1:props:author","locale":"en"}],["$","main",null,{"id":"main-content","tabIndex":-1,"children":["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","$L5",null,{"items":[{"id":"post-top","label":"Intro"},{"id":"my-contribution","label":"My Contribution"},{"id":"comments","label":"Comments"}],"label":"Table of Contents"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L6",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"id":"post-top","className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"Technimage"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"October 10, 2024"}]}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postTags","children":[["$","span","Audiovisual",{"className":"tag","children":"Audiovisual"}],["$","span","Video Production",{"className":"tag","children":"Video Production"}],["$","span","Student Association",{"className":"tag","children":"Student Association"}],["$","span","Events",{"className":"tag","children":"Events"}],["$","span","ENSTA Paris",{"className":"tag","children":"ENSTA Paris"}],["$","span","Filmmaking",{"className":"tag","children":"Filmmaking"}]]}]]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$7"}}],"$L8"]}]]}]}],"$L9"],["$La","$Lb","$Lc","$Ld"],"$Le"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"mEKC3dEUztpKtMVf83-lJ"}
+8:["$","div",null,{"id":"comments","className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$Lf",null,{"locale":"en"}]]}]
+9:["$","$L10",null,{"locale":"en","author":"$0:rsc:props:children:0:1:props:author","sections":"$0:rsc:props:children:0:1:props:sections"}]
+a:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2ei418oy7wuzz.css","precedence":"next"}]
+b:["$","script","script-0",{"src":"/_next/static/chunks/2egnjg-6qk2wx.js","async":true}]
+c:["$","script","script-1",{"src":"/_next/static/chunks/3btccrezlkavl.js","async":true}]
+d:["$","script","script-2",{"src":"/_next/static/chunks/2k7eveto48eyg.js","async":true}]
+e:["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]
+13:null

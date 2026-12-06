@@ -1,16 +1,17 @@
 1:"$Sreact.fragment"
-2:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/3rn71tr3fg4d_.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/1gtt0rkhd-a_o.js"],""]
-7:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/3rn71tr3fg4d_.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/1gtt0rkhd-a_o.js"],"default"]
-8:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
-9:"$Sreact.suspense"
-3:T1aa1,
-<h1>Présentation de Notion2GoogleTasks : Automatisez la gestion de vos tâches sur plusieurs plateformes</h1>
+2:I[58762,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],"default"]
+3:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],""]
+8:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],"default"]
+9:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+a:"$Sreact.suspense"
+4:T1bd4,
+<h1 id="presentation-de-notion2googletasks-automatisez-la-gestion-de-vos-taches-sur-plusieurs-plateformes">Présentation de Notion2GoogleTasks : Automatisez la gestion de vos tâches sur plusieurs plateformes</h1>
 
 <p>Dans le monde effréné d'aujourd'hui, gérer vos tâches sur plusieurs outils peut ressembler à un véritable numéro d'équilibriste. C'est pourquoi j'ai créé <strong>Notion2GoogleTasks</strong> — un microservice puissant qui comble le fossé entre Notion et Google Tasks, garantissant que vos listes de tâches sont toujours synchronisées et à jour, quelle que soit la plateforme utilisée.</p>
 
 <p>Imaginez ne plus jamais vous soucier de savoir si vos tâches complétées dans Notion sont correctement reflétées dans Google Tasks, ou inversement. Avec Notion2GoogleTasks, vous bénéficiez d'une <strong>synchronisation bidirectionnelle</strong> qui s'exécute selon votre planning — que vous utilisiez GitHub Actions, des tâches cron, ou tout autre système d'exécution — pour que vous puissiez vous concentrer sur l'essentiel : accomplir vos tâches.</p>
 
-<h2>Pourquoi Notion2GoogleTasks ?</h2>
+<h2 id="pourquoi-notion2googletasks">Pourquoi Notion2GoogleTasks ?</h2>
 
 <p>Voici plusieurs raisons pour lesquelles j'ai développé ce projet :</p>
 
@@ -20,11 +21,11 @@
 </ul>
 <p>En automatisant la gestion de vos tâches, Notion2GoogleTasks permet de réduire les frictions dans votre planification quotidienne et de s'assurer qu'aucune tâche ne passe inaperçue.</p>
 
-<h2>Comment ça fonctionne ?</h2>
+<h2 id="comment-ca-fonctionne">Comment ça fonctionne ?</h2>
 
 <p>Au cœur de Notion2GoogleTasks se trouve une série d'opérations intelligentes de synchronisation entre Notion et Google Tasks. Voici une vue d'ensemble de l'un des processus clés :</p>
 
-<h3>Diagramme de synchronisation de Google vers Notion</h3>
+<h3 id="diagramme-de-synchronisation-de-google-vers-notion">Diagramme de synchronisation de Google vers Notion</h3>
 
 <p>{{< mermaid align="center">}}</p>
 <p>graph TD</p>
@@ -57,7 +58,7 @@
 
 <p>Dans ce processus, l'outil récupère les tâches de Google, identifie les modifications apportées depuis la dernière exécution, et s'assure que toute tâche complétée ou nouvelle est correctement reflétée dans Notion.</p>
 
-<h3>Diagramme de synchronisation de Notion vers Google</h3>
+<h3 id="diagramme-de-synchronisation-de-notion-vers-google">Diagramme de synchronisation de Notion vers Google</h3>
 
 <p>{{< mermaid align="center">}}</p>
 <p>graph TD</p>
@@ -92,7 +93,7 @@
 
 <p>Ce diagramme illustre comment les pages Notion sont traitées : si une page ne dispose pas déjà d'une tâche correspondante dans Google Tasks, une nouvelle tâche y est créée. Chaque étape est consignée, vous offrant ainsi une visibilité totale sur le processus de synchronisation.</p>
 
-<h2>Participez</h2>
+<h2 id="participez">Participez</h2>
 
 <p>Notion2GoogleTasks est un projet open source, conçu pour simplifier la gestion des tâches pour les professionnels et les équipes. Si vous êtes intéressé par l'automatisation de votre flux de travail entre Notion et Google Tasks, consultez le dépôt complet pour plus de détails, des options de configuration et des consignes de contribution :</p>
 
@@ -100,12 +101,12 @@
 
 <p>N'hésitez pas à forker le projet, ouvrir des issues ou même proposer une pull request. Vos retours et contributions sont essentiels pour améliorer ce projet.</p>
 
-<h2>Conclusion</h2>
+<h2 id="conclusion">Conclusion</h2>
 
 <p>La gestion des tâches ne devrait pas être un frein à votre productivité. Avec Notion2GoogleTasks, vous disposez d'une solution robuste qui synchronise parfaitement vos listes de tâches entre Notion et Google Tasks, vous permettant de vous concentrer sur ce qui compte vraiment. Que vous soyez un professionnel indépendant ou membre d'une grande équipe, cet outil est conçu pour apporter efficacité et clarté à votre quotidien.</p>
 
-<p>Bonne gestion de vos tâches !</p>0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L2",null,{"href":"/fr/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Retour au Blog"}],["$","header",null,{"className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"Notion2GoogleTask"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"9 janvier 2025"}]}],"$undefined"]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]]}],["$L5"],"$L6"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"HNfY9cKL4zEZNmeCdhrt3"}
-4:["$","div",null,{"className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Commentaires"}],["$","$L7",null,{"locale":"fr"}]]}]
-5:["$","script","script-0",{"src":"/_next/static/chunks/1gtt0rkhd-a_o.js","async":true}]
-6:["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]
-a:null
+<p>Bonne gestion de vos tâches !</p>0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","$L2",null,{"items":[{"id":"post-top","label":"Intro"},{"id":"pourquoi-notion2googletasks","label":"Pourquoi Notion2GoogleTasks ?"},{"id":"comment-ca-fonctionne","label":"Comment ça fonctionne ?"},{"id":"participez","label":"Participez"},{"id":"conclusion","label":"Conclusion"},{"id":"comments","label":"Commentaires"}],"label":"Table des Matières"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L3",null,{"href":"/fr/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Retour au Blog"}],["$","header",null,{"id":"post-top","className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"Notion2GoogleTask"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"9 janvier 2025"}]}],"$undefined"]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}]]}],["$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"mEKC3dEUztpKtMVf83-lJ"}
+5:["$","div",null,{"id":"comments","className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Commentaires"}],["$","$L8",null,{"locale":"fr"}]]}]
+6:["$","script","script-0",{"src":"/_next/static/chunks/1ozvxjryln590.js","async":true}]
+7:["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]
+b:null

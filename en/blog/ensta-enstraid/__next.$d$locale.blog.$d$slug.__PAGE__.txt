@@ -1,10 +1,11 @@
 1:"$Sreact.fragment"
-2:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/3rn71tr3fg4d_.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/1gtt0rkhd-a_o.js"],""]
-7:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/3rn71tr3fg4d_.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/1gtt0rkhd-a_o.js"],"default"]
-8:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
-9:"$Sreact.suspense"
-3:Tc73,
-<h2>ENSTRAID: Transforming the Future of Mobility</h2>
+2:I[58762,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],"default"]
+3:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],""]
+8:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],"default"]
+9:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+a:"$Sreact.suspense"
+4:Tce3,
+<h2 id="enstraid-transforming-the-future-of-mobility">ENSTRAID: Transforming the Future of Mobility</h2>
 
 <p>ENSTRAID is an innovative student-led association at ENSTA Paris, focused on retrofitting thermal vehicles into fully electric ones. Our flagship project involves converting a classic Peugeot 205 into a 100% electric vehicle, demonstrating the potential of green energy solutions in the automotive sector. This initiative not only contributes to the ecological transition but also promotes practical engineering experience for students.</p>
 
@@ -18,7 +19,7 @@
 </ul>
 <hr />
 
-<h2>Some Photos</h2>
+<h2 id="some-photos">Some Photos</h2>
 
 <img src="https://res.cloudinary.com/dxrpy03qh/image/upload/f_auto,q_auto/v1/portfolio/images/posts/ensta-enstraid/peugeot205" alt="Peugeot 205 before retrofit" loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
 <p><em>The Peugeot 205 before the electric conversion.</em></p>
@@ -28,7 +29,7 @@
 
 <hr />
 
-<h2><strong>Update (2024-12-05): Final Build and Video</strong></h2>
+<h2 id="update-2024-12-05-final-build-and-video"><strong>Update (2024-12-05): Final Build and Video</strong></h2>
 
 <p>We are thrilled to announce the completion of our project! The retrofitted Peugeot 205 is now fully functional as an electric vehicle. This milestone represents months of dedicated effort, collaboration, and problem-solving by the ENSTRAID team.</p>
 
@@ -40,8 +41,8 @@
 
 <p>This video highlights the engineering process, challenges, and success of this incredible project. Thank you to everyone who supported ENSTRAID along the way!</p>
 
-<hr />0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L2",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"ENSTRAID"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"October 10, 2024"}]}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postTags","children":[["$","span","Retrofit",{"className":"tag","children":"Retrofit"}],["$","span","Electric Vehicles",{"className":"tag","children":"Electric Vehicles"}],["$","span","Sustainability",{"className":"tag","children":"Sustainability"}],["$","span","Engineering",{"className":"tag","children":"Engineering"}],["$","span","Student Association",{"className":"tag","children":"Student Association"}],["$","span","ENSTA Paris",{"className":"tag","children":"ENSTA Paris"}]]}]]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]]}],["$L5"],"$L6"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"HNfY9cKL4zEZNmeCdhrt3"}
-4:["$","div",null,{"className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$L7",null,{"locale":"en"}]]}]
-5:["$","script","script-0",{"src":"/_next/static/chunks/1gtt0rkhd-a_o.js","async":true}]
-6:["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]
-a:null
+<hr />0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","$L2",null,{"items":[{"id":"post-top","label":"Intro"},{"id":"enstraid-transforming-the-future-of-mobility","label":"ENSTRAID: Transforming the Future of Mobility"},{"id":"some-photos","label":"Some Photos"},{"id":"update-2024-12-05-final-build-and-video","label":"Update (2024-12-05): Final Build and Video"},{"id":"comments","label":"Comments"}],"label":"Table of Contents"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L3",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"id":"post-top","className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"ENSTRAID"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"October 10, 2024"}]}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postTags","children":[["$","span","Retrofit",{"className":"tag","children":"Retrofit"}],["$","span","Electric Vehicles",{"className":"tag","children":"Electric Vehicles"}],["$","span","Sustainability",{"className":"tag","children":"Sustainability"}],["$","span","Engineering",{"className":"tag","children":"Engineering"}],["$","span","Student Association",{"className":"tag","children":"Student Association"}],["$","span","ENSTA Paris",{"className":"tag","children":"ENSTA Paris"}]]}]]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}]]}],["$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"mEKC3dEUztpKtMVf83-lJ"}
+5:["$","div",null,{"id":"comments","className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$L8",null,{"locale":"en"}]]}]
+6:["$","script","script-0",{"src":"/_next/static/chunks/1ozvxjryln590.js","async":true}]
+7:["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]
+b:null

@@ -1,16 +1,17 @@
 1:"$Sreact.fragment"
-2:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/3rn71tr3fg4d_.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/1gtt0rkhd-a_o.js"],""]
-7:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/3rn71tr3fg4d_.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/1gtt0rkhd-a_o.js"],"default"]
-8:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
-9:"$Sreact.suspense"
-3:T15dd,
-<h1>Introducing Notion2GoogleTasks: Automate Your Task Management Across Platforms</h1>
+2:I[58762,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],"default"]
+3:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],""]
+8:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],"default"]
+9:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+a:"$Sreact.suspense"
+4:T16c6,
+<h1 id="introducing-notion2googletasks-automate-your-task-management-across-platforms">Introducing Notion2GoogleTasks: Automate Your Task Management Across Platforms</h1>
 
 <p>In today’s fast-paced world, managing your tasks across multiple tools can feel like a juggling act. That’s why I created <strong>Notion2GoogleTasks</strong>—a powerful microservice that bridges the gap between Notion and Google Tasks, ensuring your task lists are always in sync and up-to-date, no matter which platform you’re using.</p>
 
 <p>Imagine never having to worry about whether your completed tasks in Notion are reflected in Google Tasks, or vice versa. With Notion2GoogleTasks, you get <strong>two-way synchronization</strong> that works on your schedule—whether you’re using GitHub Actions, cron jobs, or any other runner—so you can focus on what matters most: getting things done.</p>
 
-<h2>Why Notion2GoogleTasks?</h2>
+<h2 id="why-notion2googletasks">Why Notion2GoogleTasks?</h2>
 
 <p>There are several reasons why I built this project:</p>
 
@@ -20,11 +21,11 @@
 </ul>
 <p>By automating task management, Notion2GoogleTasks helps reduce friction in your daily planning and ensures nothing slips through the cracks.</p>
 
-<h2>How It Works</h2>
+<h2 id="how-it-works">How It Works</h2>
 
 <p>At its core, Notion2GoogleTasks performs a series of smart synchronization operations between Notion and Google Tasks. Here’s a high-level overview of one of the core workflows:</p>
 
-<h3>Google to Notion Sync Diagram</h3>
+<h3 id="google-to-notion-sync-diagram">Google to Notion Sync Diagram</h3>
 
 <p>{{< mermaid align="center">}}</p>
 <p>graph TD</p>
@@ -57,7 +58,7 @@
 
 <p>In this process, the tool retrieves tasks from Google, identifies changes since the last run, and ensures that any completed or new tasks are properly reflected in Notion.</p>
 
-<h3>Notion to Google Sync Diagram</h3>
+<h3 id="notion-to-google-sync-diagram">Notion to Google Sync Diagram</h3>
 
 <p>{{< mermaid align="center">}}</p>
 <p>graph TD</p>
@@ -92,7 +93,7 @@
 
 <p>This diagram outlines how Notion pages are processed—if a page doesn’t already have a corresponding Google Task, one is created. Every step is logged, ensuring that you have complete visibility into the synchronization process.</p>
 
-<h2>Get Involved</h2>
+<h2 id="get-involved">Get Involved</h2>
 
 <p>Notion2GoogleTasks is open source, and I built it to help simplify the task management process for busy professionals and teams alike. If you’re interested in automating your workflow across Notion and Google Tasks, check out the full repository for more details, configuration options, and contribution guidelines:</p>
 
@@ -100,12 +101,12 @@
 
 <p>Feel free to fork the project, open issues, or even contribute a pull request. Your feedback and contributions are what make this project even better.</p>
 
-<h2>Conclusion</h2>
+<h2 id="conclusion">Conclusion</h2>
 
 <p>Managing tasks shouldn’t slow you down. With Notion2GoogleTasks, you have a robust solution that seamlessly synchronizes your task lists between Notion and Google Tasks—keeping you focused on what really matters. Whether you’re a solo professional or part of a larger team, this tool is designed to bring efficiency and clarity to your daily workflow.</p>
 
-<p>Happy task managing!</p>0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L2",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"Notion2GoogleTask"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"January 9, 2025"}]}],"$undefined"]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]]}],["$L5"],"$L6"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"HNfY9cKL4zEZNmeCdhrt3"}
-4:["$","div",null,{"className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$L7",null,{"locale":"en"}]]}]
-5:["$","script","script-0",{"src":"/_next/static/chunks/1gtt0rkhd-a_o.js","async":true}]
-6:["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]
-a:null
+<p>Happy task managing!</p>0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","$L2",null,{"items":[{"id":"post-top","label":"Intro"},{"id":"why-notion2googletasks","label":"Why Notion2GoogleTasks?"},{"id":"how-it-works","label":"How It Works"},{"id":"get-involved","label":"Get Involved"},{"id":"conclusion","label":"Conclusion"},{"id":"comments","label":"Comments"}],"label":"Table of Contents"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L3",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"id":"post-top","className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"Notion2GoogleTask"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"January 9, 2025"}]}],"$undefined"]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}]]}],["$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"mEKC3dEUztpKtMVf83-lJ"}
+5:["$","div",null,{"id":"comments","className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$L8",null,{"locale":"en"}]]}]
+6:["$","script","script-0",{"src":"/_next/static/chunks/1ozvxjryln590.js","async":true}]
+7:["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]
+b:null

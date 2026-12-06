@@ -1,20 +1,22 @@
 1:"$Sreact.fragment"
-2:I[3265,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-3:I[38000,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-4:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],""]
-d:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-e:I[58234,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/1gtt0rkhd-a_o.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/3rn71tr3fg4d_.js"],"default"]
-f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
-10:"$Sreact.suspense"
-:HL["/_next/static/chunks/18i8bvl_nro9s.css","style"]
-5:T15dd,
-<h1>Introducing Notion2GoogleTasks: Automate Your Task Management Across Platforms</h1>
+2:I[67674,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+3:I[3265,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+4:I[38000,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+5:I[58762,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+6:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],""]
+f:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+10:I[58234,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/2egnjg-6qk2wx.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js"],"default"]
+11:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+12:"$Sreact.suspense"
+:HL["/_next/static/chunks/2ei418oy7wuzz.css","style"]
+7:T16c6,
+<h1 id="introducing-notion2googletasks-automate-your-task-management-across-platforms">Introducing Notion2GoogleTasks: Automate Your Task Management Across Platforms</h1>
 
 <p>In today’s fast-paced world, managing your tasks across multiple tools can feel like a juggling act. That’s why I created <strong>Notion2GoogleTasks</strong>—a powerful microservice that bridges the gap between Notion and Google Tasks, ensuring your task lists are always in sync and up-to-date, no matter which platform you’re using.</p>
 
 <p>Imagine never having to worry about whether your completed tasks in Notion are reflected in Google Tasks, or vice versa. With Notion2GoogleTasks, you get <strong>two-way synchronization</strong> that works on your schedule—whether you’re using GitHub Actions, cron jobs, or any other runner—so you can focus on what matters most: getting things done.</p>
 
-<h2>Why Notion2GoogleTasks?</h2>
+<h2 id="why-notion2googletasks">Why Notion2GoogleTasks?</h2>
 
 <p>There are several reasons why I built this project:</p>
 
@@ -24,11 +26,11 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 </ul>
 <p>By automating task management, Notion2GoogleTasks helps reduce friction in your daily planning and ensures nothing slips through the cracks.</p>
 
-<h2>How It Works</h2>
+<h2 id="how-it-works">How It Works</h2>
 
 <p>At its core, Notion2GoogleTasks performs a series of smart synchronization operations between Notion and Google Tasks. Here’s a high-level overview of one of the core workflows:</p>
 
-<h3>Google to Notion Sync Diagram</h3>
+<h3 id="google-to-notion-sync-diagram">Google to Notion Sync Diagram</h3>
 
 <p>{{< mermaid align="center">}}</p>
 <p>graph TD</p>
@@ -61,7 +63,7 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 
 <p>In this process, the tool retrieves tasks from Google, identifies changes since the last run, and ensures that any completed or new tasks are properly reflected in Notion.</p>
 
-<h3>Notion to Google Sync Diagram</h3>
+<h3 id="notion-to-google-sync-diagram">Notion to Google Sync Diagram</h3>
 
 <p>{{< mermaid align="center">}}</p>
 <p>graph TD</p>
@@ -96,7 +98,7 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 
 <p>This diagram outlines how Notion pages are processed—if a page doesn’t already have a corresponding Google Task, one is created. Every step is logged, ensuring that you have complete visibility into the synchronization process.</p>
 
-<h2>Get Involved</h2>
+<h2 id="get-involved">Get Involved</h2>
 
 <p>Notion2GoogleTasks is open source, and I built it to help simplify the task management process for busy professionals and teams alike. If you’re interested in automating your workflow across Notion and Google Tasks, check out the full repository for more details, configuration options, and contribution guidelines:</p>
 
@@ -104,16 +106,16 @@ f:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-
 
 <p>Feel free to fork the project, open issues, or even contribute a pull request. Your feedback and contributions are what make this project even better.</p>
 
-<h2>Conclusion</h2>
+<h2 id="conclusion">Conclusion</h2>
 
 <p>Managing tasks shouldn’t slow you down. With Notion2GoogleTasks, you have a robust solution that seamlessly synchronizes your task lists between Notion and Google Tasks—keeping you focused on what really matters. Whether you’re a solo professional or part of a larger team, this tool is designed to bring efficiency and clarity to your daily workflow.</p>
 
-<p>Happy task managing!</p>0:{"rsc":["$","$1","c",{"children":[[["$","$L2",null,{"locale":"en","sections":[{"id":"certifications","name":"Certifications","weight":1,"showOnNavbar":true},{"id":"skills","name":"Skills","weight":2,"showOnNavbar":true},{"id":"experiences","name":"Experiences","weight":3,"showOnNavbar":true},{"id":"education","name":"Education","weight":4,"showOnNavbar":true},{"id":"projects","name":"Side projects","weight":5,"showOnNavbar":true},{"id":"achievements","name":"Achievements","weight":8,"showOnNavbar":false}],"siteName":"Marc Chen","author":{"name":"Marc Chen","nickname":"Marc!","greeting":"Hi, I'm","image":"images/author/marc.png","contactInfo":{"email":"marc.chen@ensta-paris.fr","github":"MarcChen","linkedin":"chen-marc"},"summary":["Nice to meet you!","I am a data Engineer X data Scientist.","Welcome to my page.","Feel free to contact me!"]}}],["$","$L3",null,{"author":"$0:rsc:props:children:0:0:props:author","locale":"en"}],["$","main",null,{"id":"main-content","tabIndex":-1,"children":["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L4",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"Notion2GoogleTask"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"January 9, 2025"}]}],"$undefined"]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$5"}}],"$L6"]}]]}]}],"$L7"],["$L8","$L9","$La","$Lb"],"$Lc"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"HNfY9cKL4zEZNmeCdhrt3"}
-6:["$","div",null,{"className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$Ld",null,{"locale":"en"}]]}]
-7:["$","$Le",null,{"locale":"en","author":"$0:rsc:props:children:0:0:props:author","sections":"$0:rsc:props:children:0:0:props:sections"}]
-8:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18i8bvl_nro9s.css","precedence":"next"}]
-9:["$","script","script-0",{"src":"/_next/static/chunks/1gtt0rkhd-a_o.js","async":true}]
-a:["$","script","script-1",{"src":"/_next/static/chunks/3btccrezlkavl.js","async":true}]
-b:["$","script","script-2",{"src":"/_next/static/chunks/3rn71tr3fg4d_.js","async":true}]
-c:["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]
-11:null
+<p>Happy task managing!</p>0:{"rsc":["$","$1","c",{"children":[[["$","$L2",null,{}],["$","$L3",null,{"locale":"en","sections":[{"id":"certifications","name":"Certifications","weight":1,"showOnNavbar":true},{"id":"skills","name":"Skills","weight":2,"showOnNavbar":true},{"id":"experiences","name":"Experiences","weight":3,"showOnNavbar":true},{"id":"education","name":"Education","weight":4,"showOnNavbar":true},{"id":"projects","name":"Side projects","weight":5,"showOnNavbar":true},{"id":"achievements","name":"Achievements","weight":8,"showOnNavbar":false}],"siteName":"Marc Chen","author":{"name":"Marc Chen","nickname":"Marc!","greeting":"Hi, I'm","image":"images/author/marc.png","contactInfo":{"email":"marc.chen@ensta-paris.fr","github":"MarcChen","linkedin":"chen-marc"},"summary":["Nice to meet you!","I am a data Engineer X data Scientist.","Welcome to my page.","Feel free to contact me!"]}}],["$","$L4",null,{"author":"$0:rsc:props:children:0:1:props:author","locale":"en"}],["$","main",null,{"id":"main-content","tabIndex":-1,"children":["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","$L5",null,{"items":[{"id":"post-top","label":"Intro"},{"id":"why-notion2googletasks","label":"Why Notion2GoogleTasks?"},{"id":"how-it-works","label":"How It Works"},{"id":"get-involved","label":"Get Involved"},{"id":"conclusion","label":"Conclusion"},{"id":"comments","label":"Comments"}],"label":"Table of Contents"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L6",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"id":"post-top","className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"Notion2GoogleTask"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"January 9, 2025"}]}],"$undefined"]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$7"}}],"$L8"]}]]}]}],"$L9"],["$La","$Lb","$Lc","$Ld"],"$Le"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"mEKC3dEUztpKtMVf83-lJ"}
+8:["$","div",null,{"id":"comments","className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$Lf",null,{"locale":"en"}]]}]
+9:["$","$L10",null,{"locale":"en","author":"$0:rsc:props:children:0:1:props:author","sections":"$0:rsc:props:children:0:1:props:sections"}]
+a:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2ei418oy7wuzz.css","precedence":"next"}]
+b:["$","script","script-0",{"src":"/_next/static/chunks/2egnjg-6qk2wx.js","async":true}]
+c:["$","script","script-1",{"src":"/_next/static/chunks/3btccrezlkavl.js","async":true}]
+d:["$","script","script-2",{"src":"/_next/static/chunks/2k7eveto48eyg.js","async":true}]
+e:["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]
+13:null

@@ -1,10 +1,11 @@
 1:"$Sreact.fragment"
-2:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/3rn71tr3fg4d_.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/1gtt0rkhd-a_o.js"],""]
-7:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/3rn71tr3fg4d_.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/1gtt0rkhd-a_o.js"],"default"]
-8:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
-9:"$Sreact.suspense"
-3:T8da,
-<h1>Technimage - ENSTA Paris Audiovisual Association</h1>
+2:I[58762,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],"default"]
+3:I[22016,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],""]
+8:I[84997,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/0u7kvn8swsra8.js","/_next/static/chunks/3btccrezlkavl.js","/_next/static/chunks/2k7eveto48eyg.js","/_next/static/chunks/1ozvxjryln590.js"],"default"]
+9:I[97367,["/_next/static/chunks/3moemz7o26m3t.js","/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+a:"$Sreact.suspense"
+4:T923,
+<h1 id="technimage-ensta-paris-audiovisual-association">Technimage - ENSTA Paris Audiovisual Association</h1>
 
 <p><strong>Technimage</strong> is the audiovisual association of ENSTA Paris. Our mission is to capture and broadcast key moments of the school's student and associative life through various video formats:</p>
 
@@ -14,7 +15,7 @@
 <li><strong>Video production</strong>: Creating clips for the Channel, associations, or the school's communications department.</li>
 <li><strong>Short film contests</strong>: Participating in competitions such as "Le Rush," where we won the award for best screenplay at the 5th edition, a 36-hour short film competition.</li>
 </ul>
-<h3>My Contribution</h3>
+<h3 id="my-contribution">My Contribution</h3>
 
 <p>As an active member of <strong>Technimage</strong>, I had the opportunity to edit and produce several video clips, including:</p>
 
@@ -29,8 +30,8 @@
 <p>{{< vs >}}</p>
 
 <p>My involvement with <strong>Technimage</strong> allowed me to develop skills in directing, editing, and video production, while actively contributing to promoting the associative and academic life of ENSTA Paris.</p>
-0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L2",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"Technimage"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"October 10, 2024"}]}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postTags","children":[["$","span","Audiovisual",{"className":"tag","children":"Audiovisual"}],["$","span","Video Production",{"className":"tag","children":"Video Production"}],["$","span","Student Association",{"className":"tag","children":"Student Association"}],["$","span","Events",{"className":"tag","children":"Events"}],["$","span","ENSTA Paris",{"className":"tag","children":"ENSTA Paris"}],["$","span","Filmmaking",{"className":"tag","children":"Filmmaking"}]]}]]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]]}],["$L5"],"$L6"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"HNfY9cKL4zEZNmeCdhrt3"}
-4:["$","div",null,{"className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$L7",null,{"locale":"en"}]]}]
-5:["$","script","script-0",{"src":"/_next/static/chunks/1gtt0rkhd-a_o.js","async":true}]
-6:["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]
-a:null
+0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","$L2",null,{"items":[{"id":"post-top","label":"Intro"},{"id":"my-contribution","label":"My Contribution"},{"id":"comments","label":"Comments"}],"label":"Table of Contents"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L3",null,{"href":"/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← Back to Blog"}],["$","header",null,{"id":"post-top","className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"Technimage"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"October 10, 2024"}]}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postTags","children":[["$","span","Audiovisual",{"className":"tag","children":"Audiovisual"}],["$","span","Video Production",{"className":"tag","children":"Video Production"}],["$","span","Student Association",{"className":"tag","children":"Student Association"}],["$","span","Events",{"className":"tag","children":"Events"}],["$","span","ENSTA Paris",{"className":"tag","children":"ENSTA Paris"}],["$","span","Filmmaking",{"className":"tag","children":"Filmmaking"}]]}]]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}]]}],["$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"mEKC3dEUztpKtMVf83-lJ"}
+5:["$","div",null,{"id":"comments","className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"Comments"}],["$","$L8",null,{"locale":"en"}]]}]
+6:["$","script","script-0",{"src":"/_next/static/chunks/1ozvxjryln590.js","async":true}]
+7:["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]
+b:null
