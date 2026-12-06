@@ -111,10 +111,12 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   let dark = !!opts.dark;
 
   // ─── renderer, scene, camera ───────────────────────────────────
-  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.domElement.setAttribute("aria-hidden", "true");
@@ -1308,16 +1310,32 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     tg.set(Math.min(4.6, Math.max(-4.6, tg.x)), Math.min(5.2, Math.max(0.2, tg.y)), Math.min(3.8, Math.max(-3.8, tg.z)));
   });
 
-  // pointer: hover, click-vs-drag, zoom activation
+  // pointer: hover (rAF-throttled raycasting), click-vs-drag, zoom activation
   let downAt: { x: number; y: number } | null = null;
+  let hoverRaf = 0;
+  let pendingMove: { x: number; y: number } | null = null;
   const onDown = (ev: PointerEvent) => { downAt = { x: ev.clientX, y: ev.clientY }; controls.enableZoom = true; };
-  const onMove = (ev: PointerEvent) => {
-    if (ev.pointerType !== "mouse" || ev.buttons) return;
-    const { obj, x, y } = pick(ev.clientX, ev.clientY);
+  const flushMove = () => {
+    hoverRaf = 0;
+    if (!pendingMove) return;
+    const { x: cx, y: cy } = pendingMove;
+    pendingMove = null;
+    const { obj, x, y } = pick(cx, cy);
     if (obj !== hovered) { hovered = obj; renderer.domElement.style.cursor = obj ? "pointer" : "grab"; }
     opts.onHover?.((obj?.userData.hobby as HobbyId) ?? null, x, y);
   };
-  const onLeave = () => { hovered = null; controls.enableZoom = false; opts.onHover?.(null, 0, 0); };
+  const onMove = (ev: PointerEvent) => {
+    if (ev.pointerType !== "mouse" || ev.buttons) return;
+    pendingMove = { x: ev.clientX, y: ev.clientY };
+    if (!hoverRaf) hoverRaf = requestAnimationFrame(flushMove);
+  };
+  const onLeave = () => {
+    if (hoverRaf) { cancelAnimationFrame(hoverRaf); hoverRaf = 0; }
+    pendingMove = null;
+    hovered = null;
+    controls.enableZoom = false;
+    opts.onHover?.(null, 0, 0);
+  };
   const onUp = (ev: PointerEvent) => {
     if (!downAt) return;
     const d = Math.hypot(ev.clientX - downAt.x, ev.clientY - downAt.y);
@@ -1379,19 +1397,19 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   // ─── theme ─────────────────────────────────────────────────────
   function setDark(d: boolean) {
     dark = d;
-    wallMat.color.set(d ? "#1F3A2E" : "#ECE5D3");
-    wall2Mat.color.set(d ? "#1A3027" : "#E2D9C2");
-    floorMat.color.set(d ? "#6E5A48" : "#FFFFFF");
+    wallMat.color.set(d ? "#1F3A2E" : "#C9D3C8");
+    wall2Mat.color.set(d ? "#1A3027" : "#B4C2B3");
+    floorMat.color.set(d ? "#6E5A48" : "#D8C3A5");
     skyMat.color.set(d ? "#183226" : "#CFE3F2");
-    rugMat.color.set(d ? "#7E8F84" : "#FFFFFF");
-    hemi.intensity = d ? 0.5 : 1.9;
-    ceiling.forEach((l) => { l.intensity = d ? 5 : 22; l.color.set(d ? "#FFC98A" : "#FFF3E0"); });
+    rugMat.color.set(d ? "#7E8F84" : "#F5F0E3");
+    hemi.intensity = d ? 0.5 : 1.25;
+    ceiling.forEach((l) => { l.intensity = d ? 5 : 14; l.color.set(d ? "#FFC98A" : "#FFF3E0"); });
     hemi.color.set(d ? "#9FB8A8" : "#FFF6E6");
-    sun.intensity = d ? 0.25 : 3.2;
+    sun.intensity = d ? 0.25 : 2.4;
     sun.color.set(d ? "#B5CBBE" : "#FFF1DA");
-    windowLight.intensity = d ? 2.5 : 9;
+    windowLight.intensity = d ? 2.5 : 7.5;
     windowLight.color.set(d ? "#A8C2B2" : "#DDEBFF");
-    (scene as unknown as { environmentIntensity: number }).environmentIntensity = d ? 0.2 : 0.8;
+    (scene as unknown as { environmentIntensity: number }).environmentIntensity = d ? 0.2 : 0.65;
   }
   setDark(dark);
 
@@ -1409,13 +1427,36 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
   ro.observe(host);
 
   // ─── loop ──────────────────────────────────────────────────────
-  let raf = 0, visible = true, last = performance.now(), time = 0;
+  let raf = 0, visible = true, interacting = false;
+  let last = performance.now(), lastDraw = 0, time = 0;
+  let drawnFrames = 0, slowIdleFrames = 0, idleSleep = false;
   const tmp = new T.Vector3();
   const ease = (x: number) => 1 - Math.pow(1 - x, 3);
   function frame(now: number) {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    const activeAnim =
+      interacting || !!tween || !!shot || flashT >= 0 || printT >= 0 || printJob >= 0 || serve >= 0 || !!hovered;
+    // Cap idle animation (fan/LEDs) at ~24fps; run full framerate during interaction/easter eggs.
+    if (!activeAnim && lastDraw && now - lastDraw < 41) {
+      if (!reduced && !idleSleep) raf = requestAnimationFrame(frame);
+      return;
+    }
+    const elapsed = lastDraw ? now - lastDraw : 0;
+    if (!activeAnim && drawnFrames >= 2 && elapsed > 120) {
+      slowIdleFrames += 1;
+      if (slowIdleFrames >= 3) {
+        idleSleep = true;
+        return;
+      }
+    } else if (!activeAnim) {
+      slowIdleFrames = 0;
+    }
+
     const raw = Math.max(0, (now - last) / 1000);
     const dt = Math.min(0.05, raw);
     last = Math.max(last, now);
+    lastDraw = now;
     time += dt;
 
     if (tween) {
@@ -1514,24 +1555,60 @@ export function createHobbyRoom(T: Three, host: HTMLElement, opts: RoomOptions):
     cones.forEach((c) => (c.position.z = 0.215 + beat));
     screenMats.forEach((m) => m.color.setScalar(dark ? 1 : 0.92));
 
+    const shadowMoving = !!shot || printT >= 0 || printJob >= 0 || serve >= 0;
+    if (shadowMoving) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
-    const busy = !!tween || !!shot || flashT >= 0 || printT >= 0 || printJob >= 0 || serve >= 0;
-    if (visible && (!reduced || busy)) raf = requestAnimationFrame(frame);
+    drawnFrames += 1;
+    const busy = interacting || !!tween || shadowMoving || flashT >= 0 || !!hovered;
+    if (visible && !document.hidden && ((!reduced && !idleSleep) || busy)) {
+      raf = requestAnimationFrame(frame);
+    }
   }
-  const start = () => { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame); };
+  const emitVisibility = (v: boolean) => {
+    window.dispatchEvent(new CustomEvent("hobbyroom:visibility", { detail: { visible: v } }));
+  };
+  const start = () => {
+    if (document.hidden) return;
+    cancelAnimationFrame(raf);
+    last = performance.now();
+    lastDraw = 0;
+    raf = requestAnimationFrame(frame);
+  };
   const kick = () => start();
-  controls.addEventListener("change", () => { if (reduced) kick(); });
+  const onControlsStart = () => { interacting = true; kick(); };
+  const onControlsEnd = () => { interacting = false; kick(); };
+  const onVisibilityChange = () => {
+    if (document.hidden) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    } else if (visible) {
+      start();
+    }
+  };
+  controls.addEventListener("start", onControlsStart);
+  controls.addEventListener("end", onControlsEnd);
+  controls.addEventListener("change", () => { if (reduced || idleSleep) kick(); });
   renderer.domElement.addEventListener("pointerup", kick);
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  emitVisibility(true);
   start();
-  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); });
+  const io = new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    emitVisibility(visible);
+    if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (visible) start();
+  });
   io.observe(host);
 
   return {
-    setDark: (d) => { setDark(d); kick(); },
+    setDark: (d) => { setDark(d); renderer.shadowMap.needsUpdate = true; kick(); },
     focus: (id) => { focus(id); kick(); },
     reset: () => { focus(null); kick(); },
     dispose: () => {
       cancelAnimationFrame(raf);
+      if (hoverRaf) cancelAnimationFrame(hoverRaf);
+      emitVisibility(false);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       io.disconnect();
       ro.disconnect();
       controls.dispose();

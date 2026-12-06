@@ -32,9 +32,14 @@ export default function HobbyRoom({ locale }: { locale: Locale }) {
     const host = hostRef.current;
     if (!host) return;
     let disposed = false;
+    let started = false;
     let cleanup = () => {};
+    let cancelDeferred = () => {};
     if (window.matchMedia("(hover: none)").matches) setTouch(true);
-    (async () => {
+
+    const loadRoom = async () => {
+      if (disposed || started) return;
+      started = true;
       const [THREE, { createHobbyRoom }, { OrbitControls }, { RoundedBoxGeometry }, { RoomEnvironment }] = await Promise.all([
         import("three"),
         import("@/components/three/hobbyRoom"),
@@ -71,9 +76,46 @@ export default function HobbyRoom({ locale }: { locale: Locale }) {
       } catch {
         setFailed(true);
       }
-    })();
+    };
+
+    // Defer Three.js (665 KB) until the room card is near the viewport and main thread is idle.
+    const scheduleIdleLoad = () => {
+      const win = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (typeof win.requestIdleCallback === "function") {
+        const id = win.requestIdleCallback(() => void loadRoom(), { timeout: 300 });
+        cancelDeferred = () => win.cancelIdleCallback?.(id);
+      } else {
+        const id = window.setTimeout(() => void loadRoom(), 150);
+        cancelDeferred = () => window.clearTimeout(id);
+      }
+    };
+
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                io?.disconnect();
+                scheduleIdleLoad();
+              }
+            },
+            { rootMargin: "120px 0px" }
+          )
+        : null;
+
+    if (io) {
+      io.observe(host);
+    } else {
+      scheduleIdleLoad();
+    }
+
     return () => {
       disposed = true;
+      io?.disconnect();
+      cancelDeferred();
       cleanup();
     };
   }, []);

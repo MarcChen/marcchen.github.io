@@ -5,7 +5,7 @@
   z-index: var(--z-default);
   padding-top: calc(var(--nav-height) + var(--space-16));
   padding-bottom: var(--space-20);
-  background: var(--bg-primary);
+  background: transparent;
 }
 
 .grid {
