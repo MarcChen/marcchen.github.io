@@ -1,0 +1,140 @@
+1:"$Sreact.fragment"
+2:I[58762,["/pr-preview/pr-44/_next/static/chunks/3moemz7o26m3t.js","/pr-preview/pr-44/_next/static/chunks/14mrh2-p_w84d.js","/pr-preview/pr-44/_next/static/chunks/0u7kvn8swsra8.js","/pr-preview/pr-44/_next/static/chunks/3btccrezlkavl.js","/pr-preview/pr-44/_next/static/chunks/1ih1zvg7tni2a.js","/pr-preview/pr-44/_next/static/chunks/1ozvxjryln590.js"],"default"]
+3:I[22016,["/pr-preview/pr-44/_next/static/chunks/3moemz7o26m3t.js","/pr-preview/pr-44/_next/static/chunks/14mrh2-p_w84d.js","/pr-preview/pr-44/_next/static/chunks/0u7kvn8swsra8.js","/pr-preview/pr-44/_next/static/chunks/3btccrezlkavl.js","/pr-preview/pr-44/_next/static/chunks/1ih1zvg7tni2a.js","/pr-preview/pr-44/_next/static/chunks/1ozvxjryln590.js"],""]
+8:I[84997,["/pr-preview/pr-44/_next/static/chunks/3moemz7o26m3t.js","/pr-preview/pr-44/_next/static/chunks/14mrh2-p_w84d.js","/pr-preview/pr-44/_next/static/chunks/0u7kvn8swsra8.js","/pr-preview/pr-44/_next/static/chunks/3btccrezlkavl.js","/pr-preview/pr-44/_next/static/chunks/1ih1zvg7tni2a.js","/pr-preview/pr-44/_next/static/chunks/1ozvxjryln590.js"],"default"]
+9:I[97367,["/pr-preview/pr-44/_next/static/chunks/3moemz7o26m3t.js","/pr-preview/pr-44/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+a:"$Sreact.suspense"
+4:T3642,
+<h3 id="an-agent-that-works-while-you-sleep-for-the-price-of-a-sandwich">An agent that works while you sleep, for the price of a sandwich</h3>
+
+<p>OpenAI's <a href="https://openai.com/dots" target="_blank" rel="noopener noreferrer">dots</a> is a good idea: an agent that keeps working in the background, uses your apps and comes back to you when it is done. When it launched in September it was only in the expensive plans. Since the <a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" target="_blank" rel="noopener noreferrer">December 2 update</a> it is also in ChatGPT Plus. It is still OpenAI's agent, though: it runs in OpenAI's cloud, on OpenAI's models, on OpenAI's terms.</p>
+
+<p>I wanted the same thing on my own hardware, with my own choice of model. So I run <strong>MausBot</strong> (<a href="https://github.com/milind-soni/OpenMausBot" target="_blank" rel="noopener noreferrer">OpenMausBot on GitHub</a>), an open-source, Apache-2.0 alternative to dots and the other "AI employee" products. It runs 24/7 on a small server in my flat, and its everyday brain costs me <strong>$10 a month</strong>.</p>
+
+<img src="https://res.cloudinary.com/dxrpy03qh/image/upload/f_auto,q_auto/v1/portfolio/images/posts/mausbot/hero" alt="A team of bots, each in its own chat, in MausBot" title="Each bot is a contact in a chat app, with its own job, model and computer (screenshot from the OpenMausBot README)" loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+
+<h3 id="what-mausbot-is">What MausBot is</h3>
+
+<p>MausBot looks like a messaging app where your contacts are AI agents. Each bot is a real coding-grade agent (Claude Code, Codex, OpenCode and others run under the hood) with:</p>
+
+<ul><li><strong>its own personality and job</strong>: a scout that watches GitHub, an inbox bot, a research bot;</li>
+<li><strong>its own model</strong>, which you can switch in the middle of a conversation;</li>
+<li><strong>its own computer</strong>: a cloud desktop, an isolated local VM, or your own machine if you allow it;</li>
+<li><strong>its own connected apps</strong>: Gmail, GitHub, Notion, Slack, Linear and 500+ more through Composio.</li>
+</ul>
+<p>The README lists dots among the products it replaces, next to xAI's Grok Bot and Meta's Muse. It is an independent project, not affiliated with any of them.</p>
+
+<h3 id="the-cost-10-for-100-of-tokens">The cost: $10 for $100 of tokens</h3>
+
+<p>The part that makes this cheap is <strong><a href="https://opencode.ai/go" target="_blank" rel="noopener noreferrer">OpenCode Go</a></strong>. It is a $10 a month subscription to a curated set of open-weight and frontier models, and it counts your allowance in dollars of usage per model rather than in vague "messages".</p>
+
+<p>For <strong>DeepSeek V4.1 Flash</strong>, the Go plan covers up to <strong>$100 of usage per month</strong>, the largest allowance in the plan. That is ten times what you pay, measured at the model's normal per-token price. There are fair-use windows (at most 20% of the monthly allowance per 5 hours and 50% per week), which an agent team does not come close to in normal use.</p>
+
+<img src="https://res.cloudinary.com/dxrpy03qh/image/upload/f_svg/v1/portfolio/images/posts/mausbot/monthly-cost" alt="Monthly cost comparison" title="Monthly price of an always-on agent" loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+
+<p>Is a cheap model good enough to run an agent? <a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017" target="_blank" rel="noopener noreferrer">Artificial Analysis</a>, the independent benchmark site, is the honest place to check:</p>
+
+<ul><li><strong>Intelligence Index</strong>: DeepSeek V4.1 Flash (max effort) scores <strong>32</strong>. The frontier sits higher: GPT-6.2 Astra is at 62 and Claude Fable 5.2 leads at 65 (<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">leaderboard</a>).</li>
+<li><strong>Price</strong>: <strong>$0.30 per million input tokens and $1.20 per million output tokens</strong>, about <strong>$0.18 per million</strong> blended.</li>
+<li><strong>Speed</strong>: around <strong>206 output tokens per second</strong>.</li>
+<li><strong>Cost per benchmark task</strong>: about <strong>$0.60</strong>, against about <strong>$4.00</strong> for GPT-6.2 Astra.</li>
+</ul>
+<p>So it is not the smartest model in the world, and I don't pretend it is. But reading mail, filing notes, watching repositories and running routines doesn't need a frontier model. It needs something fast, cheap and good at calling tools, all day long. For the hard tasks, MausBot lets me switch a bot to a stronger model in one click.</p>
+
+<div class="table-wrapper"><table><thead><tr><th></th><th>OpenAI dots</th><th>MausBot + OpenCode Go</th></tr></thead><tbody><tr><td>Price</td><td>ChatGPT Plus or higher (from $100 at launch)</td><td>$10 a month, plus hardware you already own</td></tr><tr><td>Models</td><td>OpenAI's</td><td>Any: DeepSeek, Kimi, GLM, Qwen, Claude, GPT, Gemini, local Ollama</td></tr><tr><td>Where it runs</td><td>OpenAI's cloud</td><td>Your server, laptop or VPS</td></tr><tr><td>Its computer</td><td>Managed by OpenAI</td><td>Cloud desktop, local VM, or your own machine</td></tr><tr><td>Source code</td><td>Closed</td><td>Open source (Apache-2.0)</td></tr></tbody></table></div>
+
+<h3 id="bring-the-subscriptions-you-already-pay-for">Bring the subscriptions you already pay for</h3>
+
+<p>The $10 plan is not a lock-in either. MausBot drives the agent CLIs you already have, using their own logins. If you already pay for <strong>ChatGPT</strong> (through the Codex CLI) or <strong>Claude</strong> (through Claude Code), your bots can run on those subscriptions with no new account and no proxy in the middle. Other engines work too: Gemini, Antigravity, Kimi, Qwen, Hermes, any OpenAI- or Anthropic-compatible endpoint, and local models through Ollama.</p>
+
+<img src="https://res.cloudinary.com/dxrpy03qh/image/upload/f_auto,q_auto/v1/portfolio/images/posts/mausbot/model-picker" alt="Picking a model per bot" title="The model picker: a rail of providers, and every model each one offers (screenshot from the OpenMausBot README)" loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+
+<p>That is how mine is set up:</p>
+
+<ul><li><strong>Default brain</strong>: <code>deepseek-v4.1-flash</code> through OpenCode Go, at max reasoning effort.</li>
+<li><strong>Helper and backup</strong>: Claude Haiku on my existing Claude subscription. If the main model hits a limit or fails, MausBot automatically fails over to it.</li>
+<li><strong>Message routing</strong>: a small "decider" model, also served through OpenCode Go, picks which bot should answer a message nobody tagged.</li>
+<li><strong>Speech-to-text</strong>: a local Whisper server (faster-whisper large-v3) on the same box, so voice notes never leave the house.</li>
+</ul>
+<h3 id="your-data-stays-on-your-machine">Your data stays on your machine</h3>
+
+<p>Everything the agent is, its conversations, memory, files, skills and routines, lives in a Docker volume on my own machine. Nothing is stored in someone else's cloud, and there is no account to create with the MausBot project.</p>
+
+<p>The model calls themselves still go out: a prompt has to reach DeepSeek to be answered. That's where OpenCode's terms matter:</p>
+
+<ul><li>On Go, DeepSeek V4.1 Flash is listed with <strong>zero data retention</strong> (<a href="https://opencode.ai/docs/go" target="_blank" rel="noopener noreferrer">OpenCode Go docs</a>; DeepSeek's zero-retention agreement is renewed monthly).</li>
+<li>Go <strong>blocks by default</strong> any paid endpoint that would train on your requests.</li>
+<li>OpenCode's <a href="https://opencode.ai/legal/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a> says prompts are passed through to the model provider and not stored.</li>
+</ul>
+<p>If you want nothing to leave at all, point a bot at a local model through Ollama. It's slower, but it's possible, which is more than a closed product offers.</p>
+
+<h3 id="my-setup-one-mini-pc-one-docker-compose-file">My setup: one mini PC, one Docker Compose file</h3>
+
+<p>Everything runs on an <strong>HP Pro Mini 400 G9</strong>: a palm-sized office PC with a 13th-gen Core i5-13500T and 16 GB of RAM, idling quietly on a shelf. I manage it over SSH. MausBot runs as two containers next to the rest of my homelab (monitoring, update watcher, Whisper):</p>
+
+<ul><li><strong><code>omb</code></strong>: the MausBot server, built on the official image with the Claude Code and Codex CLIs added.</li>
+<li><strong><code>caddy</code></strong>: the web front, bound to localhost and reached from outside over a tunnel.</li>
+</ul>
+<pre><code class="language-yaml">services:
+  omb:
+    build:
+      context: ./deploy/local
+      args:
+        BASE_IMAGE: ghcr.io/milind-soni/openmausbot:latest
+        ENGINES: &quot;@anthropic-ai/claude-code @openai/codex&quot;
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Paris
+      OMB_BROWSER_LANG: fr-FR
+      LOCAL_WHISPER_URL: http://192.168.0.63:8100
+    volumes:
+      - data:/data
+  caddy:
+    image: caddy:2
+    ports:
+      - &quot;127.0.0.1:8080:80&quot;</code></pre>
+
+<p>The project ships a <code>compose.yaml</code> and self-hosting guides, and there are desktop builds (macOS, Windows, Ubuntu) and an npm package (<code>npx openmausbot</code>) if you just want to try it on your laptop first.</p>
+
+<h3 id="every-bot-gets-a-computer">Every bot gets a computer</h3>
+
+<p>This is the feature that makes it an agent rather than a chatbot. Each bot can drive a real desktop: open a browser, click through a website, fill a spreadsheet. You watch it live in a side panel and can take over at any time.</p>
+
+<img src="https://res.cloudinary.com/dxrpy03qh/image/upload/f_auto,q_auto/v1/portfolio/images/posts/mausbot/computer-panel" alt="A bot&#039;s computer panel" title="A bot&#039;s own screen, live, with where it runs (cloud box, this machine, or off) and its routines (screenshot from the OpenMausBot README)" loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+
+<p>On my server I use the <strong>local VM</strong> mode: a shared Linux VM, at most two running at once, that goes to sleep after an hour of inactivity and keeps the apps installed in it. It costs nothing extra because it runs on hardware I already own.</p>
+
+<h3 id="more-than-the-hosted-products">More than the hosted products</h3>
+
+<p>This is where an open-source tool you host yourself gets ahead. Things I use every day:</p>
+
+<ul><li><strong>A team, not one agent.</strong> Several bots, each with its own role, grouped into channels (Work, Personal) with their own instructions and folders. You can install a whole team from a single Markdown file, or share yours on GitHub.</li>
+<li><strong>Ask before acting.</strong> Shell commands, file edits and questions come up as Allow / Deny cards. You decide how much autonomy each bot gets.</li>
+<li><strong>Routines and triggers.</strong> Scheduled jobs, webhooks and app events. My bots open pull requests on my personal knowledge base every night, so I review a diff instead of trusting a black box.</li>
+<li><strong>Skills that accumulate.</strong> When a bot works out how to do something, it can save that as a reusable skill. A skill library grows over time, and you review new skills before they're kept.</li>
+<li><strong>A loop guard.</strong> If a bot starts going in circles, MausBot steers it after 5 repeats and stops it after 10, so a stuck agent doesn't quietly burn your allowance.</li>
+<li><strong>Automatic failover.</strong> When one provider hits a limit, the bot continues on a backup model instead of stopping.</li>
+<li><strong>Voice.</strong> Replies read aloud and voice calls with your bots, with a choice of voice engines, including local ones.</li>
+<li><strong>Phone access, MCP and CLI.</strong> Pair your phone, use your bots from Claude Desktop or Cursor through MCP, or run them from scripts and CI with the <code>openmausbot</code> command.</li>
+</ul>
+<img src="https://res.cloudinary.com/dxrpy03qh/image/upload/f_auto,q_auto/v1/portfolio/images/posts/mausbot/approval-card" alt="Allow or deny cards" title="Bots ask before they act (screenshot from the OpenMausBot README)" loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+
+<img src="https://res.cloudinary.com/dxrpy03qh/image/upload/f_auto,q_auto/v1/portfolio/images/posts/mausbot/marketplace" alt="Connected apps marketplace" title="Hundreds of apps through Composio (screenshot from the OpenMausBot README)" loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+
+<h3 id="should-you-switch">Should you switch?</h3>
+
+<p>If you want something that works in two clicks and you already pay for ChatGPT Plus, dots is the easy option. But if you have a spare mini PC, a Raspberry Pi 5 or a cheap VPS, and you'd rather own your agent than rent it, MausBot plus a $10 OpenCode Go plan gets you an always-on team of agents, each with its own computer and the model you choose, at half the price of a ChatGPT Plus subscription.</p>
+
+<p>Links to get started:</p>
+
+<ul><li><a href="https://github.com/milind-soni/OpenMausBot" target="_blank" rel="noopener noreferrer">OpenMausBot on GitHub</a></li>
+<li><a href="https://opencode.ai/go" target="_blank" rel="noopener noreferrer">OpenCode Go plans and per-model allowances</a></li>
+<li><a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash on Artificial Analysis</a></li>
+<li><a href="https://openai.com/dots" target="_blank" rel="noopener noreferrer">OpenAI dots</a></li>
+</ul>
+<p>Prices and benchmark scores as of December 8, 2026. They move fast, so check the linked pages before you subscribe.</p>
+0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__postPage","children":[["$","div",null,{"className":"BlogPost-module__cZmlKq__readingProgress","aria-hidden":"true"}],["$","$L2",null,{"items":[{"id":"post-top","label":"简介"},{"id":"an-agent-that-works-while-you-sleep-for-the-price-of-a-sandwich","label":"An agent that works while you sleep, for the price of a sandwich"},{"id":"what-mausbot-is","label":"What MausBot is"},{"id":"the-cost-10-for-100-of-tokens","label":"The cost: $10 for $100 of tokens"},{"id":"bring-the-subscriptions-you-already-pay-for","label":"Bring the subscriptions you already pay for"},{"id":"your-data-stays-on-your-machine","label":"Your data stays on your machine"},{"id":"my-setup-one-mini-pc-one-docker-compose-file","label":"My setup: one mini PC, one Docker Compose file"},{"id":"every-bot-gets-a-computer","label":"Every bot gets a computer"},{"id":"more-than-the-hosted-products","label":"More than the hosted products"},{"id":"should-you-switch","label":"Should you switch?"},{"id":"comments","label":"评论"}],"label":"目录"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postContainer","children":[["$","$L3",null,{"href":"/zh-cn/blog/","className":"BlogPost-module__cZmlKq__backLink","children":"← 返回博客"}],["$","header",null,{"id":"post-top","className":"BlogPost-module__cZmlKq__postHeader","children":[["$","h1",null,{"className":"BlogPost-module__cZmlKq__postTitle","children":"I Skipped OpenAI's dots: My Self-Hosted AI Agent Team for $10 a Month"}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postMeta","children":["$","span",null,{"className":"BlogPost-module__cZmlKq__postDate","children":"2026年12月8日"}]}],["$","div",null,{"className":"BlogPost-module__cZmlKq__postTags","children":[["$","span","self-hosting",{"className":"tag","children":"self-hosting"}],["$","span","ai-agents",{"className":"tag","children":"ai-agents"}],["$","span","homeserver",{"className":"tag","children":"homeserver"}],["$","span","llm",{"className":"tag","children":"llm"}],["$","span","open-source",{"className":"tag","children":"open-source"}]]}]]}],["$","article",null,{"className":"BlogPost-module__cZmlKq__prose","dangerouslySetInnerHTML":{"__html":"$4"}}],"$L5"]}]]}],["$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"thEKW3Z0xUJZTQBNyr22J"}
+5:["$","div",null,{"id":"comments","className":"BlogPost-module__cZmlKq__comments","children":[["$","h3",null,{"className":"BlogPost-module__cZmlKq__commentsTitle","children":"评论"}],["$","$L8",null,{"locale":"zh-cn"}]]}]
+6:["$","script","script-0",{"src":"/pr-preview/pr-44/_next/static/chunks/1ozvxjryln590.js","async":true}]
+7:["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]
+b:null
