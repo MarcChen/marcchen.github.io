@@ -47,6 +47,18 @@
   box-shadow: var(--shadow-xl);
 }
 
+/* Laptop and desktop: a wider reading column, still clear of the section dots on the right. */
+@media (min-width: 1025px) {
+  .postContainer {
+    max-width: min(56rem, calc(100vw - 15rem));
+    padding: var(--space-12) var(--space-16) var(--space-16);
+  }
+
+  .postContainer .prose {
+    font-size: 1.0625rem;
+  }
+}
+
 @media (max-width: 768px) {
   .postContainer {
     padding: var(--space-6) var(--space-5) var(--space-8);
@@ -187,6 +199,12 @@
 .prose pre {
   margin: var(--space-6) 0;
   border: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+/* Wide tables scroll inside the post instead of widening the page on phones. */
+.prose :global(.table-wrapper) {
+  overflow-x: auto;
 }
 
 .prose table {
