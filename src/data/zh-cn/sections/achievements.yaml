@@ -12,4 +12,5 @@ section:
 achievements:
 - title: 毕业于 ENSTA Paris
   image: /images/sections/achievements/photo-de-promo.jpg
+  video: https://res.cloudinary.com/dxrpy03qh/video/upload/v1797610348/portfolio/videos/ensta-graduation-marc-chen.mp4
   summary: 2025年获得法国 ENSTA Paris 大学计算机科学与工程硕士学位 (M.Sc.)。

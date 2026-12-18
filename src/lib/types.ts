@@ -220,6 +220,8 @@ export interface Achievement {
   image: string;
   summary: string;
   url?: string;
+  video?: string;
+  videoLabel?: string;
 }
 
 export interface AchievementsSection {
