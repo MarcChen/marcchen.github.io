@@ -12,6 +12,7 @@ section:
 achievements:
 - title: Graduated from ENSTA Paris
   image: /images/sections/achievements/photo-de-promo.jpg
+  video: https://res.cloudinary.com/dxrpy03qh/video/upload/v1797610348/portfolio/videos/ensta-graduation-marc-chen.mp4
   summary: Received Master of Science (M.Sc.) in Computer Science and Engineering from ENSTA Paris in France, 2025.
 
 # - title: Certified Professional Data Engineer
