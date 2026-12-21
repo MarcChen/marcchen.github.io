@@ -106,6 +106,12 @@ badges:
   badge: "https://images.credly.com/size/220x220/images/b3731487-41d9-4732-8732-df5e8dd70ffb/blob"
   url: "https://www.credly.com/badges/89acb458-eaaa-4667-9cb7-1faf830c9b31/public_url"
 
+- type: certification
+  name: Google Cloud Certified Professional Cloud Architect
+  ring: "GOOGLE CLOUD · PROFESSIONAL CLOUD ARCHITECT · "
+  url: "https://www.credly.com/badges/bcf72add-495e-414c-9dc4-76e18c4c460f/public_url"
+  badge: "https://images.credly.com/size/340x340/images/71c579e0-51fd-4247-b493-d2fa8167157a/image.png"
+
 
 # - type: soft-skill-indicator
 #   name: Leadership
